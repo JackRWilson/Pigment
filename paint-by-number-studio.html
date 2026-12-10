@@ -764,6 +764,326 @@
       overflow: hidden;
       text-overflow: ellipsis
     }
+
+    #pnt {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      place-items: center;
+      background: rgba(0, 0, 0, .55);
+      padding: 12px
+    }
+
+    .pbox {
+      width: min(780px, 100%);
+      height: min(680px, 90vh);
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden
+    }
+
+    .phd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .phd h2 {
+      margin: 0;
+      font-size: 18px
+    }
+
+    .phd h2 span {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--mute);
+      margin-left: 10px
+    }
+
+    .ptb {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .ptb input,
+    .pcf input[type=text],
+    .pcf input[type=number] {
+      font: inherit;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 5px 10px
+    }
+
+    .ptb input {
+      flex: 1;
+      min-width: 0
+    }
+
+    #pGrid {
+      flex: 1;
+      overflow: auto;
+      padding: 4px 16px 16px
+    }
+
+    .pg {
+      margin-top: 12px
+    }
+
+    .pgh {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--mute)
+    }
+
+    .pgh .sp {
+      flex: 1
+    }
+
+    .pgh button {
+      font-size: 11px;
+      padding: 1px 8px;
+      text-transform: none;
+      letter-spacing: 0
+    }
+
+    .pgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 6px
+    }
+
+    .tile {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      text-align: left;
+      border-radius: 8px
+    }
+
+    .tile.own {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent)
+    }
+
+    .tile .sw2 {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      flex: none;
+      box-shadow: inset 0 0 0 1px rgba(128, 128, 128, .45)
+    }
+
+    .tile .nm {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      line-height: 1.2
+    }
+
+    .tile .ck {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      border-radius: 50%;
+      border: 1px solid var(--mute);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--mute)
+    }
+
+    .tile.own .ck {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg)
+    }
+
+    .tile .rm {
+      color: var(--mute);
+      padding: 0 2px
+    }
+
+    .tile .rm:hover {
+      color: #d33
+    }
+
+    .pft {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-top: 1px solid var(--line)
+    }
+
+    .pcf {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding: 0 16px 12px
+    }
+
+    .pcf[hidden] {
+      display: none
+    }
+
+    .pcf input[type=color] {
+      width: 38px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--bg)
+    }
+
+    .pcf input[type=number] {
+      width: 64px
+    }
+
+    #pcMsg,
+    .pnone {
+      font-size: 12px;
+      color: var(--mute)
+    }
+
+    .pnone {
+      padding: 30px;
+      text-align: center
+    }
+
+    #gen,
+    #prt {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      place-items: center;
+      background: rgba(0, 0, 0, .55);
+      padding: 12px
+    }
+
+    #gen .pbox {
+      width: min(1100px, 100%);
+      height: min(760px, 92vh)
+    }
+
+    #prt .pbox {
+      width: min(440px, 100%);
+      height: auto;
+      max-height: 92vh
+    }
+
+    .gbody {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 270px 1fr
+    }
+
+    .gctl {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 16px;
+      border-right: 1px solid var(--line);
+      overflow: auto
+    }
+
+    .gprev {
+      overflow: auto;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-content: flex-start
+    }
+
+    .gprev figure {
+      margin: 0;
+      flex: 1 1 320px;
+      min-width: 0
+    }
+
+    .gprev canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+      border: 1px solid var(--line)
+    }
+
+    .gprev figcaption {
+      margin-top: 4px;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--mute)
+    }
+
+    .g2 {
+      justify-content: space-between;
+      flex-wrap: wrap
+    }
+
+    .g2 input[type=range] {
+      width: 110px
+    }
+
+    .gup {
+      position: relative;
+      justify-content: center
+    }
+
+    .gup span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 220px
+    }
+
+    .prb {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 16px
+    }
+
+    .menu {
+      min-width: 210px
+    }
+
+    .menu button,
+    .menu .btn {
+      text-align: left
+    }
+
+    @media (max-width: 760px) {
+      .gbody {
+        grid-template-columns: 1fr
+      }
+
+      .gctl {
+        border-right: 0;
+        border-bottom: 1px solid var(--line)
+      }
+    }
   </style>
 </head>
 
@@ -782,6 +1102,17 @@
       <button id="resetImg">Clear Images</button>
 
       <div class="rt">
+        <details id="file" class="dd">
+          <summary>File</summary>
+          <div class="optp r menu">
+            <button id="mGen">Generate from photo…</button>
+            <button id="mPrint">Print template…</button>
+            <button id="mSave">Save painting…</button>
+            <label class="btn" id="mLoad">Load painting…<input type="file" id="fLoad"
+                accept=".json,application/json"></label>
+          </div>
+        </details>
+        <button id="pBtn">Paints</button>
         <details id="disp" class="dd">
           <summary>Display</summary>
           <div class="optp r">
@@ -861,6 +1192,110 @@
     </aside>
   </main>
   <div id="fs"></div>
+  <div id="pnt">
+    <div class="pbox">
+      <div class="phd">
+        <h2>My Paints<span id="pSub"></span></h2><button id="pClose">Done</button>
+      </div>
+      <div class="ptb">
+        <input type="search" id="pQ" placeholder="Search paints…" autocomplete="off">
+        <select id="pFam"></select>
+        <select id="pShow">
+          <option value="all">All</option>
+          <option value="own">Owned</option>
+          <option value="not">Not owned</option>
+        </select>
+      </div>
+      <div id="pGrid"></div>
+      <div class="pft">
+        <button id="pCustBtn">+ Custom paint</button>
+        <button id="pReset">Reset to my set</button>
+      </div>
+      <div class="pcf" id="pcf" hidden>
+        <input type="text" id="pcName" placeholder="Paint name">
+        <input type="color" id="pcHex" value="#cc3333" title="Paint color">
+        <input type="number" id="pcStr" value="1" min="0.1" max="8" step="0.1"
+          title="Tinting strength: how strongly it colors a mix (white ≈ 5, most paints 1, phthalos ≈ 3)">
+        <button id="pAdd">Add</button><span id="pcMsg"></span>
+      </div>
+    </div>
+  </div>
+  <div id="gen">
+    <div class="pbox">
+      <div class="phd">
+        <h2>Generate from photo<span id="gStat"></span></h2>
+        <div><button id="gUse" disabled>Use this painting</button> <button id="gClose">Close</button></div>
+      </div>
+      <div class="gbody">
+        <div class="gctl">
+          <label class="btn gup"><span id="gName">Choose photo</span><input type="file" id="gFile"
+              accept="image/*"></label>
+          <label class="g2">Detail <select id="gPre">
+              <option value="simple">Simple</option>
+              <option value="std" selected>Standard</option>
+              <option value="det">Detailed</option>
+              <option value="custom">Custom</option>
+            </select></label>
+          <label class="g2">Colors <input type="range" id="gK" min="4" max="24" value="12"><span
+              id="gKv">12</span></label>
+          <label class="g2">Flatten texture <select id="gF">
+              <option value="0">Off</option>
+              <option value="1">Low</option>
+              <option value="2" selected>Medium</option>
+              <option value="3">High</option>
+            </select></label>
+          <label class="g2">Narrowest area <span><input type="number" id="gMM" min="1" max="12" step="0.5" value="3.5"
+                style="width:64px"> mm</span></label>
+          <label class="g2">Print width <span><input type="number" id="gPW" min="2" max="40" step="0.5" value="7.5"
+                style="width:64px"> in</span></label>
+          <label class="g2"><input type="checkbox" id="gNum" checked> Numbers on preview</label>
+          <div class="hint2">No part of the template will be narrower than "Narrowest area" when printed at the print
+            width. Raise it, or lower the colors, for bigger and simpler regions.</div>
+        </div>
+        <div class="gprev">
+          <figure><canvas id="gPaint"></canvas>
+            <figcaption>Painted</figcaption>
+          </figure>
+          <figure><canvas id="gTpl"></canvas>
+            <figcaption>Template</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="prt">
+    <div class="pbox">
+      <div class="phd">
+        <h2>Print template</h2><button id="prClose">Close</button>
+      </div>
+      <div class="prb">
+        <label class="g2">Paper <select id="pPaper">
+            <option value="letter">Letter</option>
+            <option value="a4">A4</option>
+            <option value="legal">Legal</option>
+            <option value="tabloid">Tabloid</option>
+            <option value="a3">A3</option>
+          </select></label>
+        <label class="g2">Width <span><input type="number" id="pW" min="1" max="60" step="0.1" style="width:72px">
+            in</span></label>
+        <label class="g2">Height <span><input type="number" id="pH" min="1" max="60" step="0.1" style="width:72px">
+            in</span></label>
+        <button id="pFit">Fit to page</button>
+        <label class="g2"><input type="checkbox" id="pNum" checked> Print numbers</label>
+        <label class="g2">Line weight <span><input type="number" id="pLine" min="0.1" max="1.5" step="0.05" value="0.25"
+              style="width:64px"> mm</span></label>
+        <label class="g2">Quality <select id="pDpi">
+            <option>150</option>
+            <option selected>300</option>
+            <option>600</option>
+          </select></label>
+        <label class="g2"><input type="checkbox" id="pKey"> Add a color key page</label>
+        <div class="hint2" id="pInfo"></div>
+      </div>
+      <div class="pft"><button id="pPng">Download PNG</button><button id="pGo">Print</button></div>
+    </div>
+  </div>
   <div id="dlg">
     <div class="box">
       <p id="dmsg"></p><button id="dno">Cancel</button> <button id="dyes">Yes</button>
@@ -893,8 +1328,21 @@
       }
       showPending();
       /* close the Options dropdown when clicking elsewhere */
-      document.addEventListener('mousedown', function (e) { ['opts', 'disp'].forEach(function (id) { var d = $(id); if (d.open && !d.contains(e.target)) d.open = false }) });
-      var PAINTS = [["Titanium White", "#F5F5F2", 5], ["Mars Black", "#1C1C1C", 2], ["Cadmium Red Medium Hue", "#D9231E", 1], ["Cadmium Orange Hue", "#F25A1E", 1], ["Alizarin Crimson Hue", "#8A1C3C", 1.5], ["Prussian Blue Hue", "#14284B", 2.5], ["Lemon Yellow", "#F5E11C", 1], ["Cadmium Yellow", "#FFC20E", 1], ["Deep Yellow", "#F2A900", 1], ["Yellow Ochre", "#C68E17", .8], ["Orange Red", "#F0481E", 1], ["Vermilion", "#E34234", 1], ["Scarlet", "#E02525", 1], ["Crimson Red", "#B01030", 1.2], ["Magenta", "#C2185B", 1.5], ["Light Green", "#6DBE45", 1], ["Sap Green", "#3F6B2A", 1], ["Hooker’s Green", "#2F5D34", 1.5], ["Viridian", "#1B6B54", 1.5], ["Phthalo Green", "#0B5B45", 3], ["Sky Blue", "#6BB6E8", 1], ["Cerulean Blue", "#2A8FC4", 1], ["Cobalt Blue", "#2E5FA8", 1], ["Ultramarine Blue", "#1F2F8F", 1.5], ["Phthalo Blue", "#0D2B5E", 3], ["Pale Purple", "#B9A4D4", 1], ["Purple", "#6A3C93", 1.5], ["Burnt Sienna", "#7A3B1D", .8], ["Burnt Umber", "#3E2A1E", 1], ["Payne’s Grey", "#3A4452", 1.5], ["Lamp Black", "#1A1A1A", 2]];
+      document.addEventListener('mousedown', function (e) { ['opts', 'disp', 'file'].forEach(function (id) { var d = $(id); if (d.open && !d.contains(e.target)) d.open = false }) });
+      var FAMS = ['Neutrals', 'Reds & Pinks', 'Oranges', 'Yellows', 'Greens', 'Blues', 'Purples', 'Earth tones', 'Custom'];
+      var CATALOG = {
+        'Neutrals': [["Titanium White", "#F5F5F2", 5], ["Zinc White", "#F0F0EC", 2.5], ["Unbleached Titanium", "#E8DCC2", 3], ["Mars Black", "#1C1C1C", 2], ["Lamp Black", "#1A1A1A", 2], ["Ivory Black", "#231F20", 1.8], ["Payne’s Grey", "#3A4452", 1.5], ["Neutral Grey", "#8A8A8A", 1.2], ["Warm Grey", "#9C958A", 1.2], ["Cool Grey", "#8E9AA3", 1.2]],
+        'Reds & Pinks': [["Cadmium Red Medium Hue", "#D9231E", 1], ["Cadmium Red Light Hue", "#E8301B", 1], ["Orange Red", "#F0481E", 1], ["Vermilion", "#E34234", 1], ["Scarlet", "#E02525", 1], ["Naphthol Red", "#C8102E", 1.3], ["Crimson Red", "#B01030", 1.2], ["Alizarin Crimson Hue", "#8A1C3C", 1.5], ["Quinacridone Red", "#B02245", 2], ["Quinacridone Magenta", "#9C1F5B", 2], ["Magenta", "#C2185B", 1.5], ["Hot Pink", "#E4458A", 1.2], ["Light Pink", "#F4B6C8", 1], ["Flesh Tint", "#F2C9B2", 2]],
+        'Oranges': [["Cadmium Orange Hue", "#F25A1E", 1], ["Bright Orange", "#F57C00", 1], ["Burnt Orange", "#CC5500", 1], ["Peach", "#F7B58A", 1]],
+        'Yellows': [["Lemon Yellow", "#F5E11C", 1], ["Cadmium Yellow Light Hue", "#FFE11A", 1], ["Primary Yellow", "#FFD500", 1], ["Cadmium Yellow", "#FFC20E", 1], ["Deep Yellow", "#F2A900", 1], ["Golden Yellow", "#E3A72F", 1], ["Naples Yellow Hue", "#F3D58B", 1.5], ["Yellow Ochre", "#C68E17", .8]],
+        'Greens': [["Chartreuse", "#A8D13A", 1], ["Light Green", "#6DBE45", 1], ["Permanent Green Light", "#5EC44A", 1], ["Leaf Green", "#3DAA3F", 1], ["Mint Green", "#9ED9B8", 1], ["Emerald Green", "#00A86B", 1.3], ["Sap Green", "#3F6B2A", 1], ["Olive Green", "#6B7035", 1], ["Chromium Oxide Green", "#5A7247", 1], ["Hooker’s Green", "#2F5D34", 1.5], ["Forest Green", "#1F4D2B", 1.5], ["Viridian", "#1B6B54", 1.5], ["Teal", "#0E8C85", 1.5], ["Phthalo Green (Yellow Shade)", "#0A8F5A", 2.8], ["Phthalo Green", "#0B5B45", 3]],
+        'Blues': [["Light Blue", "#A9D3F0", 1], ["Sky Blue", "#6BB6E8", 1], ["Turquoise", "#1FB5B0", 1.2], ["Cerulean Blue", "#2A8FC4", 1], ["Primary Blue", "#1E73BE", 1], ["Cobalt Blue", "#2E5FA8", 1], ["Royal Blue", "#2B4FB3", 1.2], ["Ultramarine Blue", "#1F2F8F", 1.5], ["Phthalo Blue (Green Shade)", "#0A5C8F", 3], ["Phthalo Blue", "#0D2B5E", 3], ["Prussian Blue Hue", "#14284B", 2.5], ["Navy Blue", "#14213D", 1.8], ["Indigo", "#2A2F5B", 2]],
+        'Purples': [["Pale Purple", "#B9A4D4", 1], ["Lavender", "#B79CD9", 1], ["Cobalt Violet Hue", "#8E6CB5", 1], ["Violet", "#7A4FB0", 1.3], ["Purple", "#6A3C93", 1.5], ["Dioxazine Purple", "#3B1F6B", 3]],
+        'Earth tones': [["Tan", "#C9A57B", 1.3], ["Terra Cotta", "#C4623F", 1], ["Raw Sienna", "#B8742A", .9], ["Venetian Red", "#A0432F", .9], ["Red Oxide", "#8E3B2E", .9], ["Burnt Sienna", "#7A3B1D", .8], ["Raw Umber", "#5A4632", 1], ["Burnt Umber", "#3E2A1E", 1], ["Van Dyke Brown", "#3B2A20", 1.3]]
+      };
+      var PAINTS = []; FAMS.forEach(function (f) { (CATALOG[f] || []).forEach(function (p) { PAINTS.push([p[0], p[1], p[2], f]) }) });
+      /* the paints you own today; used as the starting selection */
+      var OWNED_DEFAULT = ["Titanium White", "Mars Black", "Cadmium Red Medium Hue", "Cadmium Orange Hue", "Alizarin Crimson Hue", "Prussian Blue Hue", "Lemon Yellow", "Cadmium Yellow", "Deep Yellow", "Yellow Ochre", "Orange Red", "Vermilion", "Scarlet", "Crimson Red", "Magenta", "Light Green", "Sap Green", "Hooker’s Green", "Viridian", "Phthalo Green", "Sky Blue", "Cerulean Blue", "Cobalt Blue", "Ultramarine Blue", "Phthalo Blue", "Pale Purple", "Purple", "Burnt Sienna", "Burnt Umber", "Payne’s Grey", "Lamp Black"];
       /* ---------- color math (same Kubelka-Munk idea as paint_mixer.py) ---------- */
       function s2l(c) { return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4) }
       function l2s(c) { c = Math.min(Math.max(c, 0), 1); return c <= .0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - .055 }
@@ -905,7 +1353,18 @@
       function lin(hex) { return [1, 3, 5].map(function (i) { return s2l(parseInt(hex.substr(i, 2), 16) / 255) }) }
       function ks(c) { c = Math.min(Math.max(c, .01), .99); return (1 - c) * (1 - c) / (2 * c) }
       function kr(k) { return 1 + k - Math.sqrt(k * k + 2 * k) }
-      var PK = PAINTS.map(function (p) { return lin(p[1]).map(ks) }), PS = PAINTS.map(function (p) { return p[2] });
+      var PK = [], PS = [], OWN = [], ownSet = new Set(OWNED_DEFAULT), CUSTOM = [], CMB = {};
+      function rebuildPaints() {
+        PK = PAINTS.map(function (p) { return lin(p[1]).map(ks) }); PS = PAINTS.map(function (p) { return p[2] });
+        OWN = []; PAINTS.forEach(function (p, i) { if (ownSet.has(p[0])) OWN.push(i) })
+      }
+      function savePaints() { try { localStorage.setItem('pbn:paints', JSON.stringify({ own: Array.from(ownSet), custom: CUSTOM })) } catch (e) { } }
+      (function () {
+        try { var s = JSON.parse(localStorage.getItem('pbn:paints') || 'null'); if (s) { ownSet = new Set(s.own || []); CUSTOM = s.custom || []; CUSTOM.forEach(function (p) { PAINTS.push(p) }) } } catch (e) { }
+        rebuildPaints()
+      })();
+      function combosC(n, k) { var key = n + '_' + k; return CMB[key] || (CMB[key] = combos(n, k)) }
+      function waitSmall() { return '<small>' + (OWN.length ? 'mixing…' : 'No paints selected') + '</small>' }
       function gcd(a, b) { return b ? gcd(b, a % b) : a }
       var COMPS = {};
       function comps(k, max) {
@@ -917,16 +1376,16 @@
       }
       function combos(n, k) { var out = []; (function rec(st, cur) { if (cur.length === k) { out.push(cur.slice()); return } for (var i = st; i < n; i++) { cur.push(i); rec(i + 1, cur); cur.pop() } })(0, []); return out }
       function bestMix(hex, kmax) {
-        var t = lab.apply(null, lin(hex)), best = { score: 1e9 };
-        for (var k = 1; k <= kmax; k++) {
-          var cs = comps(k, 12), cb = combos(PAINTS.length, k);
+        var t = lab.apply(null, lin(hex)), best = { score: 1e9 }, own = OWN, kk = Math.min(kmax, own.length);
+        for (var k = 1; k <= kk; k++) {
+          var cs = comps(k, 12), cb = combosC(own.length, k);
           for (var a = 0; a < cb.length; a++) {
             var idx = cb[a];
             for (var b = 0; b < cs.length; b++) {
               var p = cs[b], Wt = 0, s0 = 0, s1 = 0, s2 = 0, ps = 0;
-              for (var j = 0; j < k; j++) { var w = p[j] * PS[idx[j]], K = PK[idx[j]]; Wt += w; s0 += w * K[0]; s1 += w * K[1]; s2 += w * K[2]; ps += p[j] }
+              for (var j = 0; j < k; j++) { var pi = own[idx[j]], w = p[j] * PS[pi], K = PK[pi]; Wt += w; s0 += w * K[0]; s1 += w * K[1]; s2 += w * K[2]; ps += p[j] }
               var L = lab(kr(s0 / Wt), kr(s1 / Wt), kr(s2 / Wt)), de = Math.hypot(L[0] - t[0], L[1] - t[1], L[2] - t[2]), sc = de + 1.5 * (k - 1) + .05 * ps;
-              if (sc < best.score) best = { score: sc, de: de, idx: idx.slice(), parts: p, rgb: [kr(s0 / Wt), kr(s1 / Wt), kr(s2 / Wt)] }
+              if (sc < best.score) best = { score: sc, de: de, idx: idx.map(function (q) { return own[q] }), parts: p, rgb: [kr(s0 / Wt), kr(s1 / Wt), kr(s2 / Wt)] }
             }
           }
         }
@@ -1370,12 +1829,12 @@
       /* collapsed card: hex + overall %, then only the dominant unit, one paint per line */
       function recHTML(c) {
         var h = '<div class="rh"><b>' + c.hex.toUpperCase() + '</b><span>' + (c.count / (W * H) * 100).toFixed(1) + '%</span></div>';
-        return c.rec ? h + ln(mixLines(c.rec, unit())) : h + '<small>mixing…</small>'
+        return c.rec ? h + ln(mixLines(c.rec, unit())) : h + waitSmall
       }
       /* expanded view: dominant unit large on top, the other below, then prediction + Delta E */
       function recFull(c) {
         var h = '<div class="meta"><b>' + c.hex.toUpperCase() + '</b><span>' + (c.count / (W * H) * 100).toFixed(1) + '% of painting</span></div>';
-        if (!c.rec) return h + '<small>mixing…</small>';
+        if (!c.rec) return h + waitSmall;
         var R = c.rec, u = unit(), ph = '#' + R.rgb.map(function (v) { return Math.round(l2s(v) * 255).toString(16).padStart(2, '0') }).join('');
         return h + '<div class="dom">' + ln(mixLines(R, u)) + '</div><div class="alt">' + ln(mixLines(R, u === 'pct' ? 'parts' : 'pct')) + '</div>'
           + '<div class="de meta"><span>Predicted ' + ph.toUpperCase() + '</span><span>ΔE ' + R.de.toFixed(1) + '</span><span>' + deLabel(R.de) + '</span></div>'
@@ -1409,6 +1868,7 @@
       }
       function mixAll() {
         var g = ++gen, i = 0, k = +$('kmax').value;
+        if (!OWN.length) return;
         (function step() {
           if (g !== gen || i >= clusters.length) return; var c = clusters[i];
           if (!c.rec || c.rec.k !== k) { c.rec = bestMix(c.hex, k); c.rec.k = k }
@@ -1424,6 +1884,453 @@
         if (add) { sel.has(i) ? sel.delete(i) : sel.add(i) } else if (sel.size === 1 && sel.has(i)) sel.clear(); else { sel.clear(); sel.add(i) }
         render(); var el = list.querySelector('.row.on'); if (el) el.scrollIntoView({ block: 'nearest' })
       }
+      /* ---------- generator engine ---------- */
+      function chamfer(D, w, h) {
+        var x, y, p, v;
+        for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+          p = y * w + x; v = D[p]; if (!v) continue;
+          if (x > 0 && D[p - 1] + 3 < v) v = D[p - 1] + 3;
+          if (y > 0) {
+            if (D[p - w] + 3 < v) v = D[p - w] + 3;
+            if (x > 0 && D[p - w - 1] + 4 < v) v = D[p - w - 1] + 4;
+            if (x < w - 1 && D[p - w + 1] + 4 < v) v = D[p - w + 1] + 4
+          }
+          D[p] = v
+        }
+        for (y = h - 1; y >= 0; y--) for (x = w - 1; x >= 0; x--) {
+          p = y * w + x; v = D[p]; if (!v) continue;
+          if (x < w - 1 && D[p + 1] + 3 < v) v = D[p + 1] + 3;
+          if (y < h - 1) {
+            if (D[p + w] + 3 < v) v = D[p + w] + 3;
+            if (x < w - 1 && D[p + w + 1] + 4 < v) v = D[p + w + 1] + 4;
+            if (x > 0 && D[p + w - 1] + 4 < v) v = D[p + w - 1] + 4
+          }
+          D[p] = v
+        }
+      }
+      /* separable box blur on the RGB channels (the "flatten texture" step) */
+      function blurPass(s, t, w, h, r, hor) {
+        var n1 = hor ? h : w, n2 = hor ? w : h, st1 = hor ? w * 4 : 4, st2 = hor ? 4 : w * 4;
+        for (var a = 0; a < n1; a++) for (var c = 0; c < 3; c++) {
+          var base = a * st1 + c, sum = 0, cnt = 0, i;
+          for (i = 0; i <= r && i < n2; i++) { sum += s[base + i * st2]; cnt++ }
+          for (i = 0; i < n2; i++) {
+            t[base + i * st2] = sum / cnt;
+            var add = i + r + 1, rem = i - r;
+            if (add < n2) { sum += s[base + add * st2]; cnt++ }
+            if (rem >= 0) { sum -= s[base + rem * st2]; cnt-- }
+          }
+        }
+      }
+      var LINLUT = (function () { var a = new Float32Array(256); for (var i = 0; i < 256; i++) a[i] = s2l(i / 255); return a })();
+      function toLab(d, n) {
+        var o = new Float32Array(n * 3), f = function (t) { return t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116 };
+        for (var i = 0, j = 0; i < n; i++, j += 3) {
+          var r = LINLUT[d[i * 4]], g = LINLUT[d[i * 4 + 1]], b = LINLUT[d[i * 4 + 2]];
+          var x = f((.4124564 * r + .3575761 * g + .1804375 * b) / .95047), y = f(.2126729 * r + .7151522 * g + .072175 * b), z = f((.0193339 * r + .119192 * g + .9503041 * b) / 1.08883);
+          o[j] = 116 * y - 16; o[j + 1] = 500 * (x - y); o[j + 2] = 200 * (y - z)
+        }
+        return o
+      }
+      /* k-means in CIELAB, k-means++ seeding with a fixed seed so the same settings give the same result */
+      function kmeans(L, n, k) {
+        var step = Math.max(1, Math.floor(n / 40000)), m = 0, S = new Float32Array(Math.ceil(n / step) * 3), i, j, c, d, dl, da, db, seed = 12345;
+        for (i = 0; i < n; i += step, m++) { S[m * 3] = L[i * 3]; S[m * 3 + 1] = L[i * 3 + 1]; S[m * 3 + 2] = L[i * 3 + 2] }
+        k = Math.min(k, m);
+        var rnd = function () { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296 };
+        var C = new Float32Array(k * 3), dmin = new Float32Array(m).fill(1e30), pick = Math.floor(rnd() * m);
+        for (c = 0; c < k; c++) {
+          C[c * 3] = S[pick * 3]; C[c * 3 + 1] = S[pick * 3 + 1]; C[c * 3 + 2] = S[pick * 3 + 2];
+          if (c === k - 1) break;
+          var tot = 0;
+          for (j = 0; j < m; j++) {
+            dl = S[j * 3] - C[c * 3]; da = S[j * 3 + 1] - C[c * 3 + 1]; db = S[j * 3 + 2] - C[c * 3 + 2]; d = dl * dl + da * da + db * db;
+            if (d < dmin[j]) dmin[j] = d; tot += dmin[j]
+          }
+          var rr = rnd() * tot, acc = 0; pick = m - 1;
+          for (j = 0; j < m; j++) { acc += dmin[j]; if (acc >= rr) { pick = j; break } }
+        }
+        var sum = new Float64Array(k * 3), cnt = new Int32Array(k);
+        for (var it = 0; it < 10; it++) {
+          sum.fill(0); cnt.fill(0);
+          for (j = 0; j < m; j++) {
+            var bd = 1e30, bi = 0;
+            for (c = 0; c < k; c++) {
+              dl = S[j * 3] - C[c * 3]; da = S[j * 3 + 1] - C[c * 3 + 1]; db = S[j * 3 + 2] - C[c * 3 + 2]; d = dl * dl + da * da + db * db;
+              if (d < bd) { bd = d; bi = c }
+            }
+            sum[bi * 3] += S[j * 3]; sum[bi * 3 + 1] += S[j * 3 + 1]; sum[bi * 3 + 2] += S[j * 3 + 2]; cnt[bi]++
+          }
+          for (c = 0; c < k; c++) if (cnt[c]) { C[c * 3] = sum[c * 3] / cnt[c]; C[c * 3 + 1] = sum[c * 3 + 1] / cnt[c]; C[c * 3 + 2] = sum[c * 3 + 2] / cnt[c] }
+        }
+        return C
+      }
+      /* 3x3 majority vote: absorbs single-pixel speckle but keeps real edges */
+      function majority(lb, w, h, k, passes) {
+        var out = new Uint16Array(lb.length), cnt = new Uint8Array(k), a = new Uint16Array(9), x, y, i, j, m;
+        for (var ps = 0; ps < passes; ps++) {
+          for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+            i = y * w + x; m = 0;
+            for (var dy = -1; dy <= 1; dy++) { var yy = y + dy; if (yy < 0 || yy >= h) continue; for (var dx = -1; dx <= 1; dx++) { var xx = x + dx; if (xx < 0 || xx >= w) continue; a[m++] = lb[yy * w + xx] } }
+            for (j = 0; j < m; j++) cnt[a[j]]++;
+            var cur = lb[i], bl = cur, bc = cnt[cur];
+            for (j = 0; j < m; j++) if (cnt[a[j]] > bc) { bc = cnt[a[j]]; bl = a[j] }
+            for (j = 0; j < m; j++) cnt[a[j]] = 0;
+            out[i] = bl
+          }
+          var t = lb; lb = out; out = t
+        }
+        return lb
+      }
+      /* Remove everything narrower than 2r: keep only pixels covered by a disk of radius r that fits inside their own color.
+         Each removed piece (smallest first) is merged into the touching color nearest to it. Returns pixels changed. */
+      function removeThin(lb, w, h, k, r, C, L) {
+        var n = w * h, BIG = 60000, R3 = Math.round(r * 3), D = new Uint16Array(n), E = new Uint16Array(n), x, y, p, a;
+        for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+          p = y * w + x; a = lb[p];
+          D[p] = ((x > 0 && lb[p - 1] !== a) || (x < w - 1 && lb[p + 1] !== a) || (y > 0 && lb[p - w] !== a) || (y < h - 1 && lb[p + w] !== a)) ? 0 : BIG
+        }
+        chamfer(D, w, h);
+        for (p = 0; p < n; p++) E[p] = D[p] >= R3 ? 0 : BIG;
+        chamfer(E, w, h);
+        var seen = new Uint8Array(n), st = new Int32Array(n), ord = new Int32Array(n), pos = 0, cs = [], cl = [];
+        for (var s0 = 0; s0 < n; s0++) {
+          if (seen[s0] || E[s0] <= R3) continue;
+          var a0 = lb[s0], sp = 0, start = pos; st[sp++] = s0; seen[s0] = 1;
+          while (sp) {
+            p = st[--sp]; ord[pos++] = p; x = p % w; y = (p / w) | 0;
+            if (x > 0 && !seen[p - 1] && lb[p - 1] === a0 && E[p - 1] > R3) { seen[p - 1] = 1; st[sp++] = p - 1 }
+            if (x < w - 1 && !seen[p + 1] && lb[p + 1] === a0 && E[p + 1] > R3) { seen[p + 1] = 1; st[sp++] = p + 1 }
+            if (y > 0 && !seen[p - w] && lb[p - w] === a0 && E[p - w] > R3) { seen[p - w] = 1; st[sp++] = p - w }
+            if (y < h - 1 && !seen[p + w] && lb[p + w] === a0 && E[p + w] > R3) { seen[p + w] = 1; st[sp++] = p + w }
+          }
+          cs.push(start); cl.push(pos - start)
+        }
+        if (!cs.length) return 0;
+        var idx = cs.map(function (_, q) { return q }).sort(function (u, v) { return cl[u] - cl[v] }), tally = new Int32Array(k), changed = 0;
+        idx.forEach(function (q) {
+          var s1 = cs[q], len = cl[q], A = lb[ord[s1]], sl = 0, sa = 0, sb = 0, j, p2, x2, y2, t, touched = [];
+          for (j = s1; j < s1 + len; j++) {
+            p2 = ord[j]; sl += L[p2 * 3]; sa += L[p2 * 3 + 1]; sb += L[p2 * 3 + 2]; x2 = p2 % w; y2 = (p2 / w) | 0;
+            if (x2 > 0 && lb[p2 - 1] !== A) { t = lb[p2 - 1]; if (!tally[t]++) touched.push(t) }
+            if (x2 < w - 1 && lb[p2 + 1] !== A) { t = lb[p2 + 1]; if (!tally[t]++) touched.push(t) }
+            if (y2 > 0 && lb[p2 - w] !== A) { t = lb[p2 - w]; if (!tally[t]++) touched.push(t) }
+            if (y2 < h - 1 && lb[p2 + w] !== A) { t = lb[p2 + w]; if (!tally[t]++) touched.push(t) }
+          }
+          if (!touched.length) return;
+          sl /= len; sa /= len; sb /= len;
+          var best = touched[0], bd = 1e30;
+          touched.forEach(function (t2) {
+            var d = Math.pow(sl - C[t2 * 3], 2) + Math.pow(sa - C[t2 * 3 + 1], 2) + Math.pow(sb - C[t2 * 3 + 2], 2);
+            if (d < bd) { bd = d; best = t2 } tally[t2] = 0
+          });
+          for (j = s1; j < s1 + len; j++) lb[ord[j]] = best;
+          changed += len
+        });
+        return changed
+      }
+      /* regions, outline edges and the roomiest spot of each region, for any label map */
+      function geoOf(lb, w, h) {
+        var n = w * h, ro = new Int32Array(n).fill(-1), st = new Int32Array(n), rl = [], x, y, p, s, id;
+        for (s = 0; s < n; s++) {
+          if (ro[s] >= 0) continue;
+          var a = lb[s], sp = 0; id = rl.length; rl.push(a); st[sp++] = s; ro[s] = id;
+          while (sp) {
+            p = st[--sp]; x = p % w;
+            if (x > 0 && ro[p - 1] < 0 && lb[p - 1] === a) { ro[p - 1] = id; st[sp++] = p - 1 }
+            if (x < w - 1 && ro[p + 1] < 0 && lb[p + 1] === a) { ro[p + 1] = id; st[sp++] = p + 1 }
+            if (p >= w && ro[p - w] < 0 && lb[p - w] === a) { ro[p - w] = id; st[sp++] = p - w }
+            if (p < n - w && ro[p + w] < 0 && lb[p + w] === a) { ro[p + w] = id; st[sp++] = p + w }
+          }
+        }
+        var fl = new Uint8Array(n), cnt = 0, D = new Uint16Array(n), BIG = 60000, q;
+        for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+          p = y * w + x; var f = 0;
+          if (x < w - 1 && lb[p + 1] !== lb[p]) f |= 1;
+          if (y < h - 1 && lb[p + w] !== lb[p]) f |= 2;
+          fl[p] = f; if (f) cnt++
+        }
+        var ei = new Int32Array(cnt), et = new Uint8Array(cnt); q = 0;
+        for (p = 0; p < n; p++) if (fl[p]) { ei[q] = p; et[q++] = fl[p] }
+        for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+          p = y * w + x;
+          D[p] = (fl[p] || (x > 0 && (fl[p - 1] & 1)) || (y > 0 && (fl[p - w] & 2)) || x === 0 || y === 0 || x === w - 1 || y === h - 1) ? 0 : BIG
+        }
+        chamfer(D, w, h);
+        var nr = rl.length, bd = new Int32Array(nr).fill(-1), bp = new Int32Array(nr), br = new Float32Array(nr);
+        for (p = 0; p < n; p++) { var r = ro[p]; if (D[p] > bd[r]) { bd[r] = D[p]; bp[r] = p } }
+        for (q = 0; q < nr; q++) br[q] = bd[q] / 3 + .5;
+        return { w: w, h: h, ro: ro, rl: rl, ei: ei, et: et, bp: bp, br: br }
+      }
+      /* draw the printable template: black outlines on white, numbers in the roomiest spot of each region.
+         o = { scale: output px per source px, pxMm: output px per mm, lineMm, numbers, minFont, maxFont (mm) } */
+      function drawTemplate(cv2, G, nums, o) {
+        var s = o.scale, w2 = Math.round(G.w * s), h2 = Math.round(G.h * s); cv2.width = w2; cv2.height = h2;
+        var c = cv2.getContext('2d'), im = c.createImageData(w2, h2), d = im.data, th = Math.max(1, Math.round(o.lineMm * o.pxMm)), len = Math.ceil(s) + th, off = th >> 1, k;
+        d.fill(255);
+        var put = function (x0, y0, ww, hh) {
+          var xa = Math.max(0, x0), xb = Math.min(w2, x0 + ww), ya = Math.max(0, y0), yb = Math.min(h2, y0 + hh);
+          for (var yy = ya; yy < yb; yy++) for (var xx = xa; xx < xb; xx++) { var q = (yy * w2 + xx) * 4; d[q] = d[q + 1] = d[q + 2] = 0 }
+        };
+        for (k = 0; k < G.ei.length; k++) {
+          var p = G.ei[k], f = G.et[k], px = p % G.w, py = (p / G.w) | 0;
+          if (f & 1) put(Math.round((px + 1) * s) - off, Math.round(py * s) - off, th, len);
+          if (f & 2) put(Math.round(px * s) - off, Math.round((py + 1) * s) - off, len, th)
+        }
+        c.putImageData(im, 0, 0);
+        if (!o.numbers) return;
+        c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        for (var r = 0; r < G.rl.length; r++) {
+          var num = nums[G.rl[r]]; if (!num) continue;
+          var nd = String(num).length, rad = G.br[r] * s - th, fit = 1.8 * rad / Math.sqrt(Math.pow(.6 * nd, 2) + 1) / o.pxMm;
+          if (fit < o.minFont) continue; /* no room for a legible number: leave this region unnumbered */
+          c.font = 'bold ' + (Math.min(fit, o.maxFont) * o.pxMm).toFixed(1) + 'px Arial,"Liberation Sans",sans-serif';
+          var pp = G.bp[r]; c.fillText(String(num), ((pp % G.w) + .5) * s, (((pp / G.w) | 0) + .5) * s)
+        }
+      }
+      /* photo -> { labels, palette, painted preview, template geometry } */
+      function generate(photo, p) {
+        var s = Math.min(1, 1400 / Math.max(photo.naturalWidth, photo.naturalHeight)), w = Math.max(2, Math.round(photo.naturalWidth * s)), h = Math.max(2, Math.round(photo.naturalHeight * s)), n = w * h, i, j;
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(photo, 0, 0, w, h);
+        var im = x.getImageData(0, 0, w, h), raw = new Uint8ClampedArray(im.data), rad = Math.round(p.flat * w / 900);
+        if (rad > 0) { var tmp = new Uint8ClampedArray(im.data.length); blurPass(im.data, tmp, w, h, rad, true); blurPass(tmp, im.data, w, h, rad, false) }
+        var L = toLab(im.data, n), C = kmeans(L, n, p.k), k = C.length / 3, lb = new Uint16Array(n);
+        for (i = 0; i < n; i++) {
+          var l0 = L[i * 3], a0 = L[i * 3 + 1], b0 = L[i * 3 + 2], bd = 1e30, bi = 0;
+          for (j = 0; j < k; j++) { var dl = l0 - C[j * 3], da = a0 - C[j * 3 + 1], db = b0 - C[j * 3 + 2], d = dl * dl + da * da + db * db; if (d < bd) { bd = d; bi = j } }
+          lb[i] = bi
+        }
+        lb = majority(lb, w, h, k, 1 + p.flat);
+        var r = Math.max(1, p.mm / 2 * w / (p.pw * 25.4)); /* half the narrowest area, in working pixels */
+        for (var it = 0; it < 3; it++) if (!removeThin(lb, w, h, k, r, C, L)) break;
+        var cnt = new Float64Array(k), sr = new Float64Array(k), sg = new Float64Array(k), sb = new Float64Array(k);
+        for (i = 0; i < n; i++) { var q = lb[i]; cnt[q]++; sr[q] += raw[i * 4]; sg[q] += raw[i * 4 + 1]; sb[q] += raw[i * 4 + 2] }
+        var ord = []; for (j = 0; j < k; j++) if (cnt[j] > 0) ord.push(j);
+        ord.sort(function (u, v) { return cnt[v] - cnt[u] });
+        var map = new Int32Array(k).fill(-1); ord.forEach(function (o, m) { map[o] = m });
+        var pal = ord.map(function (o) { return { r: Math.round(sr[o] / cnt[o]), g: Math.round(sg[o] / cnt[o]), b: Math.round(sb[o] / cnt[o]), count: cnt[o] } });
+        for (i = 0; i < n; i++) lb[i] = map[lb[i]];
+        var painted = new ImageData(w, h), pd = painted.data;
+        for (i = 0; i < n; i++) { var pc = pal[lb[i]]; pd[i * 4] = pc.r; pd[i * 4 + 1] = pc.g; pd[i * 4 + 2] = pc.b; pd[i * 4 + 3] = 255 }
+        return { w: w, h: h, labels: lb, pal: pal, painted: painted, geo: geoOf(lb, w, h), nums: pal.map(function (_, m) { return m + 1 }), p: p }
+      }
+      /* ---------- generator dialog ---------- */
+      var GS = { photo: null, photoURL: '', name: '', res: null, params: null, timer: 0 };
+      var PRE = { simple: [8, 3, 5], std: [12, 2, 3.5], det: [20, 1, 2.5] }; /* [colors, flatten, narrowest mm] */
+      function imgFromURL(u) { return new Promise(function (ok, bad) { var i = new Image(); i.onload = function () { ok(i) }; i.onerror = function () { bad(new Error('image failed to load')) }; i.src = u }) }
+      function canvasOf(d, w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(d, 0, 0); return c }
+      function genParams() { return { k: +$('gK').value, flat: +$('gF').value, mm: +$('gMM').value || 3, pw: +$('gPW').value || 7.5 } }
+      function applyParams(p) { $('gK').value = p.k; $('gKv').textContent = p.k; $('gF').value = p.flat; $('gMM').value = p.mm; $('gPW').value = p.pw }
+      function genOpts(R, numbers) { return { scale: 1, pxMm: R.w / (R.p.pw * 25.4), lineMm: .25, numbers: numbers, minFont: 2.2, maxFont: 4.5 } }
+      function scheduleGen() { clearTimeout(GS.timer); if (!GS.photo) return; $('gStat').textContent = 'Updating…'; $('gUse').disabled = true; GS.timer = setTimeout(runGen, 300) }
+      function runGen() { var p = genParams(); GS.params = p; GS.res = generate(GS.photo, p); drawGenPreview() }
+      function drawGenPreview() {
+        var R = GS.res; if (!R) return;
+        var pc = $('gPaint'); pc.width = R.w; pc.height = R.h; pc.getContext('2d').putImageData(R.painted, 0, 0);
+        drawTemplate($('gTpl'), R.geo, R.nums, genOpts(R, $('gNum').checked));
+        $('gStat').textContent = R.pal.length + ' colors · ' + R.geo.rl.length + ' regions'; $('gUse').disabled = false
+      }
+      function openGen() { $('file').open = false; if (GS.params) applyParams(GS.params); $('gen').style.display = 'grid'; if (GS.photo && !GS.res) scheduleGen(); else drawGenPreview() }
+      function closeGen() { $('gen').style.display = 'none' }
+      $('gFile').onchange = function (e) {
+        var f = e.target.files[0]; if (!f) return; var u = URL.createObjectURL(f);
+        imgFromURL(u).then(function (im) {
+          GS.photo = im; GS.name = f.name; GS.res = null; $('gName').textContent = f.name;
+          var s = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+          c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          GS.photoURL = c.toDataURL('image/jpeg', .9); URL.revokeObjectURL(u); scheduleGen()
+        }).catch(function () { $('gStat').textContent = 'Could not open that image.' })
+      };
+      $('gPre').onchange = function () { var v = PRE[this.value]; if (!v) return; applyParams({ k: v[0], flat: v[1], mm: v[2], pw: +$('gPW').value || 7.5 }); scheduleGen() };
+      $('gK').oninput = function () { $('gKv').textContent = this.value };
+      ['gK', 'gF', 'gMM', 'gPW'].forEach(function (id) { $(id).onchange = function () { if (id !== 'gPW') $('gPre').value = 'custom'; scheduleGen() } });
+      $('gNum').onchange = drawGenPreview;
+      $('gClose').onclick = closeGen; $('gen').onmousedown = function (e) { if (e.target === $('gen')) closeGen() };
+      $('gUse').onclick = function () { closeGen(); if (labels) ask('This replaces the current painting. Save it first if you want to keep it.', 'Yes, replace', useGenerated); else useGenerated() };
+      function useGenerated() {
+        var R = GS.res; if (!R) return;
+        var pc = canvasOf(R.painted, R.w, R.h), tc = document.createElement('canvas');
+        drawTemplate(tc, R.geo, R.nums, genOpts(R, true));
+        Promise.all([imgFromURL(pc.toDataURL('image/png')), imgFromURL(tc.toDataURL('image/png'))]).then(function (ims) {
+          $('nImg').textContent = GS.name || 'Generated'; $('nTpl').textContent = 'Generated template';
+          installPainting({
+            W: R.w, H: R.h, orig: R.painted, labels: R.labels.slice(), img: ims[0], tpl: ims[1], key: 'pbn:gen:' + Date.now(), rset: [], note: ['Generated: ' + R.pal.length + ' colors'],
+            clusters: R.pal.map(function (c, i) { return { r: c.r, g: c.g, b: c.b, count: c.count, num: i + 1, man: true, inf: false, trust: false, done: false } })
+          })
+        })
+      }
+      /* one entry point for "a painting is ready": used by Generate and by Load */
+      function installPainting(P) {
+        gen++; closeFs();
+        img = P.img; tplImg = P.tpl; skey = P.key; store = {}; rset = new Set(P.rset || []);
+        W = P.W; H = P.H; cv.width = W; cv.height = H; orig = P.orig; labels = P.labels; clusters = P.clusters;
+        regs = null; numC = null; sel.clear(); note = P.note || [];
+        clusters.forEach(function (c) { c.hex = hexOf(c); c.rec = null });
+        stage.style.width = W + 'px'; stage.style.height = H + 'px';
+        drawTpl(); $('hint').style.display = 'none'; save(); saveRegs(); resetView(); build(); render(); mixAll()
+      }
+
+      /* ---------- save / load ---------- */
+      function b64(buf) { var u = new Uint8Array(buf), s = '', i; for (i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s) }
+      function unb64(s) { var b = atob(s), u = new Uint8Array(b.length), i; for (i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u }
+      function packBuf(view) { return new Response(new Blob([view]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer().then(b64) }
+      function unpackBuf(s) { return new Response(new Blob([unb64(s)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer() }
+      function download(name, blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href) }, 4000) }
+      function savePainting() {
+        $('file').open = false; if (!labels) { $('info').textContent = 'Nothing to save yet.'; return }
+        var tc = document.createElement('canvas'); tc.width = W; tc.height = H; var t2 = tc.getContext('2d'); t2.fillStyle = '#fff'; t2.fillRect(0, 0, W, H); if (tplImg) t2.drawImage(tplImg, 0, 0, W, H);
+        var shown = $('nImg').textContent, base = (GS.name || (shown === 'Upload' ? '' : shown)).replace(/\.[^.]+$/, '').replace(/[^\w\- ]+/g, '').trim() || 'painting';
+        var S = {
+          app: 'pbn-studio', v: 1, saved: new Date().toISOString(), W: W, H: H, key: skey,
+          names: { img: shown, tpl: $('nTpl').textContent, photo: GS.name }, template: tc.toDataURL('image/png'), photo: GS.photoURL || null, gen: GS.params,
+          clusters: clusters.map(function (c) { return { r: c.r, g: c.g, b: c.b, count: c.count, num: c.num, man: c.man, inf: c.inf, trust: c.trust, done: c.done } }),
+          rset: Array.from(rset)
+        };
+        Promise.all([packBuf(orig.data), packBuf(labels)]).then(function (r) { S.painted = r[0]; S.labels = r[1]; download(base + '.pbn.json', new Blob([JSON.stringify(S)], { type: 'application/json' })) })
+      }
+      function restorePainting(S) {
+        if (!S || S.app !== 'pbn-studio') throw new Error('this is not a PBN Studio save file');
+        var w = S.W, h = S.H;
+        return Promise.all([unpackBuf(S.painted), unpackBuf(S.labels), imgFromURL(S.template), S.photo ? imgFromURL(S.photo) : null]).then(function (r) {
+          var od = new Uint8ClampedArray(r[0]), lb = new Uint16Array(r[1]);
+          if (od.length !== w * h * 4 || lb.length !== w * h) throw new Error('the file looks incomplete');
+          var o = new ImageData(od, w, h);
+          return imgFromURL(canvasOf(o, w, h).toDataURL('image/png')).then(function (pimg) {
+            GS.photo = r[3]; GS.photoURL = S.photo || ''; GS.name = (S.names && S.names.photo) || ''; GS.params = S.gen || null; GS.res = null; $('gName').textContent = GS.name || 'Choose photo';
+            $('nImg').textContent = (S.names && S.names.img) || 'Upload'; $('nTpl').textContent = (S.names && S.names.tpl) || 'Upload';
+            installPainting({ W: w, H: h, orig: o, labels: lb, img: pimg, tpl: r[2], key: S.key || 'pbn:file:' + Date.now(), rset: S.rset, clusters: S.clusters, note: ['Loaded a saved painting'] })
+          })
+        })
+      }
+      $('fLoad').onchange = function (e) {
+        var f = e.target.files[0]; e.target.value = ''; $('file').open = false; if (!f) return;
+        var fr = new FileReader();
+        fr.onload = function () {
+          var S; try { S = JSON.parse(fr.result) } catch (x) { $('info').textContent = 'That file is not a valid save.'; return }
+          var go = function () { restorePainting(S).catch(function (x) { $('info').textContent = 'Could not load: ' + x.message }) };
+          if (labels) ask('Loading replaces the current painting. Save it first if you want to keep it.', 'Yes, load', go); else go()
+        };
+        fr.readAsText(f)
+      };
+      $('mGen').onclick = openGen; $('mSave').onclick = savePainting;
+      /* ---------- print ---------- */
+      var PAPERS = { letter: [8.5, 11], a4: [8.27, 11.69], legal: [8.5, 14], tabloid: [11, 17], a3: [11.69, 16.54] };
+      var KEYCSS = '.kp{padding:.6in;font:12pt Arial,sans-serif}.kp h2{margin:0 0 12px}.kr{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid #ddd;break-inside:avoid}.ks{width:34px;height:34px;border:1px solid #888;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.kr b{width:30px;font-size:16pt}.km{font-size:10pt;color:#444}';
+      function orient(P, w, h) {
+        var a = w > h ? [P[1], P[0]] : [P[0], P[1]], b = [a[1], a[0]];
+        if (w <= a[0] && h <= a[1]) return { pw: a[0], ph: a[1], land: a[0] > a[1], fits: true };
+        if (w <= b[0] && h <= b[1]) return { pw: b[0], ph: b[1], land: b[0] > b[1], fits: true };
+        return { pw: a[0], ph: a[1], land: a[0] > a[1], fits: false }
+      }
+      function printInfo() {
+        var o = orient(PAPERS[$('pPaper').value], +$('pW').value, +$('pH').value), nm = $('pPaper').selectedOptions[0].text;
+        $('pInfo').textContent = (o.fits ? 'Fits on ' + nm + ' (' + (o.land ? 'landscape' : 'portrait') + ').' : 'Too big for ' + nm + ': pick bigger paper or a smaller width.') + ' In the print dialog set Margins to None and Scale to 100%.'
+      }
+      function setPrintW(w) { $('pW').value = (+w).toFixed(2); $('pH').value = (w * H / W).toFixed(2); printInfo() }
+      function fitPage() {
+        var P = PAPERS[$('pPaper').value], a = W / H, m = .4, land = a > 1, pw = land ? P[1] : P[0], ph = land ? P[0] : P[1];
+        setPrintW(Math.min(pw - 2 * m, (ph - 2 * m) * a))
+      }
+      function openPrint() {
+        $('file').open = false; if (!labels) { $('info').textContent = 'Load or generate a painting first.'; return }
+        if (GS.params && GS.params.pw) setPrintW(GS.params.pw); else fitPage();
+        $('prt').style.display = 'grid'
+      }
+      function closePrint() { $('prt').style.display = 'none' }
+      function renderForPrint() {
+        var wIn = +$('pW').value; if (!(wIn > 0)) return null;
+        var hIn = wIn * H / W, dpi = Math.min(+$('pDpi').value, Math.floor(Math.sqrt(16e6 / (wIn * hIn))));
+        var cv2 = document.createElement('canvas');
+        drawTemplate(cv2, geoOf(labels, W, H), clusters.map(function (c) { return c.num || 0 }), { scale: wIn * dpi / W, pxMm: dpi / 25.4, lineMm: +$('pLine').value || .25, numbers: $('pNum').checked, minFont: 2.2, maxFont: 4.5 });
+        return { cv: cv2, wIn: wIn, hIn: hIn, dpi: dpi }
+      }
+      function keyHTML() {
+        var rows = clusters.filter(function (c) { return c.num }).sort(function (a, b) { return a.num - b.num }).map(function (c) {
+          var mix = c.rec ? mixLines(c.rec, unit()).map(esc).join('<br>') : '';
+          return '<div class="kr"><span class="ks" style="background:' + c.hex + '"></span><b>' + c.num + '</b><span>' + c.hex.toUpperCase() + '</span><span class="km">' + mix + '</span></div>'
+        }).join('');
+        return '<div class="kp"><h2>Color key</h2>' + rows + '</div>'
+      }
+      function doPrint() {
+        var R = renderForPrint(); if (!R) return;
+        var o = orient(PAPERS[$('pPaper').value], R.wIn, R.hIn), key = $('pKey').checked;
+        var html = '<!doctype html><html><head><meta charset="utf-8"><title>Template</title><style>@page{size:' + o.pw + 'in ' + o.ph + 'in;margin:0}html,body{margin:0;padding:0}'
+          + '.pg{position:relative;width:' + o.pw + 'in;height:' + o.ph + 'in;overflow:hidden' + (key ? ';page-break-after:always' : '') + '}'
+          + '.pg img{position:absolute;left:' + ((o.pw - R.wIn) / 2) + 'in;top:' + ((o.ph - R.hIn) / 2) + 'in;width:' + R.wIn + 'in;height:' + R.hIn + 'in}' + KEYCSS
+          + '</style></head><body><div class="pg"><img id="t" src="' + R.cv.toDataURL('image/png') + '"></div>' + (key ? keyHTML() : '') + '</body></html>';
+        var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0'; document.body.appendChild(f);
+        var d = f.contentWindow.document; d.open(); d.write(html); d.close();
+        var t = d.getElementById('t'), go = function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove() }, 120000) };
+        if (t.complete) setTimeout(go, 150); else t.onload = function () { setTimeout(go, 150) }
+      }
+      $('mPrint').onclick = openPrint; $('prClose').onclick = closePrint; $('prt').onmousedown = function (e) { if (e.target === $('prt')) closePrint() };
+      $('pPaper').onchange = printInfo; $('pFit').onclick = fitPage; $('pGo').onclick = doPrint;
+      $('pW').oninput = function () { $('pH').value = ((+this.value || 0) * H / W).toFixed(2); printInfo() };
+      $('pH').oninput = function () { $('pW').value = ((+this.value || 0) * W / H).toFixed(2); printInfo() };
+      $('pPng').onclick = function () { var R = renderForPrint(); if (!R) return; R.cv.toBlob(function (b) { download('template-' + R.wIn.toFixed(1) + 'x' + R.hIn.toFixed(1) + 'in-' + R.dpi + 'dpi.png', b) }, 'image/png') };
+      /* ---------- paint library dialog ---------- */
+      var pDirty = false;
+      function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
+      function paintLabel() { $('pBtn').textContent = 'Paints (' + OWN.length + ')' }
+      function visIdx(f) {
+        var q = $('pQ').value.trim().toLowerCase(), show = $('pShow').value, out = [];
+        PAINTS.forEach(function (p, i) {
+          if (p[3] !== f) return; var own = ownSet.has(p[0]);
+          if (q && p[0].toLowerCase().indexOf(q) < 0) return;
+          if (show === 'own' && !own) return; if (show === 'not' && own) return;
+          out.push(i)
+        });
+        return out
+      }
+      function tileHTML(i) {
+        var p = PAINTS[i], own = ownSet.has(p[0]);
+        return '<button class="tile' + (own ? ' own' : '') + '" data-i="' + i + '" title="' + esc(p[0]) + '"><span class="sw2" style="background:' + esc(p[1]) + '"></span><span class="nm">' + esc(p[0]) + '</span>'
+          + (p[3] === 'Custom' ? '<span class="rm" data-rm="' + i + '" title="Delete this custom paint">×</span>' : '') + '<span class="ck">' + (own ? '✓' : '+') + '</span></button>'
+      }
+      function renderPaints() {
+        var fam = $('pFam').value, st = $('pGrid').scrollTop, html = '';
+        FAMS.forEach(function (f) {
+          if (fam && fam !== f) return;
+          var items = visIdx(f); if (!items.length) return;
+          var tot = 0, ow = 0; PAINTS.forEach(function (p) { if (p[3] === f) { tot++; if (ownSet.has(p[0])) ow++ } });
+          html += '<div class="pg"><div class="pgh"><span>' + f + ' · ' + ow + '/' + tot + '</span><span class="sp"></span><button data-g="' + f + '" data-a="1">Select all</button><button data-g="' + f + '" data-a="0">Clear</button></div><div class="pgrid">' + items.map(tileHTML).join('') + '</div></div>'
+        });
+        $('pGrid').innerHTML = html || '<div class="pnone">No paints match.</div>'; $('pGrid').scrollTop = st;
+        $('pSub').textContent = OWN.length + ' selected of ' + PAINTS.length; paintLabel()
+      }
+      function touched() { pDirty = true; savePaints(); rebuildPaints(); renderPaints() }
+      function openPaints() { $('pnt').style.display = 'grid'; renderPaints(); if (matchMedia('(hover:hover)').matches) $('pQ').focus() }
+      /* mixes are recomputed once, when the dialog closes, so ticking boxes stays instant */
+      function closePaints() {
+        $('pnt').style.display = 'none';
+        if (pDirty) {
+          pDirty = false; clusters.forEach(function (c) { c.rec = null });
+          if (clusters.length) { build(); render(); mixAll() }
+        }
+      }
+      $('pFam').innerHTML = '<option value="">All families</option>' + FAMS.map(function (f) { return '<option>' + f + '</option>' }).join('');
+      $('pBtn').onclick = openPaints; $('pClose').onclick = closePaints;
+      $('pnt').onmousedown = function (e) { if (e.target === $('pnt')) closePaints() };
+      $('pQ').oninput = renderPaints; $('pFam').onchange = renderPaints; $('pShow').onchange = renderPaints;
+      $('pGrid').onclick = function (e) {
+        var rm = e.target.closest('[data-rm]');
+        if (rm) { var p = PAINTS[+rm.dataset.rm], ci = CUSTOM.indexOf(p); if (ci >= 0) { CUSTOM.splice(ci, 1); PAINTS.splice(+rm.dataset.rm, 1); ownSet.delete(p[0]); touched() } return }
+        var g = e.target.closest('[data-g]');
+        if (g) { visIdx(g.dataset.g).forEach(function (i) { if (g.dataset.a === '1') ownSet.add(PAINTS[i][0]); else ownSet.delete(PAINTS[i][0]) }); touched(); return }
+        var t = e.target.closest('.tile');
+        if (t) { var n = PAINTS[+t.dataset.i][0]; if (ownSet.has(n)) ownSet.delete(n); else ownSet.add(n); touched() }
+      };
+      $('pReset').onclick = function () { ownSet = new Set(OWNED_DEFAULT); touched() };
+      $('pCustBtn').onclick = function () { $('pcf').hidden = !$('pcf').hidden };
+      $('pAdd').onclick = function () {
+        var nm = $('pcName').value.trim(), hx = $('pcHex').value.toUpperCase(), st = Math.max(.1, Math.min(8, +$('pcStr').value || 1));
+        if (!nm) { $('pcMsg').textContent = 'Give the paint a name.'; return }
+        if (PAINTS.some(function (p) { return p[0].toLowerCase() === nm.toLowerCase() })) { $('pcMsg').textContent = 'A paint with that name already exists.'; return }
+        var p = [nm, hx, st, 'Custom']; PAINTS.push(p); CUSTOM.push(p); ownSet.add(nm);
+        $('pcName').value = ''; $('pcMsg').textContent = 'Added ' + nm + '.'; touched()
+      };
+      paintLabel();
       /* ---------- pan / zoom / click ---------- */
       function applyT() {
         stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
@@ -1461,6 +2368,8 @@
       /* type a number to jump to that color */
       var typed = '', tt = null;
       addEventListener('keydown', function (e) {
+        var openD = ['pnt', 'gen', 'prt'].filter(function (id) { return $(id).style.display === 'grid' })[0];
+        if (openD) { if (e.key === 'Escape') ({ pnt: closePaints, gen: closeGen, prt: closePrint })[openD](); return }
         if (fs.style.display === 'flex') { if (e.key === 'Escape') closeFs(); else if (e.key === 'ArrowRight') stepFs(1); else if (e.key === 'ArrowLeft') stepFs(-1); return } if (e.target.tagName === 'INPUT') return;
         if (e.key === 'Escape') { sel.clear(); render(); return }
         if (/^[0-9]$/.test(e.key)) {
