@@ -1084,32 +1084,227 @@
         border-bottom: 1px solid var(--line)
       }
     }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      align-self: center;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px
+    }
+
+    .tabs button {
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 18px;
+      background: transparent;
+      color: var(--mute);
+      font-weight: 600
+    }
+
+    .tabs button.on {
+      background: var(--accent);
+      color: var(--bg)
+    }
+
+    #saved {
+      align-self: center
+    }
+
+    #genview {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 330px 1fr
+    }
+
+    body[data-tab="paint"] #genview {
+      display: none
+    }
+
+    body[data-tab="gen"] main {
+      display: none
+    }
+
+    body[data-tab="gen"] #pBtn,
+    body[data-tab="gen"] #opts {
+      display: none
+    }
+
+    .gside {
+      overflow: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-right: 1px solid var(--line);
+      background: var(--panel)
+    }
+
+    .gf {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .desc {
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--mute)
+    }
+
+    .gmain {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0
+    }
+
+    .gtb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+      flex-wrap: wrap
+    }
+
+    .gsp {
+      flex: 1
+    }
+
+    .seg {
+      display: flex;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden
+    }
+
+    .seg button {
+      border: 0;
+      border-radius: 0
+    }
+
+    .seg button.on {
+      background: var(--accent);
+      color: var(--bg)
+    }
+
+    #gvp {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      background: var(--bg)
+    }
+
+    #gst {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: 0 0
+    }
+
+    #gst canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: none;
+      background: #fff
+    }
+
+    #gst canvas.on {
+      display: block
+    }
+
+    #gst.px canvas {
+      image-rendering: pixelated
+    }
+
+    #gEmpty {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--mute);
+      padding: 30px;
+      pointer-events: none
+    }
+
+    .gfoot {
+      padding: 6px 12px;
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+      font-size: 12px;
+      color: var(--mute);
+      min-height: 28px
+    }
+
+    .warn {
+      padding: 8px 10px;
+      border: 1px solid #e6b800;
+      border-radius: 8px;
+      background: rgba(230, 184, 0, .12);
+      font-size: 12px;
+      line-height: 1.35
+    }
+
+    .warn[hidden] {
+      display: none
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: none;
+      max-width: 90vw;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      font-size: 13px
+    }
+
+    @media (max-width: 860px) {
+      #genview {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr
+      }
+
+      .gside {
+        max-height: 45vh;
+        border-right: 0;
+        border-bottom: 1px solid var(--line)
+      }
+    }
   </style>
 </head>
 
-<body>
+<body data-tab="paint">
   <header>
     <div class="hr bar">
       <h1><img class="logo" src="assets/favicon-96x96.png" alt="">Paint by Number Studio</h1>
-      <div class="up">
-        <label class="btn" id="lImg"><span id="nImg">Upload</span><input type="file" id="fImg" accept="image/*"></label>
-        <span class="cap">Painted image</span>
+      <div class="tabs" role="tablist">
+        <button id="tPaint" class="on" role="tab">Painting</button>
+        <button id="tGen" role="tab">Generating</button>
       </div>
-      <div class="up">
-        <label class="btn" id="lTpl"><span id="nTpl">Upload</span><input type="file" id="fTpl" accept="image/*"></label>
-        <span class="cap">Template</span>
-      </div>
-      <button id="resetImg">Clear Images</button>
-
+      <span id="saved" class="desc"></span>
       <div class="rt">
+        <button id="bPrint">Print</button>
         <details id="file" class="dd">
-          <summary>File</summary>
+          <summary>Project</summary>
           <div class="optp r menu">
-            <button id="mGen">Generate from photo…</button>
-            <button id="mPrint">Print template…</button>
-            <button id="mSave">Save painting…</button>
-            <label class="btn" id="mLoad">Load painting…<input type="file" id="fLoad"
-                accept=".json,application/json"></label>
+            <button id="mNew">New project</button>
+            <label class="btn">Open project…<input type="file" id="fOpen" accept=".json,application/json"></label>
+            <button id="mExport">Export project…</button>
           </div>
         </details>
         <button id="pBtn">Paints</button>
@@ -1141,14 +1336,6 @@
         <details id="opts" class="dd">
           <summary>Options</summary>
           <div class="optp r">
-            <label class="g">Max # <input type="number" id="maxn" min="1" max="99" value="24"
-                style="width:58px;padding:4px"></label>
-            <label class="g">Merge similar <input type="range" id="tol" min="0" max="40" value="6"><span
-                id="tolv">6</span></label>
-            <label class="g">Ignore specks <input type="range" id="min" min="0" max="20" value="20"><span
-                id="minv">0.20%</span></label>
-            <label class="g">Clean specks (px) <input type="range" id="clean" min="0" max="600" value="80"><span
-                id="cleanv">80</span></label>
             <label class="g">Paints/mix <select id="kmax">
                 <option>2</option>
                 <option selected>3</option>
@@ -1157,7 +1344,6 @@
                 <option value="pct" selected>Percents</option>
                 <option value="parts">Parts</option>
               </select></label>
-            <button id="redo" title="Discard manual number edits and re-read the template">Re-detect numbers</button>
             <button id="resetOpt">Restore Defaults</button>
           </div>
         </details>
@@ -1191,6 +1377,69 @@
       </div>
     </aside>
   </main>
+  <section id="genview">
+    <div class="gside">
+      <label class="btn gup"><span id="gName">Upload photo</span><input type="file" id="gFile" accept="image/*"></label>
+      <div class="gf"><label class="g2">Detail <select id="gPre">
+            <option value="simple">Simple</option>
+            <option value="std" selected>Standard</option>
+            <option value="det">Detailed</option>
+            <option value="custom">Custom</option>
+          </select></label>
+        <div class="desc">Quick starting points. Changing any setting below switches this to Custom.</div>
+      </div>
+      <div class="gf"><label class="g2">Colors <input type="range" id="gK" min="4" max="24" value="12"><span
+            id="gKv">12</span></label>
+        <div class="desc">How many paints you'll mix. More colors look more realistic but make more regions to paint.
+        </div>
+      </div>
+      <div class="gf"><label class="g2">Flatten <select id="gF">
+            <option value="0">Off</option>
+            <option value="1">Low</option>
+            <option value="2" selected>Medium</option>
+            <option value="3">High</option>
+          </select></label>
+        <div class="desc">Smooths fine texture (fur, grass, noise) before colors are chosen while keeping real edges
+          sharp, so it doesn't break into hundreds of tiny patches. Higher means smoother, simpler regions.</div>
+      </div>
+      <div class="gf"><label class="g2">Narrowest <span><input type="number" id="gMM" min="1" max="12" step="0.5"
+              value="4.5" style="width:64px"> mm</span></label>
+        <div class="desc">The width of the smallest region on the printed sheet, at this Print width: every region is at
+          least this wide (only its tips may be thinner), so match it to your smallest brush. Long thin strands
+          are kept. Bigger means fewer, larger regions. A region too small for a legible number is flagged.</div>
+      </div>
+      <div class="gf"><label class="g2">Print width <span><input type="number" id="gPW" min="2" max="40" step="0.5"
+              value="7.5" style="width:64px"> in</span></label>
+        <div class="desc">How wide the finished template will be on paper. Narrowest is measured on the paper, so a
+          smaller print simplifies the picture more. You can still print at another size later.</div>
+      </div>
+      <div class="gf"><label class="g2"><input type="checkbox" id="gKeep" checked> Keep fine details</label>
+        <div class="desc">Lets a small spot that clearly stands out (like an eye's highlight) stay as its own region
+          even if it has little paint area. It is still at least Narrowest wide.</div>
+      </div>
+      <div id="gWarn" class="warn" hidden></div>
+      <div class="gf"><button id="gUse" disabled>Use in Painting tab</button>
+        <div class="desc" id="gApplied"></div>
+      </div>
+    </div>
+    <div class="gmain">
+      <div class="gtb">
+        <div class="seg" id="gSeg"><button data-v="orig">Original</button><button data-v="paint">Painted</button><button
+            data-v="tpl" class="on">Template</button></div>
+        <span class="gsp"></span>
+        <label><input type="checkbox" id="gNum" checked> Numbers</label>
+        <button id="gZm">−</button><span id="gZl" class="desc">100%</span><button id="gZp">+</button><button
+          id="gFit">Fit</button><button id="g100">100%</button>
+      </div>
+      <div id="gvp">
+        <div id="gst"><canvas id="gOrig"></canvas><canvas id="gPaint"></canvas><canvas id="gTpl" class="on"></canvas>
+        </div>
+        <div id="gEmpty">Upload a photo to begin.</div>
+      </div>
+      <div class="gfoot" id="gBadge"></div>
+    </div>
+  </section>
+  <div id="toast"></div>
   <div id="fs"></div>
   <div id="pnt">
     <div class="pbox">
@@ -1220,50 +1469,6 @@
       </div>
     </div>
   </div>
-  <div id="gen">
-    <div class="pbox">
-      <div class="phd">
-        <h2>Generate from photo<span id="gStat"></span></h2>
-        <div><button id="gUse" disabled>Use this painting</button> <button id="gClose">Close</button></div>
-      </div>
-      <div class="gbody">
-        <div class="gctl">
-          <label class="btn gup"><span id="gName">Choose photo</span><input type="file" id="gFile"
-              accept="image/*"></label>
-          <label class="g2">Detail <select id="gPre">
-              <option value="simple">Simple</option>
-              <option value="std" selected>Standard</option>
-              <option value="det">Detailed</option>
-              <option value="custom">Custom</option>
-            </select></label>
-          <label class="g2">Colors <input type="range" id="gK" min="4" max="24" value="12"><span
-              id="gKv">12</span></label>
-          <label class="g2">Flatten texture <select id="gF">
-              <option value="0">Off</option>
-              <option value="1">Low</option>
-              <option value="2" selected>Medium</option>
-              <option value="3">High</option>
-            </select></label>
-          <label class="g2">Narrowest area <span><input type="number" id="gMM" min="1" max="12" step="0.5" value="3.5"
-                style="width:64px"> mm</span></label>
-          <label class="g2">Print width <span><input type="number" id="gPW" min="2" max="40" step="0.5" value="7.5"
-                style="width:64px"> in</span></label>
-          <label class="g2"><input type="checkbox" id="gNum" checked> Numbers on preview</label>
-          <div class="hint2">No part of the template will be narrower than "Narrowest area" when printed at the print
-            width. Raise it, or lower the colors, for bigger and simpler regions.</div>
-        </div>
-        <div class="gprev">
-          <figure><canvas id="gPaint"></canvas>
-            <figcaption>Painted</figcaption>
-          </figure>
-          <figure><canvas id="gTpl"></canvas>
-            <figcaption>Template</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div id="prt">
     <div class="pbox">
       <div class="phd">
@@ -1291,6 +1496,7 @@
             <option>600</option>
           </select></label>
         <label class="g2"><input type="checkbox" id="pKey"> Add a color key page</label>
+        <div class="warn" id="pWarn" hidden></div>
         <div class="hint2" id="pInfo"></div>
       </div>
       <div class="pft"><button id="pPng">Download PNG</button><button id="pGo">Print</button></div>
@@ -1317,16 +1523,6 @@
       var savedTheme = 'dark'; try { savedTheme = localStorage.getItem('pbn:theme') || 'dark' } catch (e) { }
       setTheme(savedTheme === 'light' ? 'light' : 'dark');
       $('theme').onclick = function () { setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark') };
-      var HINT0 = '<div>Upload the <b>Painted image</b> and the <b>Template</b> to begin.<br>Wheel = zoom, drag = pan, click = select a color. Type a number to jump to it.</div>';
-      function showPending() {
-        var msg = (!img && !tplImg) ? HINT0
-          : img ? '<div><b>Painted image loaded.</b><br>Upload the <b>Template</b> to continue.</div>'
-            : '<div><b>Template loaded.</b><br>Upload the <b>Painted image</b> to continue.</div>';
-        $('hint').innerHTML = msg; $('hint').style.display = '';
-        $('info').textContent = (!img && !tplImg) ? 'No image loaded.' : img ? 'Waiting for the template…' : 'Waiting for the painted image…';
-        $('prog').hidden = true; list.innerHTML = ''; $('selInfo').innerHTML = '<div>No color selected</div>'
-      }
-      showPending();
       /* close the Options dropdown when clicking elsewhere */
       document.addEventListener('mousedown', function (e) { ['opts', 'disp', 'file'].forEach(function (id) { var d = $(id); if (d.open && !d.contains(e.target)) d.open = false }) });
       var FAMS = ['Neutrals', 'Reds & Pinks', 'Oranges', 'Yellows', 'Greens', 'Blues', 'Purples', 'Earth tones', 'Custom'];
@@ -1396,12 +1592,10 @@
       function d2(a, b) { var x = a.r - b.r, y = a.g - b.g, z = a.b - b.b; return x * x + y * y + z * z }
       /* ---------- loading ---------- */
       function loadImg(file, cb) { if (!file) return; var u = URL.createObjectURL(file), im = new Image(); im.onload = function () { cb(im, file); URL.revokeObjectURL(u) }; im.src = u }
-      $('fImg').onchange = function (e) { loadImg(e.target.files[0], function (im, f) { img = im; $('nImg').textContent = f.name; $('lImg').title = f.name; skey = 'pbn:' + f.name + ':' + im.naturalWidth; try { store = JSON.parse(localStorage.getItem(skey) || '{}') } catch (x) { store = {} } try { rset = new Set(JSON.parse(localStorage.getItem(skey + ':r') || '[]')) } catch (x) { rset = new Set() } analyze() }) };
-      $('fTpl').onchange = function (e) { loadImg(e.target.files[0], function (im, f) { tplImg = im; $('nTpl').textContent = f.name; $('lTpl').title = f.name; if (img) analyze() }) };
       function drawTpl() { if (!W || !tplImg) return; tcv.width = W; tcv.height = H; var c = tcv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.imageSmoothingQuality = 'high'; c.drawImage(tplImg, 0, 0, W, H); tcv.style.display = 'none' }
       $('showNum').onchange = $('showOut').onchange = function () { drawOverlay() };
       function analyze(fresh) {
-        if (!img || !tplImg) { showPending(); return } regs = null;
+        if (!img || !tplImg) regs = null;
         var s = Math.min(1, MAXD / Math.max(img.naturalWidth, img.naturalHeight));
         W = Math.round(img.naturalWidth * s); H = Math.round(img.naturalHeight * s); cv.width = W; cv.height = H;
         ctx.imageSmoothingEnabled = false; ctx.drawImage(img, 0, 0, W, H); orig = ctx.getImageData(0, 0, W, H);
@@ -1577,9 +1771,9 @@
         note = lines;
         save(); build(); render()
       }
-      function save() { store = {}; clusters.forEach(function (c) { if (c.num || c.done) store[c.hex] = { n: c.num, done: c.done, m: c.man ? 1 : 0, i: c.inf ? 1 : 0, t: c.trust ? 1 : 0 } }); try { localStorage.setItem(skey, JSON.stringify(store)) } catch (e) { } }
+      function save() { store = {}; clusters.forEach(function (c) { if (c.num || c.done) store[c.hex] = { n: c.num, done: c.done, m: c.man ? 1 : 0, i: c.inf ? 1 : 0, t: c.trust ? 1 : 0 } }); try { localStorage.setItem(skey, JSON.stringify(store)) } catch (e) { } touchProject(); }
       /* ---------- painting mode: per-region progress ---------- */
-      function saveRegs() { try { localStorage.setItem(skey + ':r', JSON.stringify(Array.from(rset))) } catch (e) { } }
+      function saveRegs() { try { localStorage.setItem(skey + ':r', JSON.stringify(Array.from(rset))) } catch (e) { } touchProject(); }
       function ensureRegions() {
         if (regs || !labels) return regs;
         var n = W * H, ro = new Int32Array(n).fill(-1), st = new Int32Array(n), rl = [], rs = [];
@@ -1728,6 +1922,7 @@
         var dpr = window.devicePixelRatio || 1, cw = Math.round(view.clientWidth * dpr), ch = Math.round(view.clientHeight * dpr);
         if (ovl.width !== cw || ovl.height !== ch) { ovl.width = cw; ovl.height = ch } else octx.clearRect(0, 0, cw, ch);
         if (!labels) return;
+        if (!(scale > .01) || !view.clientWidth) return;
         var paint = isPaint(), hl = hlRGB(), fillSel = !!hl && !$('outSel').checked, any = sel.size > 0, ready = allNumbered();
         var wantO = $('showOut').checked && ready, wantN = $('showNum').checked && ready, wantS = $('outSel').checked && !!hl && any;
         if (!(wantO || wantN || wantS)) return;
@@ -1908,19 +2103,38 @@
           D[p] = v
         }
       }
-      /* separable box blur on the RGB channels (the "flatten texture" step) */
-      function blurPass(s, t, w, h, r, hor) {
-        var n1 = hor ? h : w, n2 = hor ? w : h, st1 = hor ? w * 4 : 4, st2 = hor ? 4 : w * 4;
-        for (var a = 0; a < n1; a++) for (var c = 0; c < 3; c++) {
-          var base = a * st1 + c, sum = 0, cnt = 0, i;
-          for (i = 0; i <= r && i < n2; i++) { sum += s[base + i * st2]; cnt++ }
-          for (i = 0; i < n2; i++) {
-            t[base + i * st2] = sum / cnt;
-            var add = i + r + 1, rem = i - r;
-            if (add < n2) { sum += s[base + add * st2]; cnt++ }
-            if (rem >= 0) { sum -= s[base + rem * st2]; cnt-- }
+      /* ---------- generator pipeline ----------
+         1. Resize to a working size tied to the print (about 6 px per printed mm).
+         2. Edge-preserving smoothing in CIELAB: flattens fur/grass/noise but never blends across a real edge,
+            so k-means does not invent in-between colours along every boundary.
+         3. k-means palette in CIELAB, every pixel takes its nearest colour.
+         4. Light majority smoothing, then merging by area: small regions join their nearest-coloured neighbour,
+            so long thin strands (fur, hair) survive as their own regions instead of being rounded into blobs.
+         5. Slivers far thinner than Narrowest are regrown into their neighbours along the photo's edges.
+         6. Number room: a region too small to print a legible number is regrown into its neighbours, unless it is
+            a distinct fine detail (then it stays, unnumbered and flagged). */
+      /* bilateral filter on Lab: averages only with neighbours of similar colour */
+      function bilateral(L, w, h, rad, sig, passes) {
+        var S = L, T = new Float32Array(L.length), ox = [], oy = [], sw0 = [], dx, dy, x, y, j;
+        for (dy = -rad; dy <= rad; dy++) for (dx = -rad; dx <= rad; dx++) { var r2 = dx * dx + dy * dy; if (r2 <= rad * rad + rad) { ox.push(dx); oy.push(dy); sw0.push(Math.exp(-r2 / (rad * rad))) } }
+        var NL = 1024, span = 9 * 2 * sig * sig, inv = NL / span, RL = new Float32Array(NL), K = ox.length, od = new Int32Array(K), sw = new Float32Array(sw0);
+        for (j = 0; j < K; j++) od[j] = (oy[j] * w + ox[j]) * 3;
+        for (j = 0; j < NL; j++) RL[j] = Math.exp(-(j / inv) / (2 * sig * sig));
+        for (var ps = 0; ps < passes; ps++) {
+          for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+            var p = (y * w + x) * 3, l0 = S[p], a0 = S[p + 1], b0 = S[p + 2], ws = 0, sl = 0, sa = 0, sb = 0, inner = x >= rad && y >= rad && x < w - rad && y < h - rad;
+            for (j = 0; j < K; j++) {
+              var q;
+              if (inner) q = p + od[j]; else { var xx = x + ox[j], yy = y + oy[j]; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue; q = (yy * w + xx) * 3 }
+              var l1 = S[q], a1 = S[q + 1], b1 = S[q + 2], dl = l1 - l0, da = a1 - a0, db = b1 - b0, ii = ((dl * dl + da * da + db * db) * inv) | 0;
+              if (ii >= NL) continue;
+              var wt = sw[j] * RL[ii]; ws += wt; sl += wt * l1; sa += wt * a1; sb += wt * b1
+            }
+            T[p] = sl / ws; T[p + 1] = sa / ws; T[p + 2] = sb / ws
           }
+          var t = S === L ? new Float32Array(L.length) : S; S = T; T = t
         }
+        return S
       }
       var LINLUT = (function () { var a = new Float32Array(256); for (var i = 0; i < 256; i++) a[i] = s2l(i / 255); return a })();
       function toLab(d, n) {
@@ -1951,7 +2165,7 @@
           for (j = 0; j < m; j++) { acc += dmin[j]; if (acc >= rr) { pick = j; break } }
         }
         var sum = new Float64Array(k * 3), cnt = new Int32Array(k);
-        for (var it = 0; it < 10; it++) {
+        for (var it = 0; it < 15; it++) {
           sum.fill(0); cnt.fill(0);
           for (j = 0; j < m; j++) {
             var bd = 1e30, bi = 0;
@@ -1965,69 +2179,228 @@
         }
         return C
       }
-      /* 3x3 majority vote: absorbs single-pixel speckle but keeps real edges */
-      function majority(lb, w, h, k, passes) {
-        var out = new Uint16Array(lb.length), cnt = new Uint8Array(k), a = new Uint16Array(9), x, y, i, j, m;
-        for (var ps = 0; ps < passes; ps++) {
-          for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
-            i = y * w + x; m = 0;
-            for (var dy = -1; dy <= 1; dy++) { var yy = y + dy; if (yy < 0 || yy >= h) continue; for (var dx = -1; dx <= 1; dx++) { var xx = x + dx; if (xx < 0 || xx >= w) continue; a[m++] = lb[yy * w + xx] } }
-            for (j = 0; j < m; j++) cnt[a[j]]++;
-            var cur = lb[i], bl = cur, bc = cnt[cur];
-            for (j = 0; j < m; j++) if (cnt[a[j]] > bc) { bc = cnt[a[j]]; bl = a[j] }
-            for (j = 0; j < m; j++) cnt[a[j]] = 0;
-            out[i] = bl
-          }
-          var t = lb; lb = out; out = t
+      /* circular mode filter: each pixel takes the most common colour around it (ties keep the current one) */
+      function modeFilter(lb, w, h, k, rad) {
+        var off = [], dx, dy, x, y, j;
+        for (dy = -rad; dy <= rad; dy++) for (dx = -rad; dx <= rad; dx++) if (dx * dx + dy * dy <= rad * rad + rad) off.push(dx, dy);
+        var out = new Uint16Array(lb.length), cnt = new Uint16Array(k), seen = new Uint16Array(off.length / 2), K = off.length, od = new Int32Array(K / 2);
+        for (j = 0; j < K; j += 2) od[j / 2] = off[j + 1] * w + off[j];
+        for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+          var m = 0, p = y * w + x, v;
+          if (x >= rad && y >= rad && x < w - rad && y < h - rad) for (j = 0; j < K / 2; j++) { v = lb[p + od[j]]; if (!cnt[v]) seen[m++] = v; cnt[v]++ }
+          else for (j = 0; j < K; j += 2) { var xx = x + off[j], yy = y + off[j + 1]; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue; v = lb[yy * w + xx]; if (!cnt[v]) seen[m++] = v; cnt[v]++ }
+          var cur = lb[y * w + x], best = cur, bc = cnt[cur];
+          for (j = 0; j < m; j++) { if (cnt[seen[j]] > bc) { bc = cnt[seen[j]]; best = seen[j] } cnt[seen[j]] = 0 }
+          out[y * w + x] = best
         }
-        return lb
+        return out
       }
-      /* Remove everything narrower than 2r: keep only pixels covered by a disk of radius r that fits inside their own color.
-         Each removed piece (smallest first) is merged into the touching color nearest to it. Returns pixels changed. */
-      function removeThin(lb, w, h, k, r, C, L) {
-        var n = w * h, BIG = 60000, R3 = Math.round(r * 3), D = new Uint16Array(n), E = new Uint16Array(n), x, y, p, a;
+      /* chamfer distance (3-4 units) that only travels between pixels of the same colour */
+      function chamferSame(D, lb, w, h) {
+        var x, y, p, v, a;
+        for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+          p = y * w + x; v = D[p]; if (!v) continue; a = lb[p];
+          if (x > 0 && lb[p - 1] === a && D[p - 1] + 3 < v) v = D[p - 1] + 3;
+          if (y > 0) {
+            if (lb[p - w] === a && D[p - w] + 3 < v) v = D[p - w] + 3;
+            if (x > 0 && lb[p - w - 1] === a && D[p - w - 1] + 4 < v) v = D[p - w - 1] + 4;
+            if (x < w - 1 && lb[p - w + 1] === a && D[p - w + 1] + 4 < v) v = D[p - w + 1] + 4
+          }
+          D[p] = v
+        }
+        for (y = h - 1; y >= 0; y--) for (x = w - 1; x >= 0; x--) {
+          p = y * w + x; v = D[p]; if (!v) continue; a = lb[p];
+          if (x < w - 1 && lb[p + 1] === a && D[p + 1] + 3 < v) v = D[p + 1] + 3;
+          if (y < h - 1) {
+            if (lb[p + w] === a && D[p + w] + 3 < v) v = D[p + w] + 3;
+            if (x < w - 1 && lb[p + w + 1] === a && D[p + w + 1] + 4 < v) v = D[p + w + 1] + 4;
+            if (x > 0 && lb[p + w - 1] === a && D[p + w - 1] + 4 < v) v = D[p + w - 1] + 4
+          }
+          D[p] = v
+        }
+      }
+      /* distance of every pixel to the edge of its region (image border counts as an edge), as geoOf measures it */
+      function edgeDist(lb, w, h) {
+        var D = new Uint16Array(w * h), x, y, p, a;
         for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
           p = y * w + x; a = lb[p];
-          D[p] = ((x > 0 && lb[p - 1] !== a) || (x < w - 1 && lb[p + 1] !== a) || (y > 0 && lb[p - w] !== a) || (y < h - 1 && lb[p + w] !== a)) ? 0 : BIG
+          D[p] = (x === 0 || y === 0 || x === w - 1 || y === h - 1 || lb[p - 1] !== a || lb[p + 1] !== a || lb[p - w] !== a || lb[p + w] !== a) ? 0 : 60000
         }
-        chamfer(D, w, h);
-        for (p = 0; p < n; p++) E[p] = D[p] >= R3 ? 0 : BIG;
-        chamfer(E, w, h);
-        var seen = new Uint8Array(n), st = new Int32Array(n), ord = new Int32Array(n), pos = 0, cs = [], cl = [];
-        for (var s0 = 0; s0 < n; s0++) {
-          if (seen[s0] || E[s0] <= R3) continue;
-          var a0 = lb[s0], sp = 0, start = pos; st[sp++] = s0; seen[s0] = 1;
+        chamfer(D, w, h); return D
+      }
+      /* Seeded region growing: pixels marked free are handed out to the surrounding regions, cheapest colour match
+         first, so they follow the photo's edges. A freed pixel never returns to the colour it was freed from. */
+      function regrow(lb, free, L, C, w, h, nFree) {
+        var NB = 400, head = new Int32Array(NB).fill(-1), tail = new Int32Array(NB).fill(-1), cap = nFree * 4 + 4,
+          ep = new Int32Array(cap), el = new Uint16Array(cap), en = new Int32Array(cap), ne = 0, cur = NB, p, q, x, y, d;
+        var push = function (p, a) {
+          if (lb[p] === a || ne >= cap) return;
+          var dl = L[p * 3] - C[a * 3], da = L[p * 3 + 1] - C[a * 3 + 1], db = L[p * 3 + 2] - C[a * 3 + 2], b = Math.min(NB - 1, Math.sqrt(dl * dl + da * da + db * db) * 2 | 0);
+          ep[ne] = p; el[ne] = a; en[ne] = -1; if (tail[b] < 0) head[b] = ne; else en[tail[b]] = ne; tail[b] = ne; ne++; if (b < cur) cur = b
+        };
+        var nbr = function (p, fn) { x = p % w; if (x > 0) fn(p - 1); if (x < w - 1) fn(p + 1); if (p >= w) fn(p - w); if (p < w * h - w) fn(p + w) };
+        for (p = 0; p < w * h; p++) if (free[p]) { (function (pp) { nbr(pp, function (qq) { if (!free[qq]) push(pp, lb[qq]) }) })(p) }
+        while (cur < NB) {
+          var e = head[cur]; if (e < 0) { cur++; continue }
+          head[cur] = en[e]; if (head[cur] < 0) tail[cur] = -1;
+          p = ep[e]; if (!free[p]) continue;
+          free[p] = 0; var a = el[e]; lb[p] = a;
+          nbr(p, function (qq) { if (free[qq]) push(qq, a) })
+        }
+      }
+      /* Region-adjacency merging: the weakest region joins the touching region whose colour matches it best,
+         so neighbouring small pieces (an eye's pupil and rim, a patch of fur) combine into one meaningful region
+         instead of each being dropped.
+         D omitted: size is area; merged regions are re-queued until every region has lim px.
+         D given:   size is the largest inscribed disk (max of D); a region whose disk is below lim merges, and a region
+                    that just changed waits for the next round, when its disk is measured again.
+         A weak region whose colour is far from everything around it stays if its size reaches keepLim (fine details).
+         Returns the number of merges. */
+      function mergeRegions(lb, w, h, L, C, lim, keepLim, D) {
+        var n = w * h, ro = new Int32Array(n).fill(-1), st = new Int32Array(n), lab = [], area = [], S = [], key = [], merges = 0, x, y, p, q, a, b;
+        for (var s = 0; s < n; s++) {
+          if (ro[s] >= 0) continue;
+          var la = lb[s], sp = 0, id = lab.length, cn = 0, sl = 0, sa = 0, sb = 0, mx = 0; st[sp++] = s; ro[s] = id;
           while (sp) {
-            p = st[--sp]; ord[pos++] = p; x = p % w; y = (p / w) | 0;
-            if (x > 0 && !seen[p - 1] && lb[p - 1] === a0 && E[p - 1] > R3) { seen[p - 1] = 1; st[sp++] = p - 1 }
-            if (x < w - 1 && !seen[p + 1] && lb[p + 1] === a0 && E[p + 1] > R3) { seen[p + 1] = 1; st[sp++] = p + 1 }
-            if (y > 0 && !seen[p - w] && lb[p - w] === a0 && E[p - w] > R3) { seen[p - w] = 1; st[sp++] = p - w }
-            if (y < h - 1 && !seen[p + w] && lb[p + w] === a0 && E[p + w] > R3) { seen[p + w] = 1; st[sp++] = p + w }
+            p = st[--sp]; x = p % w; cn++; if (D && D[p] > mx) mx = D[p]; sl += L[p * 3]; sa += L[p * 3 + 1]; sb += L[p * 3 + 2];
+            if (x > 0 && ro[p - 1] < 0 && lb[p - 1] === la) { ro[p - 1] = id; st[sp++] = p - 1 }
+            if (x < w - 1 && ro[p + 1] < 0 && lb[p + 1] === la) { ro[p + 1] = id; st[sp++] = p + 1 }
+            if (p >= w && ro[p - w] < 0 && lb[p - w] === la) { ro[p - w] = id; st[sp++] = p - w }
+            if (p < n - w && ro[p + w] < 0 && lb[p + w] === la) { ro[p + w] = id; st[sp++] = p + w }
           }
-          cs.push(start); cl.push(pos - start)
+          lab.push(la); area.push(cn); S.push(sl, sa, sb); key.push(D ? mx : cn)
         }
-        if (!cs.length) return 0;
-        var idx = cs.map(function (_, q) { return q }).sort(function (u, v) { return cl[u] - cl[v] }), tally = new Int32Array(k), changed = 0;
-        idx.forEach(function (q) {
-          var s1 = cs[q], len = cl[q], A = lb[ord[s1]], sl = 0, sa = 0, sb = 0, j, p2, x2, y2, t, touched = [];
-          for (j = s1; j < s1 + len; j++) {
-            p2 = ord[j]; sl += L[p2 * 3]; sa += L[p2 * 3 + 1]; sb += L[p2 * 3 + 2]; x2 = p2 % w; y2 = (p2 / w) | 0;
-            if (x2 > 0 && lb[p2 - 1] !== A) { t = lb[p2 - 1]; if (!tally[t]++) touched.push(t) }
-            if (x2 < w - 1 && lb[p2 + 1] !== A) { t = lb[p2 + 1]; if (!tally[t]++) touched.push(t) }
-            if (y2 > 0 && lb[p2 - w] !== A) { t = lb[p2 - w]; if (!tally[t]++) touched.push(t) }
-            if (y2 < h - 1 && lb[p2 + w] !== A) { t = lb[p2 + w]; if (!tally[t]++) touched.push(t) }
-          }
-          if (!touched.length) return;
-          sl /= len; sa /= len; sb /= len;
-          var best = touched[0], bd = 1e30;
-          touched.forEach(function (t2) {
-            var d = Math.pow(sl - C[t2 * 3], 2) + Math.pow(sa - C[t2 * 3 + 1], 2) + Math.pow(sb - C[t2 * 3 + 2], 2);
-            if (d < bd) { bd = d; best = t2 } tally[t2] = 0
+        var nr = lab.length, par = new Int32Array(nr), nb = new Array(nr), done = new Uint8Array(nr), i;
+        for (i = 0; i < nr; i++) { par[i] = i; nb[i] = new Map() }
+        var link = function (a, b) { nb[a].set(b, (nb[a].get(b) || 0) + 1); nb[b].set(a, (nb[b].get(a) || 0) + 1) };
+        for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+          p = y * w + x; a = ro[p];
+          if (x < w - 1 && ro[p + 1] !== a) link(a, ro[p + 1]);
+          if (y < h - 1 && ro[p + w] !== a) link(a, ro[p + w])
+        }
+        var find = function (i) { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i] } return i };
+        /* fold region a into region b (b's colour wins); the smaller neighbour map is moved */
+        var fold = function (a, b) {
+          var keepLab = area[a] > area[b] ? lab[a] : lab[b];
+          if (nb[a].size > nb[b].size) { var t = a; a = b; b = t }
+          par[a] = b; area[b] += area[a]; S[b * 3] += S[a * 3]; S[b * 3 + 1] += S[a * 3 + 1]; S[b * 3 + 2] += S[a * 3 + 2]; lab[b] = keepLab; done[b] = D ? 1 : 0; merges++;
+          nb[a].forEach(function (len, c) {
+            if (c === b) return;
+            nb[b].set(c, (nb[b].get(c) || 0) + len); var m = nb[c]; m.delete(a); m.set(b, (m.get(b) || 0) + len)
           });
-          for (j = s1; j < s1 + len; j++) lb[ord[j]] = best;
-          changed += len
-        });
-        return changed
+          nb[b].delete(a); nb[a] = null; return b
+        };
+        /* binary min-heap of [area, id] */
+        var hk = [], hv = [];
+        var hpush = function (k2, v) { var j = hk.length; hk.push(k2); hv.push(v); while (j) { var u = (j - 1) >> 1; if (hk[u] <= hk[j]) break; var t1 = hk[u]; hk[u] = hk[j]; hk[j] = t1; t1 = hv[u]; hv[u] = hv[j]; hv[j] = t1; j = u } };
+        var hpop = function () {
+          var v = hv[0], lk = hk.pop(), lv = hv.pop(); if (hk.length) {
+            hk[0] = lk; hv[0] = lv; var j = 0, N = hk.length;
+            for (; ;) { var l = 2 * j + 1, r = l + 1, m = j; if (l < N && hk[l] < hk[m]) m = l; if (r < N && hk[r] < hk[m]) m = r; if (m === j) break; var t1 = hk[m]; hk[m] = hk[j]; hk[j] = t1; t1 = hv[m]; hv[m] = hv[j]; hv[j] = t1; j = m }
+          } return v
+        };
+        var limOf = function (i) { return typeof lim === 'number' ? lim : lim[lab[i]] };
+        for (i = 0; i < nr; i++) if (key[i] < limOf(i)) hpush(key[i], i);
+        while (hk.length) {
+          var ak = hk[0]; a = hpop();
+          if (par[a] !== a || done[a] || (D ? key[a] : area[a]) !== ak || ak >= limOf(a)) continue;
+          var ml = S[a * 3] / area[a], ma = S[a * 3 + 1] / area[a], mb = S[a * 3 + 2] / area[a], per = 0, best = -1, bs = 1e30, minDE = 1e30;
+          nb[a].forEach(function (len) { per += len });
+          nb[a].forEach(function (len, c) {
+            var t = lab[c], e1 = ml - C[t * 3], e2 = ma - C[t * 3 + 1], e3 = mb - C[t * 3 + 2], de = Math.sqrt(e1 * e1 + e2 * e2 + e3 * e3);
+            if (de < minDE) minDE = de;
+            var sc = de * (1.3 - .6 * len / per); if (sc < bs) { bs = sc; best = c }
+          });
+          if (best < 0) continue;
+          if (key[a] >= keepLim && minDE >= 20) { done[a] = 1; continue } /* a clearly distinct little feature: keep it */
+          b = fold(a, best);
+          /* any touching region of the same colour is now the same painted area */
+          var again = true;
+          while (again) { again = false; var same = -1; nb[b].forEach(function (len, c) { if (same < 0 && lab[c] === lab[b]) same = c }); if (same >= 0) { b = fold(same, b); again = true } }
+          if (!D && area[b] < lim) hpush(area[b], b)
+        }
+        for (p = 0; p < n; p++) lb[p] = lab[find(ro[p])];
+        return merges
+      }
+      function generate(photo, p) {
+        var pwMm = p.pw * 25.4, W0 = photo.naturalWidth, H0 = photo.naturalHeight;
+        var sc = Math.min(1400 / Math.max(W0, H0), 6 * pwMm / W0, 2), w = Math.max(2, Math.round(W0 * sc)), h = Math.max(2, Math.round(H0 * sc)), n = w * h, i, j;
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(photo, 0, 0, w, h);
+        var raw = x.getImageData(0, 0, w, h).data, pxmm = w / pwMm, mmpp = 1 / pxmm;
+        /* 2. flatten: edge-preserving smoothing, stronger for higher Flatten */
+        var L0 = toLab(raw, n), F = [[0, 0, 0], [Math.max(1, Math.round(.3 * pxmm)), 7, 2], [Math.max(1, Math.round(.25 * pxmm)), 12, 2], [Math.max(2, Math.round(.5 * pxmm)), 12, 4]][p.flat | 0] || [0, 0, 0];
+        var L = F[2] ? bilateral(L0, w, h, F[0], F[1], F[2]) : L0;
+        /* 3. palette */
+        var C = kmeans(L, n, p.k), k = C.length / 3, lb = new Uint16Array(n);
+        for (i = 0; i < n; i++) {
+          var l0 = L[i * 3], a0 = L[i * 3 + 1], b0 = L[i * 3 + 2], bd = 1e30, bi = 0;
+          for (j = 0; j < k; j++) { var dl = l0 - C[j * 3], da = a0 - C[j * 3 + 1], db = b0 - C[j * 3 + 2], d = dl * dl + da * da + db * db; if (d < bd) { bd = d; bi = j } }
+          lb[i] = bi
+        }
+        /* 4./5. Regions are judged by area, like a painter would: a long thin strand of fur with enough paint area
+           is a good region, so it stays. d = Narrowest in px.
+           - light 3x3 majority smoothing removes speckle without rounding everything into blobs;
+           - a region under 3 d^2 of area joins the touching region nearest in colour, smallest first
+             (a clearly distinct spot of at least d^2/2 is exempt when "Keep fine details" is on);
+           - slivers thinner than about a third of Narrowest are handed to their neighbours along the photo's edges;
+           - every region holds a disk of Narrowest width at the print size (only tails may be thinner), so the
+             smallest region on the sheet is Narrowest wide. The regions never depend on Numbers. */
+        var dpx = p.mm * pxmm, AR = Math.max(4, Math.round(3 * dpx * dpx)), keepA = p.keep ? Math.round(dpx * dpx / 2) : 1e9;
+        var Rt = Math.max(2, Math.round(3 * .35 * dpx / 2)), need = Math.max(3, Math.ceil(3 * dpx / 2)), keepMin = 1e9;
+        var free = new Uint8Array(n), thin = new Uint8Array(n), E = new Uint16Array(n), q, it;
+        lb = modeFilter(lb, w, h, k, 1); lb = modeFilter(lb, w, h, k, 1);
+        mergeRegions(lb, w, h, L, C, AR, keepA);
+        for (it = 0; it < 3; it++) {
+          var D = edgeDist(lb, w, h), nFree = 0;
+          for (q = 0; q < n; q++) E[q] = D[q] >= Rt ? 0 : 60000;
+          chamferSame(E, lb, w, h);
+          for (q = 0; q < n; q++) { free[q] = E[q] > Rt + 4 ? 1 : 0; nFree += free[q] } /* +4: about a pixel of slack */
+          if (!nFree || nFree >= n) break;
+          regrow(lb, free, L, C, w, h, nFree);
+          mergeRegions(lb, w, h, L, C, AR, keepA)
+        }
+        for (it = 0; it < 8; it++) { if (!mergeRegions(lb, w, h, L, C, need, keepMin, edgeDist(lb, w, h))) break }
+        /* number room (always, so the Numbers checkbox never changes the regions): a region whose number cannot print
+           at NUM_MIN at this print width is handed out to its neighbours, unless it is a fine detail that clearly
+           stands out ("Keep fine details"); those stay and are flagged as unnumbered */
+        for (it = 0; it < 4; it++) {
+          var G0 = geoOf(lb, w, h), cn0 = new Int32Array(k), o0 = [], num0 = new Int32Array(k), r;
+          for (q = 0; q < n; q++) cn0[lb[q]]++;
+          for (j = 0; j < k; j++) if (cn0[j]) o0.push(j); o0.sort(function (u, v) { return cn0[v] - cn0[u] }); o0.forEach(function (c2, rk) { num0[c2] = rk + 1 });
+          var P0 = numPlace(G0, num0, mmpp, .25, NUM_MAX), nr0 = G0.rl.length, bad0 = new Uint8Array(nr0), nb0 = 0;
+          for (r = 0; r < nr0; r++) if (P0.f[r] < NUM_MIN) { bad0[r] = 1; nb0++ }
+          if (!nb0) break;
+          if (p.keep) {
+            var ar0 = new Float64Array(nr0 * 4), mde = new Float32Array(nr0).fill(1e9), ro0 = G0.ro;
+            for (q = 0; q < n; q++) { r = ro0[q]; ar0[r * 4] += L[q * 3]; ar0[r * 4 + 1] += L[q * 3 + 1]; ar0[r * 4 + 2] += L[q * 3 + 2]; ar0[r * 4 + 3]++ }
+            var cmp = function (r1, r2) {
+              if (r1 === r2 || !bad0[r1]) return;
+              var e1 = ar0[r1 * 4] / ar0[r1 * 4 + 3] - ar0[r2 * 4] / ar0[r2 * 4 + 3], e2 = ar0[r1 * 4 + 1] / ar0[r1 * 4 + 3] - ar0[r2 * 4 + 1] / ar0[r2 * 4 + 3], e3 = ar0[r1 * 4 + 2] / ar0[r1 * 4 + 3] - ar0[r2 * 4 + 2] / ar0[r2 * 4 + 3];
+              mde[r1] = Math.min(mde[r1], Math.sqrt(e1 * e1 + e2 * e2 + e3 * e3))
+            };
+            for (q = 0; q < n; q++) { if (q % w < w - 1) { cmp(ro0[q], ro0[q + 1]); cmp(ro0[q + 1], ro0[q]) } if (q < n - w) { cmp(ro0[q], ro0[q + w]); cmp(ro0[q + w], ro0[q]) } }
+            for (r = 0; r < nr0; r++) if (bad0[r] && mde[r] >= 20) { bad0[r] = 0; nb0-- }
+          }
+          if (!nb0) break;
+          var nf0 = 0; for (q = 0; q < n; q++) { free[q] = bad0[G0.ro[q]]; nf0 += free[q] }
+          if (nf0 >= n) break;
+          thin.set(free); regrow(lb, free, L, C, w, h, nf0);
+          var sm0 = modeFilter(lb, w, h, k, 2); for (q = 0; q < n; q++) if (thin[q]) lb[q] = sm0[q]; /* no combs where neighbours met */
+          mergeRegions(lb, w, h, L, C, AR, keepA); mergeRegions(lb, w, h, L, C, need, keepMin, edgeDist(lb, w, h))
+        }
+        
+        /* palette from the photo's real (unsmoothed) colours */
+        var cnt = new Float64Array(k), sr = new Float64Array(k), sg = new Float64Array(k), sb2 = new Float64Array(k);
+        for (i = 0; i < n; i++) { var qq = lb[i]; cnt[qq]++; sr[qq] += raw[i * 4]; sg[qq] += raw[i * 4 + 1]; sb2[qq] += raw[i * 4 + 2] }
+        var ord = []; for (j = 0; j < k; j++) if (cnt[j] > 0) ord.push(j);
+        ord.sort(function (u, v) { return cnt[v] - cnt[u] });
+        var map = new Int32Array(k).fill(-1); ord.forEach(function (o, m) { map[o] = m });
+        var pal = ord.map(function (o) { return { r: Math.round(sr[o] / cnt[o]), g: Math.round(sg[o] / cnt[o]), b: Math.round(sb2[o] / cnt[o]), count: cnt[o] } });
+        for (i = 0; i < n; i++) lb[i] = map[lb[i]];
+        var painted = new ImageData(w, h), pd = painted.data;
+        for (i = 0; i < n; i++) { var pc = pal[lb[i]]; pd[i * 4] = pc.r; pd[i * 4 + 1] = pc.g; pd[i * 4 + 2] = pc.b; pd[i * 4 + 3] = 255 }
+        return { w: w, h: h, labels: lb, pal: pal, painted: painted, geo: geoOf(lb, w, h), nums: pal.map(function (_, m) { return m + 1 }), p: p }
       }
       /* regions, outline edges and the roomiest spot of each region, for any label map */
       function geoOf(lb, w, h) {
@@ -2060,7 +2433,39 @@
         var nr = rl.length, bd = new Int32Array(nr).fill(-1), bp = new Int32Array(nr), br = new Float32Array(nr);
         for (p = 0; p < n; p++) { var r = ro[p]; if (D[p] > bd[r]) { bd[r] = D[p]; bp[r] = p } }
         for (q = 0; q < nr; q++) br[q] = bd[q] / 3 + .5;
-        return { w: w, h: h, ro: ro, rl: rl, ei: ei, et: et, bp: bp, br: br }
+        return { w: w, h: h, ro: ro, rl: rl, ei: ei, et: et, bp: bp, br: br, D: D }
+      }
+      /* Where each region's number goes and how big it can be: the largest number whose glyph box (with 8% to spare
+         and lineMm clear of the outline) fits inside the region, wherever the region is widest for it, so a long
+         thin region still gets a number. Ties at maxFont go to the spot deepest inside the region.
+         Returns { x, y (source px), f (font mm) } per region; cached on G. */
+      function numPlace(G, nums, mmpp, lineMm, maxFont) {
+        var key = [mmpp, lineMm, maxFont, nums.join()].join('|'); if (G.np && G.np.key === key) return G.np;
+        var w = G.w, h = G.h, n = w * h, ro = G.ro, D = G.D, nr = G.rl.length, hd = new Float32Array(n), x, y, p, r, t;
+        for (y = 0; y < h; y++) for (x = 0; x < w;) {
+          p = y * w + x; r = ro[p]; var x1 = x; while (x1 + 1 < w && ro[p + x1 + 1 - x] === r) x1++;
+          for (var xx = x; xx <= x1; xx++) hd[y * w + xx] = Math.min(xx + .5 - x, x1 + .5 - xx);
+          x = x1 + 1
+        }
+        var g = lineMm / mmpp, cap = maxFont / mmpp, B = .365 * 1.08, A = new Float32Array(nr), best = new Float32Array(nr), bd = new Int32Array(nr).fill(-1), bp = new Int32Array(nr);
+        for (r = 0; r < nr; r++) A[r] = .278 * String(nums[G.rl[r]] || 0).length * 1.08;
+        for (p = 0; p < n; p++) {
+          r = ro[p]; var a = A[r], b0 = best[r], m = hd[p];
+          if ((m - g) / a < b0 - 1e-6 || (b0 >= cap && D[p] <= bd[r])) continue;
+          y = (p / w) | 0;
+          for (t = 0; ; t++) {
+            if (t) {
+              if (y - t < 0 || y + t >= h || ro[p - t * w] !== r || ro[p + t * w] !== r) break;
+              m = Math.min(m, hd[p - t * w], hd[p + t * w]); if ((m - g) / a < b0 - 1e-6) break
+            }
+            var fv = Math.min((m - g) / a, (t + .5 - g) / B, cap);
+            if (fv > best[r] + 1e-6 || (fv >= best[r] - 1e-6 && D[p] > bd[r])) { best[r] = fv; bd[r] = D[p]; bp[r] = p }
+            if ((t + .5 - g) / B >= Math.min((m - g) / a, cap)) break
+          }
+        }
+        var X = new Float32Array(nr), Y = new Float32Array(nr), F = new Float32Array(nr);
+        for (r = 0; r < nr; r++) { X[r] = bp[r] % w + .5; Y[r] = ((bp[r] / w) | 0) + .5; F[r] = best[r] * mmpp }
+        return G.np = { key: key, x: X, y: Y, f: F }
       }
       /* draw the printable template: black outlines on white, numbers in the roomiest spot of each region.
          o = { scale: output px per source px, pxMm: output px per mm, lineMm, numbers, minFont, maxFont (mm) } */
@@ -2080,85 +2485,13 @@
         c.putImageData(im, 0, 0);
         if (!o.numbers) return;
         c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        var P = numPlace(G, nums, s / o.pxMm, Math.max(o.lineMm, th / o.pxMm), o.maxFont);
         for (var r = 0; r < G.rl.length; r++) {
           var num = nums[G.rl[r]]; if (!num) continue;
-          var nd = String(num).length, rad = G.br[r] * s - th, fit = 1.8 * rad / Math.sqrt(Math.pow(.6 * nd, 2) + 1) / o.pxMm;
-          if (fit < o.minFont) continue; /* no room for a legible number: leave this region unnumbered */
-          c.font = 'bold ' + (Math.min(fit, o.maxFont) * o.pxMm).toFixed(1) + 'px Arial,"Liberation Sans",sans-serif';
-          var pp = G.bp[r]; c.fillText(String(num), ((pp % G.w) + .5) * s, (((pp / G.w) | 0) + .5) * s)
+          if (P.f[r] < o.minFont) continue; /* no room for a legible number: leave this region unnumbered */
+          var fpx = P.f[r] * o.pxMm; c.font = 'bold ' + fpx.toFixed(1) + 'px Arial,"Liberation Sans",sans-serif';
+          c.fillText(String(num), P.x[r] * s, P.y[r] * s + NUM_DY * fpx)
         }
-      }
-      /* photo -> { labels, palette, painted preview, template geometry } */
-      function generate(photo, p) {
-        var s = Math.min(1, 1400 / Math.max(photo.naturalWidth, photo.naturalHeight)), w = Math.max(2, Math.round(photo.naturalWidth * s)), h = Math.max(2, Math.round(photo.naturalHeight * s)), n = w * h, i, j;
-        var c = document.createElement('canvas'); c.width = w; c.height = h;
-        var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(photo, 0, 0, w, h);
-        var im = x.getImageData(0, 0, w, h), raw = new Uint8ClampedArray(im.data), rad = Math.round(p.flat * w / 900);
-        if (rad > 0) { var tmp = new Uint8ClampedArray(im.data.length); blurPass(im.data, tmp, w, h, rad, true); blurPass(tmp, im.data, w, h, rad, false) }
-        var L = toLab(im.data, n), C = kmeans(L, n, p.k), k = C.length / 3, lb = new Uint16Array(n);
-        for (i = 0; i < n; i++) {
-          var l0 = L[i * 3], a0 = L[i * 3 + 1], b0 = L[i * 3 + 2], bd = 1e30, bi = 0;
-          for (j = 0; j < k; j++) { var dl = l0 - C[j * 3], da = a0 - C[j * 3 + 1], db = b0 - C[j * 3 + 2], d = dl * dl + da * da + db * db; if (d < bd) { bd = d; bi = j } }
-          lb[i] = bi
-        }
-        lb = majority(lb, w, h, k, 1 + p.flat);
-        var r = Math.max(1, p.mm / 2 * w / (p.pw * 25.4)); /* half the narrowest area, in working pixels */
-        for (var it = 0; it < 3; it++) if (!removeThin(lb, w, h, k, r, C, L)) break;
-        var cnt = new Float64Array(k), sr = new Float64Array(k), sg = new Float64Array(k), sb = new Float64Array(k);
-        for (i = 0; i < n; i++) { var q = lb[i]; cnt[q]++; sr[q] += raw[i * 4]; sg[q] += raw[i * 4 + 1]; sb[q] += raw[i * 4 + 2] }
-        var ord = []; for (j = 0; j < k; j++) if (cnt[j] > 0) ord.push(j);
-        ord.sort(function (u, v) { return cnt[v] - cnt[u] });
-        var map = new Int32Array(k).fill(-1); ord.forEach(function (o, m) { map[o] = m });
-        var pal = ord.map(function (o) { return { r: Math.round(sr[o] / cnt[o]), g: Math.round(sg[o] / cnt[o]), b: Math.round(sb[o] / cnt[o]), count: cnt[o] } });
-        for (i = 0; i < n; i++) lb[i] = map[lb[i]];
-        var painted = new ImageData(w, h), pd = painted.data;
-        for (i = 0; i < n; i++) { var pc = pal[lb[i]]; pd[i * 4] = pc.r; pd[i * 4 + 1] = pc.g; pd[i * 4 + 2] = pc.b; pd[i * 4 + 3] = 255 }
-        return { w: w, h: h, labels: lb, pal: pal, painted: painted, geo: geoOf(lb, w, h), nums: pal.map(function (_, m) { return m + 1 }), p: p }
-      }
-      /* ---------- generator dialog ---------- */
-      var GS = { photo: null, photoURL: '', name: '', res: null, params: null, timer: 0 };
-      var PRE = { simple: [8, 3, 5], std: [12, 2, 3.5], det: [20, 1, 2.5] }; /* [colors, flatten, narrowest mm] */
-      function imgFromURL(u) { return new Promise(function (ok, bad) { var i = new Image(); i.onload = function () { ok(i) }; i.onerror = function () { bad(new Error('image failed to load')) }; i.src = u }) }
-      function canvasOf(d, w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(d, 0, 0); return c }
-      function genParams() { return { k: +$('gK').value, flat: +$('gF').value, mm: +$('gMM').value || 3, pw: +$('gPW').value || 7.5 } }
-      function applyParams(p) { $('gK').value = p.k; $('gKv').textContent = p.k; $('gF').value = p.flat; $('gMM').value = p.mm; $('gPW').value = p.pw }
-      function genOpts(R, numbers) { return { scale: 1, pxMm: R.w / (R.p.pw * 25.4), lineMm: .25, numbers: numbers, minFont: 2.2, maxFont: 4.5 } }
-      function scheduleGen() { clearTimeout(GS.timer); if (!GS.photo) return; $('gStat').textContent = 'Updating…'; $('gUse').disabled = true; GS.timer = setTimeout(runGen, 300) }
-      function runGen() { var p = genParams(); GS.params = p; GS.res = generate(GS.photo, p); drawGenPreview() }
-      function drawGenPreview() {
-        var R = GS.res; if (!R) return;
-        var pc = $('gPaint'); pc.width = R.w; pc.height = R.h; pc.getContext('2d').putImageData(R.painted, 0, 0);
-        drawTemplate($('gTpl'), R.geo, R.nums, genOpts(R, $('gNum').checked));
-        $('gStat').textContent = R.pal.length + ' colors · ' + R.geo.rl.length + ' regions'; $('gUse').disabled = false
-      }
-      function openGen() { $('file').open = false; if (GS.params) applyParams(GS.params); $('gen').style.display = 'grid'; if (GS.photo && !GS.res) scheduleGen(); else drawGenPreview() }
-      function closeGen() { $('gen').style.display = 'none' }
-      $('gFile').onchange = function (e) {
-        var f = e.target.files[0]; if (!f) return; var u = URL.createObjectURL(f);
-        imgFromURL(u).then(function (im) {
-          GS.photo = im; GS.name = f.name; GS.res = null; $('gName').textContent = f.name;
-          var s = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
-          c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-          GS.photoURL = c.toDataURL('image/jpeg', .9); URL.revokeObjectURL(u); scheduleGen()
-        }).catch(function () { $('gStat').textContent = 'Could not open that image.' })
-      };
-      $('gPre').onchange = function () { var v = PRE[this.value]; if (!v) return; applyParams({ k: v[0], flat: v[1], mm: v[2], pw: +$('gPW').value || 7.5 }); scheduleGen() };
-      $('gK').oninput = function () { $('gKv').textContent = this.value };
-      ['gK', 'gF', 'gMM', 'gPW'].forEach(function (id) { $(id).onchange = function () { if (id !== 'gPW') $('gPre').value = 'custom'; scheduleGen() } });
-      $('gNum').onchange = drawGenPreview;
-      $('gClose').onclick = closeGen; $('gen').onmousedown = function (e) { if (e.target === $('gen')) closeGen() };
-      $('gUse').onclick = function () { closeGen(); if (labels) ask('This replaces the current painting. Save it first if you want to keep it.', 'Yes, replace', useGenerated); else useGenerated() };
-      function useGenerated() {
-        var R = GS.res; if (!R) return;
-        var pc = canvasOf(R.painted, R.w, R.h), tc = document.createElement('canvas');
-        drawTemplate(tc, R.geo, R.nums, genOpts(R, true));
-        Promise.all([imgFromURL(pc.toDataURL('image/png')), imgFromURL(tc.toDataURL('image/png'))]).then(function (ims) {
-          $('nImg').textContent = GS.name || 'Generated'; $('nTpl').textContent = 'Generated template';
-          installPainting({
-            W: R.w, H: R.h, orig: R.painted, labels: R.labels.slice(), img: ims[0], tpl: ims[1], key: 'pbn:gen:' + Date.now(), rset: [], note: ['Generated: ' + R.pal.length + ' colors'],
-            clusters: R.pal.map(function (c, i) { return { r: c.r, g: c.g, b: c.b, count: c.count, num: i + 1, man: true, inf: false, trust: false, done: false } })
-          })
-        })
       }
       /* one entry point for "a painting is ready": used by Generate and by Load */
       function installPainting(P) {
@@ -2170,51 +2503,259 @@
         stage.style.width = W + 'px'; stage.style.height = H + 'px';
         drawTpl(); $('hint').style.display = 'none'; save(); saveRegs(); resetView(); build(); render(); mixAll()
       }
+      /* ===== project, tabs, generating view, autosave, print ===== */
+      var NUM_MIN = 1.8, NUM_MAX = 5; /* printed font size range, mm: 1.8 mm bold digits are about 1.3 mm tall */
+      /* Bold Arial digits are .556 em wide and .73 em tall; drawn with textBaseline 'middle' plus NUM_DY they are centred. */
+      var NUM_DY = .079;
+      var GS = { photo: null, photoURL: '', name: '', res: null, params: null, applied: '', view: 'tpl', fitted: false, timer: 0, draftDirty: false };
+      var PRE = { simple: [8, 3, 6], std: [12, 2, 4.5], det: [20, 1, 2] }; /* [colors, flatten, narrowest mm] */
+      var GV = { orig: 'gOrig', paint: 'gPaint', tpl: 'gTpl' };
+      var curTab = 'paint', gz = { s: 1, x: 0, y: 0 }, tpT = 0, PRG = null;
 
-      /* ---------- save / load ---------- */
+      function say(m) { var t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(say.t); say.t = setTimeout(function () { t.style.display = 'none' }, 5000) }
+      function imgFromURL(u) { return new Promise(function (ok, bad) { var i = new Image(); i.onload = function () { ok(i) }; i.onerror = function () { bad(new Error('image failed to load')) }; i.src = u }) }
+      function canvasOf(d, w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(d, 0, 0); return c }
+      function tplOpts(w, pw, numbers, s) { return { scale: s, pxMm: w * s / (pw * 25.4), lineMm: .25, numbers: numbers, minFont: NUM_MIN, maxFont: NUM_MAX } }
+
+      /* ---- tabs ---- */
+      function setTab(t) {
+        curTab = t; document.body.dataset.tab = t;
+        $('tPaint').classList.toggle('on', t === 'paint'); $('tGen').classList.toggle('on', t === 'gen');
+        if (t === 'paint') { if (scale < .01) resetView(); else applyT() }
+        else if (GS.res) { if (!GS.fitted) { gFit(); GS.fitted = true } else gApply() }
+        else if (GS.photo) scheduleGen();
+        touchProject()
+      }
+      $('tPaint').onclick = function () { setTab('paint') }; $('tGen').onclick = function () { setTab('gen') };
+
+      /* ---- the painting itself ---- */
+      function showEmpty() {
+        $('hint').innerHTML = '<div>No painting yet.<br>Open the <b>Generating</b> tab, add a photo, and press <b>Use in Painting tab</b>.<br>Wheel = zoom, drag = pan, click = select a color.</div>';
+        $('hint').style.display = ''; $('info').textContent = 'No painting yet.'; $('prog').hidden = true
+      }
+      function installPainting(P) {
+        gen++; closeFs(); skey = P.key; store = {}; rset = new Set(P.rset || []);
+        W = P.W; H = P.H; cv.width = W; cv.height = H; orig = P.orig; labels = P.labels; clusters = P.clusters;
+        regs = null; numC = null; sel.clear(); note = P.note || [];
+        clusters.forEach(function (c) { c.hex = hexOf(c); c.rec = null });
+        stage.style.width = W + 'px'; stage.style.height = H + 'px'; $('hint').style.display = 'none';
+        scale = 0; save(); saveRegs(); if (curTab === 'paint') resetView(); build(); render(); mixAll()
+      }
+      function clearPainting() {
+        gen++; closeFs(); orig = null; labels = null; clusters = []; regs = null; numC = null; sel.clear(); W = 0; H = 0; note = []; curOrder = []; rset = new Set();
+        cv.width = 1; cv.height = 1; stage.style.width = ''; stage.style.height = ''; list.innerHTML = ''; $('selInfo').innerHTML = '<div>No color selected</div>';
+        showEmpty(); drawOverlay()
+      }
+      function useGenerated() {
+        var R = GS.res; if (!R) return;
+        installPainting({
+          W: R.w, H: R.h, orig: new ImageData(new Uint8ClampedArray(R.painted.data), R.w, R.h), labels: R.labels.slice(), key: 'pbn:gen:' + Date.now(), rset: [], note: ['Generated: ' + R.pal.length + ' colors'],
+          clusters: R.pal.map(function (c, i) { return { r: c.r, g: c.g, b: c.b, count: c.count, num: i + 1, man: true, inf: false, trust: false, done: false } })
+        });
+        GS.applied = genKey(GS.params); GS.draftDirty = true; saveAssets(); genApplied(); touchProject()
+      }
+
+      /* ---- autosave (IndexedDB): painting assets, progress, and the photo + settings draft ---- */
+      function idbDo(mode, fn) {
+        return new Promise(function (ok, bad) {
+          var rq = indexedDB.open('pbn-studio', 1);
+          rq.onupgradeneeded = function () { rq.result.createObjectStore('kv') };
+          rq.onerror = function () { bad(rq.error) };
+          rq.onsuccess = function () {
+            var db = rq.result, t = db.transaction('kv', mode), res = fn(t.objectStore('kv'));
+            t.oncomplete = function () { db.close(); ok(res && res.result) };
+            t.onerror = function () { db.close(); bad(t.error) }
+          }
+        })
+      }
+      function idbSet(k, v) { return idbDo('readwrite', function (s) { s.put(v, k) }) }
+      function idbGet(k) { return idbDo('readonly', function (s) { return s.get(k) }) }
+      function idbDel(k) { return idbDo('readwrite', function (s) { s.delete(k) }) }
+      function saveAssets() {
+        if (!labels) return Promise.resolve();
+        return idbSet('assets', { v: 2, W: W, H: H, painted: orig.data, labels: labels, key: skey, applied: GS.applied, pal: clusters.map(function (c) { return { r: c.r, g: c.g, b: c.b, count: c.count } }) }).catch(function () { })
+      }
+      function touchProject() { clearTimeout(tpT); tpT = setTimeout(flushProject, 700) }
+      function flushProject() {
+        var jobs = [];
+        if (labels) jobs.push(idbSet('state', { key: skey, tab: curTab, rset: Array.from(rset), clusters: clusters.map(function (c) { return { num: c.num, done: c.done } }) }));
+        if (GS.draftDirty) { GS.draftDirty = false; jobs.push(idbSet('draft', { photoURL: GS.photoURL, name: GS.name, params: GS.params, view: GS.view, applied: GS.applied })) }
+        if (jobs.length) Promise.all(jobs).then(function () { $('saved').textContent = 'Autosaved ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) }).catch(function () { $('saved').textContent = 'Autosave unavailable' })
+      }
+      addEventListener('pagehide', flushProject);
+      function restoreSession() {
+        return Promise.all([idbGet('assets'), idbGet('draft'), idbGet('state')]).then(function (r) {
+          var A = r[0], D = r[1], S = r[2], chain = Promise.resolve();
+          if (D) {
+            GS.photoURL = D.photoURL || ''; GS.name = D.name || ''; GS.params = D.params || null; GS.view = D.view || 'tpl'; GS.applied = D.applied || '';
+            if (GS.params) applyParams(GS.params); $('gName').textContent = GS.name || 'Upload photo'; gShow(GS.view);
+            if (GS.photoURL) chain = imgFromURL(GS.photoURL).then(function (im) { GS.photo = im })
+          }
+          return chain.then(function () {
+            if (A && A.labels && A.labels.length === A.W * A.H) {
+              var st = S && S.key === A.key ? S : null;
+              installPainting({
+                W: A.W, H: A.H, orig: new ImageData(new Uint8ClampedArray(A.painted), A.W, A.H), labels: A.labels, key: A.key, rset: st ? st.rset : [], note: ['Restored your last session'],
+                clusters: A.pal.map(function (c, i) { var f = (st && st.clusters[i]) || {}; return { r: c.r, g: c.g, b: c.b, count: c.count, num: f.num || i + 1, man: true, inf: false, trust: false, done: !!f.done } })
+              });
+              if (!GS.applied) GS.applied = A.applied || ''
+            }
+            if ((S && S.tab === 'gen') || (!A && GS.photo)) setTab('gen'); else genApplied()
+          })
+        }).catch(function () { })
+      }
+
+      /* ---- one-file project: photo + painted + template + settings + progress ---- */
       function b64(buf) { var u = new Uint8Array(buf), s = '', i; for (i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s) }
       function unb64(s) { var b = atob(s), u = new Uint8Array(b.length), i; for (i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u }
       function packBuf(view) { return new Response(new Blob([view]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer().then(b64) }
       function unpackBuf(s) { return new Response(new Blob([unb64(s)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer() }
       function download(name, blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href) }, 4000) }
-      function savePainting() {
-        $('file').open = false; if (!labels) { $('info').textContent = 'Nothing to save yet.'; return }
-        var tc = document.createElement('canvas'); tc.width = W; tc.height = H; var t2 = tc.getContext('2d'); t2.fillStyle = '#fff'; t2.fillRect(0, 0, W, H); if (tplImg) t2.drawImage(tplImg, 0, 0, W, H);
-        var shown = $('nImg').textContent, base = (GS.name || (shown === 'Upload' ? '' : shown)).replace(/\.[^.]+$/, '').replace(/[^\w\- ]+/g, '').trim() || 'painting';
-        var S = {
-          app: 'pbn-studio', v: 1, saved: new Date().toISOString(), W: W, H: H, key: skey,
-          names: { img: shown, tpl: $('nTpl').textContent, photo: GS.name }, template: tc.toDataURL('image/png'), photo: GS.photoURL || null, gen: GS.params,
-          clusters: clusters.map(function (c) { return { r: c.r, g: c.g, b: c.b, count: c.count, num: c.num, man: c.man, inf: c.inf, trust: c.trust, done: c.done } }),
-          rset: Array.from(rset)
-        };
-        Promise.all([packBuf(orig.data), packBuf(labels)]).then(function (r) { S.painted = r[0]; S.labels = r[1]; download(base + '.pbn.json', new Blob([JSON.stringify(S)], { type: 'application/json' })) })
+      function exportProject() {
+        $('file').open = false;
+        if (!labels && !GS.photoURL) { say('Nothing to export yet.'); return }
+        var base = (GS.name || 'painting').replace(/\.[^.]+$/, '').replace(/[^\w\- ]+/g, '').trim() || 'painting', jobs = [];
+        var S = { app: 'pbn-studio', v: 2, type: 'project', saved: new Date().toISOString(), name: GS.name, photo: GS.photoURL || null, key: skey, settings: { draft: GS.params, applied: GS.applied, view: GS.view, tab: curTab } };
+        if (labels) {
+          var tc = document.createElement('canvas'), pw = (GS.params && GS.params.pw) || 7.5;
+          drawTemplate(tc, geoOf(labels, W, H), clusters.map(function (c) { return c.num || 0 }), tplOpts(W, pw, true, 1));
+          S.W = W; S.H = H; S.template = tc.toDataURL('image/png'); S.rset = Array.from(rset);
+          S.pal = clusters.map(function (c) { return { r: c.r, g: c.g, b: c.b, count: c.count, num: c.num, done: c.done } });
+          jobs = [packBuf(orig.data), packBuf(labels)]
+        }
+        Promise.all(jobs).then(function (r) { if (r.length) { S.painted = r[0]; S.labels = r[1] } download(base + '.pbn.json', new Blob([JSON.stringify(S)], { type: 'application/json' })) })
       }
-      function restorePainting(S) {
-        if (!S || S.app !== 'pbn-studio') throw new Error('this is not a PBN Studio save file');
-        var w = S.W, h = S.H;
-        return Promise.all([unpackBuf(S.painted), unpackBuf(S.labels), imgFromURL(S.template), S.photo ? imgFromURL(S.photo) : null]).then(function (r) {
-          var od = new Uint8ClampedArray(r[0]), lb = new Uint16Array(r[1]);
+      function openProject(S) {
+        if (!S || S.app !== 'pbn-studio' || S.v !== 2) throw new Error('this is not a PBN Studio project file');
+        var st = S.settings || {};
+        GS.res = null; GS.fitted = false; GS.photo = null; GS.photoURL = S.photo || ''; GS.name = S.name || ''; GS.params = st.draft || null; GS.applied = st.applied || ''; GS.view = st.view || 'tpl'; GS.draftDirty = true;
+        if (GS.params) applyParams(GS.params); $('gName').textContent = GS.name || 'Upload photo'; gShow(GS.view); drawGenPreview();
+        var photoP = S.photo ? imgFromURL(S.photo).then(function (im) { GS.photo = im }) : Promise.resolve();
+        var paintP = S.labels ? Promise.all([unpackBuf(S.painted), unpackBuf(S.labels)]).then(function (r) {
+          var w = S.W, h = S.H, od = new Uint8ClampedArray(r[0]), lb = new Uint16Array(r[1]);
           if (od.length !== w * h * 4 || lb.length !== w * h) throw new Error('the file looks incomplete');
-          var o = new ImageData(od, w, h);
-          return imgFromURL(canvasOf(o, w, h).toDataURL('image/png')).then(function (pimg) {
-            GS.photo = r[3]; GS.photoURL = S.photo || ''; GS.name = (S.names && S.names.photo) || ''; GS.params = S.gen || null; GS.res = null; $('gName').textContent = GS.name || 'Choose photo';
-            $('nImg').textContent = (S.names && S.names.img) || 'Upload'; $('nTpl').textContent = (S.names && S.names.tpl) || 'Upload';
-            installPainting({ W: w, H: h, orig: o, labels: lb, img: pimg, tpl: r[2], key: S.key || 'pbn:file:' + Date.now(), rset: S.rset, clusters: S.clusters, note: ['Loaded a saved painting'] })
-          })
-        })
+          installPainting({
+            W: w, H: h, orig: new ImageData(od, w, h), labels: lb, key: S.key || 'pbn:file:' + Date.now(), rset: S.rset, note: ['Opened a project'],
+            clusters: S.pal.map(function (c) { return { r: c.r, g: c.g, b: c.b, count: c.count, num: c.num, man: true, inf: false, trust: false, done: !!c.done } })
+          });
+          return saveAssets()
+        }) : Promise.resolve(clearPainting());
+        return Promise.all([photoP, paintP]).then(function () { flushProject(); setTab(st.tab === 'gen' ? 'gen' : 'paint') })
       }
-      $('fLoad').onchange = function (e) {
+      $('mExport').onclick = exportProject;
+      $('fOpen').onchange = function (e) {
         var f = e.target.files[0]; e.target.value = ''; $('file').open = false; if (!f) return;
         var fr = new FileReader();
         fr.onload = function () {
-          var S; try { S = JSON.parse(fr.result) } catch (x) { $('info').textContent = 'That file is not a valid save.'; return }
-          var go = function () { restorePainting(S).catch(function (x) { $('info').textContent = 'Could not load: ' + x.message }) };
-          if (labels) ask('Loading replaces the current painting. Save it first if you want to keep it.', 'Yes, load', go); else go()
+          var S; try { S = JSON.parse(fr.result) } catch (x) { say('That file is not a valid project.'); return }
+          var go = function () { openProject(S).catch(function (x) { say('Could not open: ' + x.message) }) };
+          if (labels || GS.photo) ask('Opening a project replaces the current one. Export it first if you want to keep it.', 'Yes, open', go); else go()
         };
         fr.readAsText(f)
       };
-      $('mGen').onclick = openGen; $('mSave').onclick = savePainting;
-      /* ---------- print ---------- */
+      $('mNew').onclick = function () {
+        $('file').open = false;
+        ask('Start a new project? The current photo, painting and progress are removed from this browser. Export it first if you want to keep it.', 'Yes, start new', function () {
+          GS.photo = null; GS.photoURL = ''; GS.name = ''; GS.res = null; GS.params = null; GS.applied = ''; GS.fitted = false; GS.draftDirty = false;
+          $('gName').textContent = 'Upload photo'; drawGenPreview(); clearPainting();
+          idbDel('assets').catch(function () { }); idbDel('draft').catch(function () { }); idbDel('state').catch(function () { }); setTab('gen')
+        })
+      };
+
+      /* ---- Generating tab ---- */
+      function genParams() { return { k: +$('gK').value, flat: +$('gF').value, mm: +$('gMM').value || 4.5, pw: +$('gPW').value || 7.5, keep: $('gKeep').checked, numbers: $('gNum').checked } }
+      /* the settings that shape the regions (Numbers only shows or hides them) */
+      function genKey(p) { if (typeof p === 'string') { try { p = JSON.parse(p) } catch (e) { return p } } if (!p) return ''; return JSON.stringify({ k: p.k, flat: p.flat, mm: p.mm, pw: p.pw, keep: p.keep }) }
+      function applyParams(p) {
+        $('gK').value = p.k; $('gKv').textContent = p.k; $('gF').value = p.flat; $('gMM').value = p.mm; $('gPW').value = p.pw; $('gKeep').checked = p.keep !== false; if (p.numbers !== undefined) $('gNum').checked = p.numbers;
+        var m = 'custom'; Object.keys(PRE).forEach(function (n) { if (PRE[n][0] === p.k && PRE[n][1] === p.flat && PRE[n][2] === p.mm) m = n }); $('gPre').value = m
+      }
+      function genOpts(R, numbers, s) {
+        if (!s) s = Math.min(2, Math.sqrt(8e6 / (R.w * R.h)));
+        return tplOpts(R.w, R.p.pw, numbers, s)
+      }
+      function scheduleGen() {
+        clearTimeout(GS.timer); GS.params = genParams(); GS.draftDirty = true; touchProject();
+        if (!GS.photo) return;
+        $('gBadge').textContent = 'Updating…'; $('gUse').disabled = true; GS.timer = setTimeout(runGen, 300)
+      }
+      function runGen() {
+        try { var p = genParams(); GS.params = p; GS.res = generate(GS.photo, p); drawGenPreview() }
+        catch (x) { say('Could not generate: ' + x.message); $('gBadge').textContent = '' }
+      }
+      function drawGenTpl() { var R = GS.res; drawTemplate($('gTpl'), R.geo, R.nums, genOpts(R, $('gNum').checked)) }
+      function drawGenPreview() {
+        var R = GS.res;
+        if (!R) { $('gEmpty').style.display = ''; $('gBadge').textContent = GS.photo ? 'Updating…' : ''; $('gWarn').hidden = true; $('gUse').disabled = true; genApplied(); return }
+        $('gEmpty').style.display = 'none';
+        var o = $('gOrig'), pc = $('gPaint'), tc = $('gTpl');
+        o.width = R.w; o.height = R.h; o.getContext('2d').drawImage(GS.photo, 0, 0, R.w, R.h);
+        pc.width = R.w; pc.height = R.h; pc.getContext('2d').putImageData(R.painted, 0, 0);
+        drawGenTpl();
+        [o, pc, tc].forEach(function (c) { c.style.width = R.w + 'px'; c.style.height = R.h + 'px' });
+        var got = R.pal.length, want = R.p.k;
+        $('gBadge').textContent = got + ' colors used' + (got !== want ? ' (of ' + want + ' requested)' : '') + ' · ' + R.geo.rl.length + ' regions';
+        $('gUse').disabled = false; genWarn(); genApplied(); gShow(GS.view);
+        if (!GS.fitted && curTab === 'gen') { gFit(); GS.fitted = true }
+      }
+      function genApplied() {
+        $('gApplied').textContent = !labels ? 'The Painting tab is empty.' : genKey(GS.applied) === genKey(GS.params) ? 'The Painting tab is using these settings.' : 'The Painting tab uses older settings. Applying replaces it and resets painting progress.'
+      }
+      /* number legibility: a region is "too small" if its number would print below NUM_MIN mm (as drawTemplate places it) */
+      function tinyNumbers(G, nums, mmPerPx, lineMm) {
+        var P = numPlace(G, nums, mmPerPx, lineMm, NUM_MAX), bad = 0, tot = 0, r;
+        for (r = 0; r < G.rl.length; r++) { if (!nums[G.rl[r]]) continue; tot++; if (P.f[r] < NUM_MIN) bad++ }
+        return { bad: bad, tot: tot }
+      }
+      function genWarn() {
+        var R = GS.res, el = $('gWarn'); el.hidden = true; if (!R || !$('gNum').checked) return;
+        var t = tinyNumbers(R.geo, R.nums, R.p.pw * 25.4 / R.w, .25); if (!t.bad) return;
+        el.hidden = false; el.textContent = '⚠ ' + t.bad + ' of ' + t.tot + ' regions are too small for a legible number and are left unnumbered. Raise Narrowest or Flatten, or print larger, to number them all.'
+      }
+      function gShow(v) {
+        if (!GV[v]) v = 'tpl'; GS.view = v;
+        Object.keys(GV).forEach(function (k2) { $(GV[k2]).classList.toggle('on', k2 === v) });
+        document.querySelectorAll('#gSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v) })
+      }
+      function gApply() { $('gst').style.transform = 'translate(' + gz.x + 'px,' + gz.y + 'px) scale(' + gz.s + ')'; $('gZl').textContent = Math.round(gz.s * 100) + '%'; $('gst').className = gz.s >= 3 ? 'px' : '' }
+      function gFit() {
+        var R = GS.res, vp = $('gvp'); if (!R || !vp.clientWidth) return;
+        gz.s = Math.min(vp.clientWidth / R.w, vp.clientHeight / R.h); gz.x = (vp.clientWidth - R.w * gz.s) / 2; gz.y = (vp.clientHeight - R.h * gz.s) / 2; gApply()
+      }
+      function gZoomAt(f, cx, cy) { var ns = Math.min(Math.max(gz.s * f, .05), 40); gz.x = cx - (cx - gz.x) * ns / gz.s; gz.y = cy - (cy - gz.y) * ns / gz.s; gz.s = ns; gApply() }
+      (function () {
+        var vp = $('gvp'), drag = null;
+        vp.onwheel = function (e) { e.preventDefault(); var r = vp.getBoundingClientRect(); gZoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top) };
+        vp.onmousedown = function (e) { drag = { x: e.clientX - gz.x, y: e.clientY - gz.y }; vp.style.cursor = 'grabbing' };
+        addEventListener('mousemove', function (e) { if (!drag) return; gz.x = e.clientX - drag.x; gz.y = e.clientY - drag.y; gApply() });
+        addEventListener('mouseup', function () { drag = null; vp.style.cursor = 'grab' });
+        $('gZp').onclick = function () { gZoomAt(1.4, vp.clientWidth / 2, vp.clientHeight / 2) };
+        $('gZm').onclick = function () { gZoomAt(1 / 1.4, vp.clientWidth / 2, vp.clientHeight / 2) };
+        $('g100').onclick = function () { gZoomAt(1 / gz.s, vp.clientWidth / 2, vp.clientHeight / 2) };
+        $('gFit').onclick = gFit
+      })();
+      document.querySelectorAll('#gSeg button').forEach(function (b) { b.onclick = function () { gShow(b.dataset.v); GS.draftDirty = true; touchProject() } });
+      $('gFile').onchange = function (e) {
+        var f = e.target.files[0]; if (!f) return; var u = URL.createObjectURL(f);
+        imgFromURL(u).then(function (im) {
+          GS.photo = im; GS.name = f.name; GS.res = null; GS.fitted = false; $('gName').textContent = f.name;
+          var s = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+          c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          GS.photoURL = c.toDataURL('image/jpeg', .9); URL.revokeObjectURL(u); scheduleGen()
+        }).catch(function () { say('Could not open that image.') })
+      };
+      $('gPre').onchange = function () { var v = PRE[this.value]; if (!v) return; applyParams({ k: v[0], flat: v[1], mm: v[2], pw: +$('gPW').value || 7.5, keep: $('gKeep').checked, numbers: $('gNum').checked }); scheduleGen() };
+      $('gK').oninput = function () { $('gKv').textContent = this.value };
+      ['gK', 'gF', 'gMM', 'gPW', 'gKeep'].forEach(function (id) {
+        $(id).onchange = function () { if (id !== 'gPW') { var p = genParams(), m = 'custom'; Object.keys(PRE).forEach(function (n) { if (PRE[n][0] === p.k && PRE[n][1] === p.flat && PRE[n][2] === p.mm) m = n }); $('gPre').value = m } scheduleGen() }
+      });
+      $('gNum').onchange = function () { GS.params = genParams(); GS.draftDirty = true; touchProject(); if (GS.res) { drawGenTpl(); genWarn() } genApplied() }; /* only shows or hides the numbers */
+      $('gUse').onclick = function () {
+        var go = function () { useGenerated(); setTab('paint') };
+        if (labels && (rset.size || clusters.some(function (c) { return c.done }))) ask('Applying these settings replaces the current painting and resets your painting progress.', 'Yes, replace', go); else go()
+      };
+
+      /* ---- print ---- */
       var PAPERS = { letter: [8.5, 11], a4: [8.27, 11.69], legal: [8.5, 14], tabloid: [11, 17], a3: [11.69, 16.54] };
       var KEYCSS = '.kp{padding:.6in;font:12pt Arial,sans-serif}.kp h2{margin:0 0 12px}.kr{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid #ddd;break-inside:avoid}.ks{width:34px;height:34px;border:1px solid #888;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.kr b{width:30px;font-size:16pt}.km{font-size:10pt;color:#444}';
       function orient(P, w, h) {
@@ -2223,9 +2764,16 @@
         if (w <= b[0] && h <= b[1]) return { pw: b[0], ph: b[1], land: b[0] > b[1], fits: true };
         return { pw: a[0], ph: a[1], land: a[0] > a[1], fits: false }
       }
+      function printWarn() {
+        var el = $('pWarn'); el.hidden = true;
+        if (!$('pNum').checked || !PRG) return; /* numbers off: region size is not a problem */
+        var t = tinyNumbers(PRG.G, PRG.nums, (+$('pW').value || 1) * 25.4 / W, +$('pLine').value || .25); if (!t.bad) return;
+        el.hidden = false; el.textContent = '⚠ ' + t.bad + ' of ' + t.tot + ' regions are too small for their numbers to print clearly at this size. Print larger, turn off Print numbers, or regenerate with a larger Narrowest.'
+      }
       function printInfo() {
         var o = orient(PAPERS[$('pPaper').value], +$('pW').value, +$('pH').value), nm = $('pPaper').selectedOptions[0].text;
-        $('pInfo').textContent = (o.fits ? 'Fits on ' + nm + ' (' + (o.land ? 'landscape' : 'portrait') + ').' : 'Too big for ' + nm + ': pick bigger paper or a smaller width.') + ' In the print dialog set Margins to None and Scale to 100%.'
+        $('pInfo').textContent = (o.fits ? 'Fits on ' + nm + ' (' + (o.land ? 'landscape' : 'portrait') + ').' : 'Too big for ' + nm + ': pick bigger paper or a smaller width.') + ' In the print dialog set Margins to None and Scale to 100%.';
+        printWarn()
       }
       function setPrintW(w) { $('pW').value = (+w).toFixed(2); $('pH').value = (w * H / W).toFixed(2); printInfo() }
       function fitPage() {
@@ -2233,16 +2781,17 @@
         setPrintW(Math.min(pw - 2 * m, (ph - 2 * m) * a))
       }
       function openPrint() {
-        $('file').open = false; if (!labels) { $('info').textContent = 'Load or generate a painting first.'; return }
-        if (GS.params && GS.params.pw) setPrintW(GS.params.pw); else fitPage();
+        if (!labels) { say('Make a painting first (Generating tab).'); return }
+        var ap = null; try { ap = JSON.parse(GS.applied || 'null') } catch (e) { }
+        PRG = { G: geoOf(labels, W, H), nums: clusters.map(function (c) { return c.num || 0 }) };
+        if (ap && ap.pw) setPrintW(ap.pw); else fitPage();
         $('prt').style.display = 'grid'
       }
       function closePrint() { $('prt').style.display = 'none' }
       function renderForPrint() {
-        var wIn = +$('pW').value; if (!(wIn > 0)) return null;
-        var hIn = wIn * H / W, dpi = Math.min(+$('pDpi').value, Math.floor(Math.sqrt(16e6 / (wIn * hIn))));
-        var cv2 = document.createElement('canvas');
-        drawTemplate(cv2, geoOf(labels, W, H), clusters.map(function (c) { return c.num || 0 }), { scale: wIn * dpi / W, pxMm: dpi / 25.4, lineMm: +$('pLine').value || .25, numbers: $('pNum').checked, minFont: 2.2, maxFont: 4.5 });
+        var wIn = +$('pW').value; if (!(wIn > 0) || !PRG) return null;
+        var hIn = wIn * H / W, dpi = Math.min(+$('pDpi').value, Math.floor(Math.sqrt(16e6 / (wIn * hIn)))), cv2 = document.createElement('canvas');
+        drawTemplate(cv2, PRG.G, PRG.nums, { scale: wIn * dpi / W, pxMm: dpi / 25.4, lineMm: +$('pLine').value || .25, numbers: $('pNum').checked, minFont: NUM_MIN, maxFont: NUM_MAX });
         return { cv: cv2, wIn: wIn, hIn: hIn, dpi: dpi }
       }
       function keyHTML() {
@@ -2264,11 +2813,14 @@
         var t = d.getElementById('t'), go = function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove() }, 120000) };
         if (t.complete) setTimeout(go, 150); else t.onload = function () { setTimeout(go, 150) }
       }
-      $('mPrint').onclick = openPrint; $('prClose').onclick = closePrint; $('prt').onmousedown = function (e) { if (e.target === $('prt')) closePrint() };
-      $('pPaper').onchange = printInfo; $('pFit').onclick = fitPage; $('pGo').onclick = doPrint;
+      $('bPrint').onclick = openPrint; $('prClose').onclick = closePrint; $('prt').onmousedown = function (e) { if (e.target === $('prt')) closePrint() };
+      $('pPaper').onchange = printInfo; $('pFit').onclick = fitPage; $('pGo').onclick = doPrint; $('pNum').onchange = printInfo; $('pLine').oninput = printInfo;
       $('pW').oninput = function () { $('pH').value = ((+this.value || 0) * H / W).toFixed(2); printInfo() };
       $('pH').oninput = function () { $('pW').value = ((+this.value || 0) * W / H).toFixed(2); printInfo() };
       $('pPng').onclick = function () { var R = renderForPrint(); if (!R) return; R.cv.toBlob(function (b) { download('template-' + R.wIn.toFixed(1) + 'x' + R.hIn.toFixed(1) + 'in-' + R.dpi + 'dpi.png', b) }, 'image/png') };
+
+      /* Options → Restore Defaults (the import settings are gone) */
+      $('resetOpt').onclick = function () { $('kmax').value = 3; $('unit').value = 'pct'; clusters.forEach(function (c) { c.rec = null }); if (clusters.length) { build(); render(); mixAll() } };
       /* ---------- paint library dialog ---------- */
       var pDirty = false;
       function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
@@ -2368,8 +2920,9 @@
       /* type a number to jump to that color */
       var typed = '', tt = null;
       addEventListener('keydown', function (e) {
-        var openD = ['pnt', 'gen', 'prt'].filter(function (id) { return $(id).style.display === 'grid' })[0];
-        if (openD) { if (e.key === 'Escape') ({ pnt: closePaints, gen: closeGen, prt: closePrint })[openD](); return }
+        if (curTab === 'gen') return;
+        var openD = ['pnt', 'prt'].filter(function (id) { return $(id).style.display === 'grid' })[0];
+        if (openD) { if (e.key === 'Escape') ({ pnt: closePaints, prt: closePrint })[openD](); return }
         if (fs.style.display === 'flex') { if (e.key === 'Escape') closeFs(); else if (e.key === 'ArrowRight') stepFs(1); else if (e.key === 'ArrowLeft') stepFs(-1); return } if (e.target.tagName === 'INPUT') return;
         if (e.key === 'Escape') { sel.clear(); render(); return }
         if (/^[0-9]$/.test(e.key)) {
@@ -2390,35 +2943,15 @@
       function closeFs() { fs.style.display = 'none'; fs.innerHTML = '' }
       function stepFs(d) { var p = curOrder.indexOf(fsI), L = curOrder.length; if (p < 0 || !L) return; openFs(curOrder[(p + d + L) % L]) }
       list.onclick = function (e) { var b = e.target.closest && e.target.closest('.xp'); if (b) openFs(+b.dataset.x) };
-      $('redo').onclick = function () { autoNumber(true) };
       /* ---------- resets (with an in-page confirm, since browser dialogs can be blocked) ---------- */
       var dlg = $('dlg');
       function ask(msg, label, yes) { $('dmsg').textContent = msg; $('dyes').textContent = label; dlg.style.display = 'grid'; $('dno').onclick = function () { dlg.style.display = 'none' }; $('dyes').onclick = function () { dlg.style.display = 'none'; yes() } }
-      $('resetImg').onclick = function () {
-        if (!img && !tplImg) return;
-        ask('Remove the painted image and the template from this page? Your numbers and done checkmarks stay saved in this browser for the next time you load the same image.', 'Yes, clear images', function () {
-          gen++; closeFs(); img = null; tplImg = null; orig = null; labels = null; clusters = []; sel.clear(); W = 0; H = 0; note = []; curOrder = [];
-          cv.width = 1; cv.height = 1; tcv.width = 1; tcv.height = 1; tcv.style.display = 'none'; stage.style.width = ''; stage.style.height = '';
-          $('fImg').value = ''; $('fTpl').value = ''; list.innerHTML = ''; showPending();
-          $('prog').hidden = true;
-          $('nImg').textContent = 'Upload'; $('nTpl').textContent = 'Upload'; $('lImg').title = ''; $('lTpl').title = ''; $('selInfo').innerHTML = '<div>No color selected</div>';
-          drawOverlay();
-        })
-      };
-      $('resetOpt').onclick = function () {
-        var d = { tol: 6, min: 20, clean: 80, maxn: 24, kmax: 3, unit: 'pct' }; for (var k in d) $(k).value = d[k];
-        $('tolv').textContent = '6'; $('minv').textContent = '0.20%'; $('cleanv').textContent = '80'; $('unit').onchange(); if (img) analyze()
-      };
       $('resetDisp').onclick = function () {
         $('optPaint').checked = true; $('hlColor').value = 'magenta'; $('dimSel').checked = false; $('outSel').checked = false;
         $('showOut').checked = true; $('showNum').checked = false;
         setTheme('dark'); syncMode(); if (orig) render(); drawOverlay()
       };
-      ['tol', 'min', 'clean'].forEach(function (id) {
-        var el = $(id);
-        el.oninput = function () { $('tolv').textContent = $('tol').value; $('minv').textContent = ($('min').value / 100).toFixed(2) + '%'; $('cleanv').textContent = $('clean').value };
-        el.onchange = function () { if (img) analyze() }
-      });
+      gShow('tpl'); showEmpty(); restoreSession();
     })();
   </script>
 </body>
