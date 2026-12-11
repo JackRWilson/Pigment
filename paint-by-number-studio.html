@@ -4,17 +4,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PBN Studio</title>
+  <title>Pigment</title>
   <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96x96.png">
   <link rel="shortcut icon" href="assets/favicon.ico">
   <style>
     :root {
-      --bg: #17191c;
-      --panel: #202327;
+      --bg: #16171a;
+      --panel: #1e2024;
+      --canvas: #101113;
+      --elev: #2a2d33;
+      --hover: rgba(255, 255, 255, .06);
       --ink: #eceae6;
       --mute: #9a9ea5;
-      --line: #34383e;
-      --accent: #7fb0e0;
+      --line: #2e3137;
+      --accent: #8c8cff;
+      --ok: #3fcf7f;
+      --ac: var(--accent);
       color-scheme: dark;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
@@ -22,12 +27,16 @@
     }
 
     :root[data-theme="light"] {
-      --bg: #f3f1ee;
-      --panel: #fff;
+      --bg: #f1efec;
+      --panel: #fbfaf8;
+      --canvas: #e3e1dd;
+      --elev: #fff;
+      --hover: rgba(0, 0, 0, .05);
       --ink: #1d1f23;
       --mute: #6b6f76;
-      --line: #d9d6d0;
-      --accent: #2f5d8a;
+      --line: #dcd9d3;
+      --accent: #5b5bd6;
+      --ok: #1f9d55;
       color-scheme: light
     }
 
@@ -1285,35 +1294,298 @@
         border-bottom: 1px solid var(--line)
       }
     }
+
+    /* =====================================================================
+       Pigment layout: header · [sidebar | toolbar / canvas / status] in both workspaces
+       ===================================================================== */
+    body { font-size: 13px }
+    button, .btn, select, input[type=number] { height: 30px; padding: 0 10px; border-radius: 7px; background: transparent; display: inline-flex; align-items: center; gap: 6px; line-height: 1 }
+    select, input[type=number] { background: var(--bg) }
+    button:hover, .btn:hover { border-color: var(--line); background: var(--hover) }
+    button:focus-visible, .btn:focus-within, select:focus-visible, input:focus-visible, .ii:focus-visible, summary:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px }
+    input[type=checkbox], input[type=radio] { accent-color: var(--ac) }
+    button:disabled { opacity: .45; cursor: default; background: transparent }
+    button svg, .btn svg { width: 16px; height: 16px; flex: none }
+    .sm { height: 26px; padding: 0 9px; font-size: 12px }
+    .ib { width: 30px; padding: 0; justify-content: center; border-color: transparent; color: var(--mute) }
+    .ib:hover { color: var(--ink) }
+    .ib.on { color: var(--ink) }
+    .pri, #pGo, #dyes, #pAdd { border: 1px solid transparent; color: #141519; font-weight: 600; background: var(--ac); justify-content: center }
+    :root[data-theme="light"] .pri, :root[data-theme="light"] #pGo, :root[data-theme="light"] #dyes, :root[data-theme="light"] #pAdd { color: #fff }
+    .pri:hover, #pGo:hover, #dyes:hover, #pAdd:hover { filter: brightness(1.07); background: var(--ac); border-color: transparent }
+    .pri:disabled, #pGo:disabled { opacity: .35; filter: saturate(.3); background: var(--ac) }
+    .hr.bar { align-items: center }
+    #reset { position: static; font-family: inherit; padding: 0; line-height: 1 }
+    .tile { height: auto; min-height: 40px }
+    .pgh button { height: 22px }
+    .pft button, .phd button { height: 30px }
+    .ws > .gside { overflow-y: auto; max-height: none }
+    .ws > .gside .sbf { position: sticky; bottom: 0; background: var(--panel); z-index: 2 }
+    .vh { position: absolute !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; margin: 0 }
+
+    /* header */
+    header { padding: 0 12px; height: 52px; justify-content: center; background: var(--bg); border-bottom: 1px solid var(--line); flex: none; position: relative; z-index: 30 }
+    header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--rb, var(--accent)); opacity: .45 }
+    .hr { flex-wrap: nowrap; gap: 14px }
+    h1 { font-size: 17px; margin: 0; gap: 8px; letter-spacing: -.01em; flex: none }
+    .logo { width: 26px; height: 26px }
+    .tabs { padding: 3px; gap: 2px; border-radius: 10px; background: var(--panel); border-color: var(--line) }
+    .tabs button { height: 30px; border-radius: 8px; padding: 0 16px; font-size: 13px; color: var(--mute) }
+    .tabs button:hover { background: var(--hover); color: var(--ink); border-color: transparent }
+    .tabs button.on { background: color-mix(in srgb, var(--ac) 22%, var(--elev)); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 55%, transparent) }
+    .hb { height: 30px; border-color: transparent; color: var(--ink); white-space: nowrap }
+    .hb svg { color: var(--ac) }
+    .hb:hover { background: var(--hover); border-color: transparent }
+    .sv { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--mute); white-space: nowrap }
+    .sv svg { width: 14px; height: 14px; color: var(--ok) }
+    .sv i { width: 8px; height: 8px; border-radius: 50%; background: var(--mute); animation: svp 1s ease-in-out infinite alternate }
+    .sv b { color: #e6b800 }
+    @keyframes svp { to { opacity: .3 } }
+    .rt { gap: 4px; align-items: center }
+    .dd summary { height: 30px; display: flex; align-items: center; padding: 0 10px; border-color: transparent; background: transparent; border-radius: 7px; color: var(--ink) }
+    .dd summary::after { content: ""; width: 6px; height: 6px; margin-left: 7px; border: solid var(--mute); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg) }
+    .dd summary:hover, .dd[open] summary { background: var(--hover); border-color: transparent }
+    .optp { background: var(--elev); border-color: var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, .35); padding: 10px; gap: 8px }
+    .menu { padding: 5px; gap: 1px; min-width: 200px }
+    .menu button, .menu .btn { border: 0; width: 100%; height: 32px; justify-content: flex-start; color: var(--ink) }
+    .xmenu { min-width: 290px }
+    .xmenu button { height: auto; padding: 8px 10px; align-items: flex-start; gap: 11px; text-align: left }
+    .xmenu svg { width: 20px; height: 20px; margin-top: 1px; color: var(--mute) }
+    .xmenu b { display: block; font-weight: 600; font-size: 13px }
+    .xmenu small { display: block; color: var(--mute); font-size: 11.5px; margin-top: 2px; line-height: 1.3 }
+    .xmenu button:hover svg { color: var(--ink) }
+
+    /* workspaces */
+    main.ws, #genview.ws { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--sbw, 320px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); position: relative }
+    main.ws, #genview.ws { transition: grid-template-columns .22s ease }
+    body.rsz main.ws, body.rsz #genview.ws { transition: none }
+    body.sbc main.ws, body.sbc #genview.ws { grid-template-columns: 0 minmax(0, 1fr) }
+    body.sbc .ws > .sb { visibility: hidden; border-right: 0; transition: visibility 0s .22s }
+    body.rsz, body.rsz * { cursor: col-resize !important; user-select: none }
+    .ws > .sb { grid-column: 1; grid-row: 1; position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: var(--panel); border: 0; border-right: 1px solid var(--line); padding: 0; gap: 0 }
+    .ws > .work { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0 }
+    .sbr { position: absolute; top: 0; right: -3px; bottom: 0; width: 6px; cursor: col-resize; z-index: 6 }
+    .sbr:hover, body.rsz .sbr { background: linear-gradient(var(--ac), var(--ac)) center / 2px 100% no-repeat }
+    .sbh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 14px 6px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--mute); flex: none }
+    .sbh button { text-transform: none; letter-spacing: 0; font-weight: 500 }
+    .sbs { padding: 4px 14px 12px; display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid var(--line) }
+    .sbf { margin-top: auto; padding: 12px 14px 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; flex: none }
+    .sbf .pri { height: 36px; width: 100% }
+
+    /* canvas toolbar + viewport + status bar (same in both workspaces) */
+    .ctb, .gtb { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 8px; flex: none; flex-wrap: wrap; background: var(--bg); border-bottom: 1px solid var(--line); position: relative; z-index: 15 }
+    .ctb .optp { top: calc(100% + 6px) }
+    .tsep { width: 1px; height: 20px; background: var(--line); flex: none; margin: 0 2px }
+    .gsp { flex: 1; min-width: 8px }
+    .seg { border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; background: var(--panel); flex: none }
+    .seg button { height: 24px; padding: 0 11px; font-size: 12px; border-radius: 6px; color: var(--mute); border: 0 }
+    .seg button:hover { color: var(--ink) }
+    .seg button.on { background: var(--elev); color: var(--ink); box-shadow: inset 0 -2px 0 0 var(--ac), 0 1px 2px rgba(0, 0, 0, .25) }
+    .chk { height: 28px; padding: 0 8px; border-radius: 7px; color: var(--ink); font-size: 12px; white-space: nowrap; cursor: pointer; flex: none }
+    .chk:hover { background: var(--hover) }
+    .chk input { accent-color: var(--ac); margin: 0 }
+    .zg { display: flex; align-items: center; flex: none }
+    .zl { min-width: 46px; text-align: center; font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums }
+    #view, #gvp { flex: 1; min-height: 0; background: var(--canvas) }
+    #view.empty #stage { display: none }
+    #stage canvas:first-child, #gst canvas.on { box-shadow: 0 0 0 1px rgba(0, 0, 0, .25), 0 6px 24px rgba(0, 0, 0, .35) }
+    .sbar, .gfoot { flex: none; height: 28px; min-height: 0; display: flex; align-items: center; gap: 14px; padding: 0 12px; border: 0; border-top: 1px solid var(--line); background: var(--bg); color: var(--mute); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    #info.sbar div { padding: 0; overflow: hidden; text-overflow: ellipsis }
+    #info.sbar div + div::before { content: "·"; margin-right: 14px; color: var(--line) }
+
+    /* painting sidebar */
+    #prog { padding: 4px 14px 12px; border-bottom: 1px solid var(--line) }
+    #prog .track { height: 6px; border: 0; background: var(--hover) }
+    #prog .fill { background: var(--ac) }
+    #selbar { padding: 10px 14px; align-items: center; border-bottom: 1px solid var(--line) }
+    #scroll { padding: 4px 0 }
+    #list { padding: 0 6px }
+    .row { border: 0; border-radius: 8px; background: transparent; margin: 0; padding: 8px; position: relative }
+    .row::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 1px; background: var(--line); opacity: .6 }
+    .row:hover { background: var(--hover) }
+    .row.on { background: var(--hover); box-shadow: none; border: 0 }
+    .row.on::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: var(--ac) }
+    .row.on { background: color-mix(in srgb, var(--ac) 9%, transparent) }
+    .row.on::after { opacity: 0 }
+    .cw { margin-bottom: 0 }
+    .row input[type=number] { height: 28px }
+    .xp { height: 22px; padding: 0; justify-content: center }
+
+    /* generating sidebar */
+    .gup { width: 100%; height: 36px; justify-content: center; border-style: dashed; border-color: var(--line); background: var(--bg) }
+    .gup:hover { border-color: var(--ac) }
+    .gup svg { color: var(--ac) }
+    .gup span { max-width: none; flex: 0 1 auto; min-width: 0 }
+    .fr { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 40px; padding: 4px 0 }
+    .fr + .fr { border-top: 1px solid var(--line) }
+    .fr > label { color: var(--ink); font-size: 13px; flex: none }
+    .fr > select, .fr > .unit, .fr > .val, .fr > .tgl { margin-left: auto }
+    .fr > select { min-width: 120px }
+    .fr .unit { display: inline-flex; align-items: center; gap: 6px; color: var(--mute) }
+    .fr .unit input { width: 68px }
+    .fr .val { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 24px; text-align: right }
+    .fr > input[type=range] { width: 100%; flex: 1 0 100%; margin: 0 0 4px; accent-color: var(--ac) }
+    input[type=range]::-webkit-slider-runnable-track { height: 4px; background: var(--line) }
+    input[type=range]::-moz-range-track { height: 4px; background: var(--line) }
+    input[type=range]::-webkit-slider-thumb { background: var(--ac); border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--ac) }
+    input[type=range]::-moz-range-thumb { background: var(--ac); border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--ac) }
+    #gWarn { margin-top: 8px }
+    #gApplied { font-size: 11.5px; text-align: center }
+
+    /* info icon + tooltip */
+    .ii { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--mute); color: var(--mute); font: 600 10px/1 Georgia, serif; cursor: help; flex: none; user-select: none }
+    .ii::before { content: "i" }
+    .ii:hover, .ii[aria-expanded=true] { color: var(--ink); border-color: var(--ink) }
+    .ii .tipt { display: none }
+    #tip { position: fixed; z-index: 100; max-width: 280px; padding: 9px 11px; border-radius: 8px; background: var(--elev); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(0, 0, 0, .4); font-size: 12px; line-height: 1.45; pointer-events: auto }
+    #tip[hidden] { display: none }
+
+    /* toggles and dialogs pick up the new tokens */
+    input.tgl { height: 20px; width: 36px; border-color: var(--line); background: var(--elev) }
+    input.tgl::before { width: 14px; height: 14px; top: 2px }
+    input.tgl:checked { background: var(--ac); border-color: transparent }
+    input.tgl:checked::before { transform: translateX(16px); background: #fff }
+    .pbox, #dlg .box { background: var(--panel); border-color: var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, .5) }
+    .tile.own { border-color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac) }
+    .tile.own .ck { background: var(--ac); border-color: var(--ac) }
+    #toast { background: var(--elev); box-shadow: 0 10px 28px rgba(0, 0, 0, .35) }
+    .sw::before { background: var(--ac) }
+    :root[data-theme="dark"] .sw span:last-child { color: #141519 }
+    :root[data-theme="light"] header::after { opacity: .6 }
+
+    /* sidebar sections: a fixed label, then the section's controls (same in both workspaces) */
+    .sx { display: flex; flex-direction: column; min-height: 0; flex: none; border-bottom: 1px solid var(--line) }
+    .sx > .sbh { padding: 14px 14px 4px }
+    .sxt { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--mute) }
+    .sx > .sxb { display: flex; flex-direction: column; min-height: 0 }
+    .sx > .sbs { border-bottom: 0; padding-top: 0 }
+    #sxCol { flex: 1 1 auto; min-height: 160px; border-bottom: 0 }
+    #sxCol > .sbh { padding-top: 10px; padding-bottom: 8px }
+    #sxCol .sxb { flex: 1; border-top: 1px solid var(--line) }
+    .oph { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--mute); margin-top: 4px }
+    .oph:first-child { margin-top: 0 }
+    .note { margin-top: 8px; padding: 9px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ac) 10%, transparent); border: 1px solid color-mix(in srgb, var(--ac) 35%, transparent); font-size: 11.5px; line-height: 1.45 }
+    .note[hidden] { display: none }
+    .note ol { margin: 6px 0 0; padding-left: 18px }
+    .note li + li { margin-top: 4px }
+    .split { display: flex; margin: 12px 0 2px; position: relative }
+    .split #pGo { flex: 1; height: 36px; border-radius: 7px 0 0 7px }
+    .split .dd summary { height: 36px; width: 34px; padding: 0; justify-content: center; border-radius: 0 7px 7px 0; background: var(--ac); border-left: 1px solid rgba(0, 0, 0, .25) }
+    .split .dd summary::after { margin: 0; border-color: #141519; transform: translateY(-2px) rotate(45deg) }
+    :root[data-theme="light"] .split .dd summary::after { border-color: #fff }
+    .split .dd summary:hover, .split .dd[open] summary { background: var(--ac); filter: brightness(1.07) }
+    .split .optp { top: auto; bottom: calc(100% + 6px) }
+    #pMore.off { pointer-events: none; opacity: .35 }
+    .appbar .sw { width: 92px; height: 18px; flex: none }
+    .appbar .sw span { font-size: 10.5px }
+    .wide { width: 100%; justify-content: center }
+    .fr > .unit select { width: auto }
+    #pWarn { margin-top: 6px }
+    #pInfo { margin-top: 8px }
+
+    /* app-wide status bar: workspace info on the left, save state and version on the right */
+    .appbar { flex: none; height: 26px; display: flex; align-items: center; gap: 14px; padding: 0 12px; border-top: 1px solid var(--line); background: var(--bg); color: var(--mute); font-size: 11px; white-space: nowrap }
+    .abl { flex: 1; min-width: 0; overflow: hidden }
+    .abl > div { display: flex; gap: 12px; overflow: hidden; text-overflow: ellipsis }
+    .abl #info div { padding: 0; overflow: hidden; text-overflow: ellipsis }
+    .abl #info div + div::before { content: "·"; margin-right: 12px; opacity: .5 }
+    .abl #info { padding: 0; border: 0; font-size: 11px }
+    body[data-tab="paint"] #gBadge, body[data-tab="gen"] #info { display: none }
+    .appbar .sv { font-size: 11px; gap: 4px }
+    .appbar .sv svg { width: 12px; height: 12px; color: var(--ok); opacity: .85 }
+    .appbar .sv i { width: 6px; height: 6px }
+    .appbar .sv.err { color: #e0a800 }
+    .ver { opacity: .7; padding-left: 12px; border-left: 1px solid var(--line) }
+
+    /* smaller windows */
+    @media (max-width: 1000px) {
+      .hr { gap: 8px }
+      .wm { display: none }
+      .tabs button { padding: 0 11px }
+    }
+    @media (max-width: 760px) {
+      header { height: auto; padding: 6px 8px }
+      .hr { flex-wrap: wrap; row-gap: 6px }
+      .rt { margin-left: auto }
+      .dd summary { padding: 0 7px }
+      main.ws, #genview.ws, body.sbc main.ws, body.sbc #genview.ws { grid-template-columns: minmax(0, 1fr); transition: none }
+      .ws > .work { grid-column: 1 }
+      .ws > .sb { position: absolute; left: 0; top: var(--tbh, 44px); bottom: 0; z-index: 20; width: min(88vw, var(--sbw, 320px)); max-height: none; box-shadow: 12px 0 32px rgba(0, 0, 0, .45) }
+      .ws > .gside { position: absolute }
+      body.sbc .ws > .sb { display: none }
+      .sbr { display: none }
+      .xmenu { min-width: 250px }
+    }
   </style>
 </head>
 
 <body data-tab="paint">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 4v16" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-proj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v6M9.5 13.5 12 16l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
   <header>
     <div class="hr bar">
-      <h1><img class="logo" src="assets/favicon-96x96.png" alt="">Paint by Number Studio</h1>
-      <div class="tabs" role="tablist">
+      <h1><img class="logo" src="assets/favicon-96x96.png" alt=""><span class="wm">Pigment</span></h1>
+      <div class="tabs" role="tablist" aria-label="Workspace">
         <button id="tPaint" class="on" role="tab">Painting</button>
         <button id="tGen" role="tab">Generating</button>
       </div>
-      <span id="saved" class="desc"></span>
       <div class="rt">
-        <button id="bPrint">Print</button>
-        <details id="file" class="dd">
-          <summary>Project</summary>
-          <div class="optp r menu">
-            <button id="mNew">New project</button>
-            <label class="btn">Open project…<input type="file" id="fOpen" accept=".json,application/json"></label>
-            <button id="mExport">Export project…</button>
+        <button id="mNew" class="hb" title="Start a new, empty project">New</button>
+        <label class="btn hb" title="Open a saved project file (.json)"><svg><use href="#i-up"/></svg>Load project<input type="file" id="fOpen" accept=".json,application/json"></label>
+        <button id="mExport" class="hb" title="Save the complete, editable project as a file: choose where to save it"><svg><use href="#i-dl"/></svg>Save</button>
+      </div>
+    </div>
+  </header>
+  <main class="ws">
+    <aside class="sb">
+      <section class="sx" id="sxCol">
+        <div class="sbh"><span class="sxt">Colors</span><button id="pBtn" class="sm">Paints</button></div>
+        <div class="sxb">
+          <div id="prog" hidden>
+            <div class="lbl"><span id="progTxt"></span><b id="progPct"></b></div>
+            <div class="track">
+              <div class="fill" id="progFill"></div>
+            </div>
           </div>
-        </details>
-        <button id="pBtn">Paints</button>
-        <details id="disp" class="dd">
-          <summary>Display</summary>
-          <div class="optp r">
-            <div class="drow"><label for="optPaint" style="color:var(--ink);font-weight:600">Painting</label><input
-                type="checkbox" id="optPaint" class="tgl" checked></div>
-            <div class="hint2" id="paintHint"></div>
+          <div id="selbar">
+            <div id="selInfo">
+              <div>No color selected</div>
+            </div>
+            <button id="clear" class="sm">Clear</button>
+          </div>
+          <div id="scroll">
+            <div id="list"></div>
+          </div>
+        </div>
+      </section>
+      <div class="sbr" title="Drag to resize, double-click to reset"></div>
+    </aside>
+    <div class="work">
+      <div class="ctb">
+        <button class="ib sbt" title="Show or hide the sidebar" aria-label="Toggle sidebar"><svg><use href="#i-side"/></svg></button>
+        <span class="tsep"></span>
+        <div class="seg" id="pSeg"><button data-m="1" class="on" title="Only finished regions show color">Progress</button><button data-m="0" title="Show the whole painting">Full color</button></div>
+        <input type="checkbox" id="optPaint" class="vh" checked tabindex="-1" aria-hidden="true">
+        <span class="ii" tabindex="0" role="button" aria-label="About the painting view"><span class="tipt"><span id="paintHint"></span></span></span>
+        <span class="tsep"></span>
+        <label class="chk"><input type="checkbox" id="showOut" checked> Outlines</label>
+        <label class="chk"><input type="checkbox" id="showNum"> Numbers</label>
+        <span class="tsep"></span>
+        <details id="opts" class="dd">
+          <summary>Options</summary>
+          <div class="optp">
+            <div class="oph">Selection</div>
             <label class="g">Highlight color
               <select id="hlColor">
                 <option value="magenta" selected>Magenta</option>
@@ -1322,20 +1594,9 @@
                 <option value="none">None</option>
               </select>
             </label>
-            <label><input type="checkbox" id="dimSel"> Dim on Select</label>
+            <label><input type="checkbox" id="dimSel"> Dim on select</label>
             <label><input type="checkbox" id="outSel"> Outline on select</label>
-            <label><input type="checkbox" id="showOut" checked> Outlines</label>
-            <label><input type="checkbox" id="showNum"> Numbers</label>
-            <div class="drow"><span>Theme</span>
-              <button id="theme" class="sw" role="switch" aria-checked="true"
-                title="Switch light/dark mode"><span>Light</span><span>Dark</span></button>
-            </div>
-            <button id="resetDisp">Restore Defaults</button>
-          </div>
-        </details>
-        <details id="opts" class="dd">
-          <summary>Options</summary>
-          <div class="optp r">
+            <div class="oph">Paint mixes</div>
             <label class="g">Paints/mix <select id="kmax">
                 <option>2</option>
                 <option selected>3</option>
@@ -1344,101 +1605,138 @@
                 <option value="pct" selected>Percents</option>
                 <option value="parts">Parts</option>
               </select></label>
-            <button id="resetOpt">Restore Defaults</button>
+            <button id="resetDisp">Restore defaults</button>
           </div>
         </details>
+        <span class="gsp"></span>
+        <div class="zg"><button id="pZm" class="ib" title="Zoom out"><svg><use href="#i-minus"/></svg></button><span id="pZl" class="zl">100%</span><button id="pZp" class="ib" title="Zoom in"><svg><use href="#i-plus"/></svg></button></div>
+        <button id="reset" class="ib" title="Fit to screen" aria-label="Fit to screen"><svg><use href="#i-fit"/></svg></button><button id="p100" class="sm">100%</button>
+      </div>
+      <div id="view">
+        <div id="stage"><canvas id="cv"></canvas><canvas id="tcv"></canvas></div>
+        <canvas id="ovl"></canvas>
+        <div id="hint">Load the painted image, then the template. Colors are numbered automatically from the
+          template.<br>Wheel = zoom, drag = pan, click = select a color. Type a number to jump to it.</div>
       </div>
     </div>
-  </header>
-  <main>
-    <div id="view">
-      <button id="reset" title="Reset view">[ ]</button>
-      <div id="stage"><canvas id="cv"></canvas><canvas id="tcv"></canvas></div>
-      <canvas id="ovl"></canvas>
-      <div id="hint">Load the painted image, then the template. Colors are numbered automatically from the
-        template.<br>Wheel = zoom, drag = pan, click = select a color. Type a number to jump to it.</div>
-    </div>
-    <aside>
-      <div id="prog" hidden>
-        <div class="lbl"><span id="progTxt"></span><b id="progPct"></b></div>
-        <div class="track">
-          <div class="fill" id="progFill"></div>
-        </div>
-      </div>
-      <div id="selbar">
-        <div id="selInfo">
-          <div>No color selected</div>
-        </div>
-        <button id="clear">Clear selection</button>
-      </div>
-      <div id="scroll">
-        <div id="info">No image loaded.</div>
-        <div id="list"></div>
-      </div>
-    </aside>
   </main>
-  <section id="genview">
-    <div class="gside">
-      <label class="btn gup"><span id="gName">Upload photo</span><input type="file" id="gFile" accept="image/*"></label>
-      <div class="gf"><label class="g2">Detail <select id="gPre">
+  <section id="genview" class="ws">
+    <div class="gside sb">
+      <section class="sx">
+        <div class="sbh"><span class="sxt">Photo</span></div>
+        <div class="sxb sbs">
+          <label class="btn gup"><svg><use href="#i-up"/></svg><span id="gName">Upload photo</span><input type="file" id="gFile" accept="image/*"></label>
+        </div>
+      </section>
+      <section class="sx">
+        <div class="sbh"><span class="sxt">Settings</span></div>
+        <div class="sxb sbs">
+        <div class="fr"><label for="gPre">Detail</label><span class="ii" tabindex="0" role="button" aria-label="About Detail"><span class="tipt">Quick starting points. Changing any setting below switches this to Custom.</span></span>
+          <select id="gPre">
             <option value="simple">Simple</option>
             <option value="std" selected>Standard</option>
             <option value="det">Detailed</option>
             <option value="custom">Custom</option>
-          </select></label>
-        <div class="desc">Quick starting points. Changing any setting below switches this to Custom.</div>
-      </div>
-      <div class="gf"><label class="g2">Colors <input type="range" id="gK" min="4" max="24" value="12"><span
-            id="gKv">12</span></label>
-        <div class="desc">How many paints you'll mix. More colors look more realistic but make more regions to paint.
-        </div>
-      </div>
-      <div class="gf"><label class="g2">Flatten <select id="gF">
+          </select></div>
+        <div class="fr"><label for="gK">Colors</label><span class="ii" tabindex="0" role="button" aria-label="About Colors"><span class="tipt">How many paints you'll mix. More colors look more realistic but make more regions to paint.</span></span>
+          <span id="gKv" class="val">12</span>
+          <input type="range" id="gK" min="4" max="24" value="12"></div>
+        <div class="fr"><label for="gF">Flatten</label><span class="ii" tabindex="0" role="button" aria-label="About Flatten"><span class="tipt">Smooths fine texture (fur, grass, noise) before colors are chosen while keeping real edges
+            sharp, so it doesn't break into hundreds of tiny patches. Higher means smoother, simpler regions.</span></span>
+          <select id="gF">
             <option value="0">Off</option>
             <option value="1">Low</option>
             <option value="2" selected>Medium</option>
             <option value="3">High</option>
-          </select></label>
-        <div class="desc">Smooths fine texture (fur, grass, noise) before colors are chosen while keeping real edges
-          sharp, so it doesn't break into hundreds of tiny patches. Higher means smoother, simpler regions.</div>
-      </div>
-      <div class="gf"><label class="g2">Narrowest <span><input type="number" id="gMM" min="1" max="12" step="0.5"
-              value="4.5" style="width:64px"> mm</span></label>
-        <div class="desc">The width of the smallest region on the printed sheet, at this Print width: every region is at
-          least this wide (only its tips may be thinner), so match it to your smallest brush. Long thin strands
-          are kept. Bigger means fewer, larger regions. A region too small for a legible number is flagged.</div>
-      </div>
-      <div class="gf"><label class="g2">Print width <span><input type="number" id="gPW" min="2" max="40" step="0.5"
-              value="7.5" style="width:64px"> in</span></label>
-        <div class="desc">How wide the finished template will be on paper. Narrowest is measured on the paper, so a
-          smaller print simplifies the picture more. You can still print at another size later.</div>
-      </div>
-      <div class="gf"><label class="g2"><input type="checkbox" id="gKeep" checked> Keep fine details</label>
-        <div class="desc">Lets a small spot that clearly stands out (like an eye's highlight) stay as its own region
-          even if it has little paint area. It is still at least Narrowest wide.</div>
-      </div>
-      <div id="gWarn" class="warn" hidden></div>
-      <div class="gf"><button id="gUse" disabled>Use in Painting tab</button>
+          </select></div>
+        <div class="fr"><label for="gMM">Narrowest</label><span class="ii" tabindex="0" role="button" aria-label="About Narrowest"><span class="tipt">The width of the smallest region on the printed sheet, at this Print width: every region is at
+            least this wide (only its tips may be thinner), so match it to your smallest brush. Long thin strands
+            are kept. Bigger means fewer, larger regions. A region too small for a legible number is flagged.</span></span>
+          <span class="unit"><input type="number" id="gMM" min="1" max="12" step="0.5" value="4.5"> mm</span></div>
+        <div class="fr"><label for="gPW">Print width</label><span class="ii" tabindex="0" role="button" aria-label="About Print width"><span class="tipt">How wide the finished template will be on paper. Narrowest is measured on the paper, so a
+            smaller print simplifies the picture more. You can still print at another size later.</span></span>
+          <span class="unit"><input type="number" id="gPW" min="2" max="40" step="0.5" value="7.5"> in</span></div>
+        <div class="fr"><label for="gKeep">Keep fine details</label><span class="ii" tabindex="0" role="button" aria-label="About Keep fine details"><span class="tipt">Lets a small spot that clearly stands out (like an eye's highlight) stay as its own region
+            even if it has little paint area. It is still at least Narrowest wide.</span></span>
+          <input type="checkbox" id="gKeep" class="tgl" checked></div>
+        <div id="gWarn" class="warn" hidden></div>
+        </div>
+      </section>
+      <section class="sx" id="sxPrt">
+        <div class="sbh"><span class="sxt">Print</span></div>
+        <div class="sxb sbs">
+          <div class="fr"><label for="pPaper">Paper</label><span class="ii" tabindex="0" role="button" aria-label="About paper sizes"><span class="tipt"><b>Standard paper sizes</b><br>Letter: 8.5 × 11 in (216 × 279 mm), the US and Canada standard<br>A4: 8.27 × 11.69 in (210 × 297 mm), the standard almost everywhere else<br>Legal: 8.5 × 14 in (216 × 356 mm)<br>Tabloid: 11 × 17 in (279 × 432 mm)<br>A3: 11.69 × 16.54 in (297 × 420 mm), twice the size of A4</span></span>
+            <select id="pPaper">
+              <option value="letter">Letter</option>
+              <option value="a4">A4</option>
+              <option value="legal">Legal</option>
+              <option value="tabloid">Tabloid</option>
+              <option value="a3">A3</option>
+            </select></div>
+          <div class="fr"><label for="pW">Width</label><span class="unit"><input type="number" id="pW" min="1" max="60" step="0.1"> in</span></div>
+          <div class="fr"><label for="pH">Height</label><span class="unit"><input type="number" id="pH" min="1" max="60" step="0.1"> in</span></div>
+          <div class="fr"><button id="pFit" class="sm wide">Fit to page</button></div>
+          <div class="fr"><label for="pNum">Print numbers</label><input type="checkbox" id="pNum" class="tgl" checked></div>
+          <div class="fr"><label for="pLine">Line weight</label><span class="unit"><input type="number" id="pLine" min="0.1" max="1.5" step="0.05" value="0.25"> mm</span></div>
+          <div class="fr"><label for="pDpi">Quality</label><span class="ii" tabindex="0" role="button" aria-label="About Quality"><span class="tipt">How sharp the printed or saved template is, in dots per inch. 300 dpi is crisp on any home printer. 600 dpi gives slightly finer lines on big prints but makes a much larger file and slower printing. 150 dpi is fine for a quick test print. Very large prints are lowered automatically to stay within the browser's image limit.</span></span><span class="unit"><select id="pDpi">
+                <option>150</option>
+                <option selected>300</option>
+                <option>600</option>
+              </select> dpi</span></div>
+          <div class="warn" id="pWarn" hidden></div>
+          <div class="hint2" id="pInfo"></div>
+          <div class="hint2" id="pPlain" hidden>In the print dialog set <b>Margins</b> to <b>None</b> and <b>Scale</b> to <b>100%</b> (or Actual size).</div>
+          <div class="note" id="pBorder" hidden><b>This fills the whole page, so print it borderless.</b> Most printers leave about ¼ in unprinted at the edges, which would cut off the template.
+            <ol>
+              <li>Press <b>Print template</b>. In the print dialog set <b>Margins</b> to <b>None</b> and <b>Scale</b> to <b>100%</b> (or Actual size).</li>
+              <li>Open your printer's own settings (<b>Print using system dialog</b>, then <b>Preferences</b> or <b>Properties</b>) and turn on <b>Borderless</b>. Some printers only offer it with a photo paper type.</li>
+              <li>If your printer has no borderless mode, press <b>Fit to page</b> to leave a safe margin instead.</li>
+            </ol></div>
+          <div class="split">
+            <button id="pGo" class="pri"><svg><use href="#i-print"/></svg>Print template</button>
+            <details id="pMore" class="dd">
+              <summary aria-label="More save options" title="More save options"></summary>
+              <div class="optp r menu xmenu">
+                <button id="pPng"><svg><use href="#i-dl"/></svg><span><b>Save template PNG</b><small>The numbered outline at this size and quality</small></span></button>
+                <button id="xImg"><svg><use href="#i-img"/></svg><span><b>Save painted PNG</b><small>The finished-look picture in its paint colors</small></span></button>
+                <button id="pKeyB"><svg><use href="#i-pdf"/></svg><span><b>Save color key</b><small>Every number with its color and paint mix</small></span></button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <div class="sbf">
+        <button id="gUse" class="pri" disabled>Use in Painting tab</button>
         <div class="desc" id="gApplied"></div>
       </div>
+      <div class="sbr" title="Drag to resize, double-click to reset"></div>
     </div>
-    <div class="gmain">
-      <div class="gtb">
+    <div class="gmain work">
+      <div class="gtb ctb">
+        <button class="ib sbt" title="Show or hide the sidebar" aria-label="Toggle sidebar"><svg><use href="#i-side"/></svg></button>
+        <span class="tsep"></span>
         <div class="seg" id="gSeg"><button data-v="orig">Original</button><button data-v="paint">Painted</button><button
             data-v="tpl" class="on">Template</button></div>
+        <span class="tsep"></span>
+        <label class="chk"><input type="checkbox" id="gNum" checked> Numbers</label>
         <span class="gsp"></span>
-        <label><input type="checkbox" id="gNum" checked> Numbers</label>
-        <button id="gZm">−</button><span id="gZl" class="desc">100%</span><button id="gZp">+</button><button
-          id="gFit">Fit</button><button id="g100">100%</button>
+        <div class="zg"><button id="gZm" class="ib" title="Zoom out"><svg><use href="#i-minus"/></svg></button><span id="gZl" class="zl">100%</span><button id="gZp" class="ib" title="Zoom in"><svg><use href="#i-plus"/></svg></button></div>
+        <button id="gFit" class="ib" title="Fit to screen" aria-label="Fit to screen"><svg><use href="#i-fit"/></svg></button><button id="g100" class="sm">100%</button>
       </div>
       <div id="gvp">
         <div id="gst"><canvas id="gOrig"></canvas><canvas id="gPaint"></canvas><canvas id="gTpl" class="on"></canvas>
         </div>
         <div id="gEmpty">Upload a photo to begin.</div>
       </div>
-      <div class="gfoot" id="gBadge"></div>
     </div>
   </section>
+  <footer class="appbar">
+    <div class="abl"><div id="info">No image loaded.</div><div id="gBadge"></div></div>
+    <span id="saved" class="sv" role="status" aria-live="polite"></span>
+    <button id="theme" class="sw" role="switch" aria-checked="true" title="Switch light/dark mode"><span>Light</span><span>Dark</span></button>
+    <span class="ver" id="ver"></span>
+  </footer>
+  <div id="tip" role="tooltip" hidden></div>
   <div id="toast"></div>
   <div id="fs"></div>
   <div id="pnt">
@@ -1469,39 +1767,6 @@
       </div>
     </div>
   </div>
-  <div id="prt">
-    <div class="pbox">
-      <div class="phd">
-        <h2>Print template</h2><button id="prClose">Close</button>
-      </div>
-      <div class="prb">
-        <label class="g2">Paper <select id="pPaper">
-            <option value="letter">Letter</option>
-            <option value="a4">A4</option>
-            <option value="legal">Legal</option>
-            <option value="tabloid">Tabloid</option>
-            <option value="a3">A3</option>
-          </select></label>
-        <label class="g2">Width <span><input type="number" id="pW" min="1" max="60" step="0.1" style="width:72px">
-            in</span></label>
-        <label class="g2">Height <span><input type="number" id="pH" min="1" max="60" step="0.1" style="width:72px">
-            in</span></label>
-        <button id="pFit">Fit to page</button>
-        <label class="g2"><input type="checkbox" id="pNum" checked> Print numbers</label>
-        <label class="g2">Line weight <span><input type="number" id="pLine" min="0.1" max="1.5" step="0.05" value="0.25"
-              style="width:64px"> mm</span></label>
-        <label class="g2">Quality <select id="pDpi">
-            <option>150</option>
-            <option selected>300</option>
-            <option>600</option>
-          </select></label>
-        <label class="g2"><input type="checkbox" id="pKey"> Add a color key page</label>
-        <div class="warn" id="pWarn" hidden></div>
-        <div class="hint2" id="pInfo"></div>
-      </div>
-      <div class="pft"><button id="pPng">Download PNG</button><button id="pGo">Print</button></div>
-    </div>
-  </div>
   <div id="dlg">
     <div class="box">
       <p id="dmsg"></p><button id="dno">Cancel</button> <button id="dyes">Yes</button>
@@ -1515,7 +1780,7 @@
       var regs = null, rset = new Set();
       var root = document.documentElement;
       function setTheme(t) {
-        root.dataset.theme = t;
+        root.dataset.theme = t; paintAccents();
         $('theme').setAttribute('aria-checked', t === 'dark');
         try { localStorage.setItem('pbn:theme', t) } catch (e) { }
         if (orig) render()
@@ -1524,7 +1789,7 @@
       setTheme(savedTheme === 'light' ? 'light' : 'dark');
       $('theme').onclick = function () { setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark') };
       /* close the Options dropdown when clicking elsewhere */
-      document.addEventListener('mousedown', function (e) { ['opts', 'disp', 'file'].forEach(function (id) { var d = $(id); if (d.open && !d.contains(e.target)) d.open = false }) });
+      document.addEventListener('mousedown', function (e) { ['opts', 'pMore'].forEach(function (id) { var d = $(id); if (d.open && !d.contains(e.target)) d.open = false }) });
       var FAMS = ['Neutrals', 'Reds & Pinks', 'Oranges', 'Yellows', 'Greens', 'Blues', 'Purples', 'Earth tones', 'Custom'];
       var CATALOG = {
         'Neutrals': [["Titanium White", "#F5F5F2", 5], ["Zinc White", "#F0F0EC", 2.5], ["Unbleached Titanium", "#E8DCC2", 3], ["Mars Black", "#1C1C1C", 2], ["Lamp Black", "#1A1A1A", 2], ["Ivory Black", "#231F20", 1.8], ["Payne’s Grey", "#3A4452", 1.5], ["Neutral Grey", "#8A8A8A", 1.2], ["Warm Grey", "#9C958A", 1.2], ["Cool Grey", "#8E9AA3", 1.2]],
@@ -1816,6 +2081,7 @@
       function hlRGB() { return HL[$('hlColor').value] }
       function isPaint() { return $('optPaint').checked }
       function syncMode() {
+        document.querySelectorAll('#pSeg button').forEach(function (b) { b.classList.toggle('on', (b.dataset.m === '1') === isPaint()) });
         $('paintHint').textContent = isPaint()
           ? 'On: only finished regions show color. Click a highlighted region to mark it painted.'
           : 'Off: the whole painting is shown. Clicking a color just selects it.'
@@ -1829,6 +2095,7 @@
         view.style.cursor = c
       }
       ['optPaint', 'hlColor', 'dimSel', 'outSel'].forEach(function (id) { $(id).onchange = function () { syncMode(); render(); updateCursor() } });
+      document.querySelectorAll('#pSeg button').forEach(function (b) { b.onclick = function () { var on = b.dataset.m === '1'; if (isPaint() === on) return; $('optPaint').checked = on; $('optPaint').onchange() } });
       syncMode();
       /* ---------- generated outlines + numbers (drawn on a viewport-sized overlay) ---------- */
       var ovl = $('ovl'), octx = ovl.getContext('2d'), ovRaf = 0;
@@ -2389,7 +2656,7 @@
           var sm0 = modeFilter(lb, w, h, k, 2); for (q = 0; q < n; q++) if (thin[q]) lb[q] = sm0[q]; /* no combs where neighbours met */
           mergeRegions(lb, w, h, L, C, AR, keepA); mergeRegions(lb, w, h, L, C, need, keepMin, edgeDist(lb, w, h))
         }
-        
+
         /* palette from the photo's real (unsmoothed) colours */
         var cnt = new Float64Array(k), sr = new Float64Array(k), sg = new Float64Array(k), sb2 = new Float64Array(k);
         for (i = 0; i < n; i++) { var qq = lb[i]; cnt[qq]++; sr[qq] += raw[i * 4]; sg[qq] += raw[i * 4 + 1]; sb2[qq] += raw[i * 4 + 2] }
@@ -2510,7 +2777,9 @@
       var GS = { photo: null, photoURL: '', name: '', res: null, params: null, applied: '', view: 'tpl', fitted: false, timer: 0, draftDirty: false };
       var PRE = { simple: [8, 3, 6], std: [12, 2, 4.5], det: [20, 1, 2] }; /* [colors, flatten, narrowest mm] */
       var GV = { orig: 'gOrig', paint: 'gPaint', tpl: 'gTpl' };
-      var curTab = 'paint', gz = { s: 1, x: 0, y: 0 }, tpT = 0, PRG = null;
+      var APP_VERSION = '3.0'; /* shown in the status bar */
+      var FITPAD = 24; /* breathing room around a fitted image */
+      var curTab = 'paint', gz = { s: 1, x: 0, y: 0, fit: true }, tpT = 0, PRG = null;
 
       function say(m) { var t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(say.t); say.t = setTimeout(function () { t.style.display = 'none' }, 5000) }
       function imgFromURL(u) { return new Promise(function (ok, bad) { var i = new Image(); i.onload = function () { ok(i) }; i.onerror = function () { bad(new Error('image failed to load')) }; i.src = u }) }
@@ -2521,30 +2790,30 @@
       function setTab(t) {
         curTab = t; document.body.dataset.tab = t;
         $('tPaint').classList.toggle('on', t === 'paint'); $('tGen').classList.toggle('on', t === 'gen');
-        if (t === 'paint') { if (scale < .01) resetView(); else applyT() }
-        else if (GS.res) { if (!GS.fitted) { gFit(); GS.fitted = true } else gApply() }
+        if (t === 'paint') { if (scale < .01 || pFitted) resetView(); else applyT() }
+        else if (GS.res) { if (!GS.fitted || gz.fit) { gFit(); GS.fitted = true } else gApply() }
         else if (GS.photo) scheduleGen();
-        touchProject()
+        touchProject(); paintAccents()
       }
       $('tPaint').onclick = function () { setTab('paint') }; $('tGen').onclick = function () { setTab('gen') };
 
       /* ---- the painting itself ---- */
       function showEmpty() {
         $('hint').innerHTML = '<div>No painting yet.<br>Open the <b>Generating</b> tab, add a photo, and press <b>Use in Painting tab</b>.<br>Wheel = zoom, drag = pan, click = select a color.</div>';
-        $('hint').style.display = ''; $('info').textContent = 'No painting yet.'; $('prog').hidden = true
+        $('hint').style.display = ''; $('info').textContent = 'No painting yet.'; $('prog').hidden = true; view.classList.add('empty')
       }
       function installPainting(P) {
         gen++; closeFs(); skey = P.key; store = {}; rset = new Set(P.rset || []);
         W = P.W; H = P.H; cv.width = W; cv.height = H; orig = P.orig; labels = P.labels; clusters = P.clusters;
         regs = null; numC = null; sel.clear(); note = P.note || [];
         clusters.forEach(function (c) { c.hex = hexOf(c); c.rec = null });
-        stage.style.width = W + 'px'; stage.style.height = H + 'px'; $('hint').style.display = 'none';
-        scale = 0; save(); saveRegs(); if (curTab === 'paint') resetView(); build(); render(); mixAll()
+        stage.style.width = W + 'px'; stage.style.height = H + 'px'; $('hint').style.display = 'none'; view.classList.remove('empty');
+        scale = 0; save(); saveRegs(); if (curTab === 'paint') resetView(); build(); render(); mixAll(); if (!GS.res) refreshPrint()
       }
       function clearPainting() {
         gen++; closeFs(); orig = null; labels = null; clusters = []; regs = null; numC = null; sel.clear(); W = 0; H = 0; note = []; curOrder = []; rset = new Set();
         cv.width = 1; cv.height = 1; stage.style.width = ''; stage.style.height = ''; list.innerHTML = ''; $('selInfo').innerHTML = '<div>No color selected</div>';
-        showEmpty(); drawOverlay()
+        showEmpty(); drawOverlay(); refreshPrint()
       }
       function useGenerated() {
         var R = GS.res; if (!R) return;
@@ -2575,12 +2844,20 @@
         if (!labels) return Promise.resolve();
         return idbSet('assets', { v: 2, W: W, H: H, painted: orig.data, labels: labels, key: skey, applied: GS.applied, pal: clusters.map(function (c) { return { r: c.r, g: c.g, b: c.b, count: c.count } }) }).catch(function () { })
       }
-      function touchProject() { clearTimeout(tpT); tpT = setTimeout(flushProject, 700) }
+      /* header save status: a green check and "Saved" (the time is in the tooltip) */
+      function setSaved(st) {
+        var el = $('saved'), t = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        el.className = 'sv ' + st;
+        el.innerHTML = st === 'ok' ? '<svg><use href="#i-check"/></svg>Saved' : st === 'busy' ? '<i></i>Saving…' : '<b>!</b>Not saved';
+        el.title = st === 'ok' ? 'Autosaved ' + t + ' in this browser' : st === 'busy' ? 'Saving your changes…' : 'This browser blocked autosave. Use Save project to keep your work.'
+      }
+      function touchProject() { clearTimeout(tpT); tpT = setTimeout(flushProject, 700); if (labels || GS.draftDirty) setSaved('busy') }
       function flushProject() {
         var jobs = [];
         if (labels) jobs.push(idbSet('state', { key: skey, tab: curTab, rset: Array.from(rset), clusters: clusters.map(function (c) { return { num: c.num, done: c.done } }) }));
         if (GS.draftDirty) { GS.draftDirty = false; jobs.push(idbSet('draft', { photoURL: GS.photoURL, name: GS.name, params: GS.params, view: GS.view, applied: GS.applied })) }
-        if (jobs.length) Promise.all(jobs).then(function () { $('saved').textContent = 'Autosaved ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) }).catch(function () { $('saved').textContent = 'Autosave unavailable' })
+        if (jobs.length) Promise.all(jobs).then(function () { setSaved('ok') }).catch(function () { setSaved('err') });
+        else if (/busy/.test($('saved').className)) setSaved('ok')
       }
       addEventListener('pagehide', flushProject);
       function restoreSession() {
@@ -2612,7 +2889,6 @@
       function unpackBuf(s) { return new Response(new Blob([unb64(s)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer() }
       function download(name, blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href) }, 4000) }
       function exportProject() {
-        $('file').open = false;
         if (!labels && !GS.photoURL) { say('Nothing to export yet.'); return }
         var base = (GS.name || 'painting').replace(/\.[^.]+$/, '').replace(/[^\w\- ]+/g, '').trim() || 'painting', jobs = [];
         var S = { app: 'pbn-studio', v: 2, type: 'project', saved: new Date().toISOString(), name: GS.name, photo: GS.photoURL || null, key: skey, settings: { draft: GS.params, applied: GS.applied, view: GS.view, tab: curTab } };
@@ -2623,10 +2899,12 @@
           S.pal = clusters.map(function (c) { return { r: c.r, g: c.g, b: c.b, count: c.count, num: c.num, done: c.done } });
           jobs = [packBuf(orig.data), packBuf(labels)]
         }
-        Promise.all(jobs).then(function (r) { if (r.length) { S.painted = r[0]; S.labels = r[1] } download(base + '.pbn.json', new Blob([JSON.stringify(S)], { type: 'application/json' })) })
+        saveAs(base + '.pigment.json', { desc: 'Pigment project', mime: 'application/json', ext: '.json' }, function () {
+          return Promise.all(jobs).then(function (r) { if (r.length) { S.painted = r[0]; S.labels = r[1] } return new Blob([JSON.stringify(S)], { type: 'application/json' }) })
+        })
       }
       function openProject(S) {
-        if (!S || S.app !== 'pbn-studio' || S.v !== 2) throw new Error('this is not a PBN Studio project file');
+        if (!S || S.app !== 'pbn-studio' || S.v !== 2) throw new Error('this is not a Pigment project file');
         var st = S.settings || {};
         GS.res = null; GS.fitted = false; GS.photo = null; GS.photoURL = S.photo || ''; GS.name = S.name || ''; GS.params = st.draft || null; GS.applied = st.applied || ''; GS.view = st.view || 'tpl'; GS.draftDirty = true;
         if (GS.params) applyParams(GS.params); $('gName').textContent = GS.name || 'Upload photo'; gShow(GS.view); drawGenPreview();
@@ -2644,7 +2922,7 @@
       }
       $('mExport').onclick = exportProject;
       $('fOpen').onchange = function (e) {
-        var f = e.target.files[0]; e.target.value = ''; $('file').open = false; if (!f) return;
+        var f = e.target.files[0]; e.target.value = ''; if (!f) return;
         var fr = new FileReader();
         fr.onload = function () {
           var S; try { S = JSON.parse(fr.result) } catch (x) { say('That file is not a valid project.'); return }
@@ -2654,7 +2932,6 @@
         fr.readAsText(f)
       };
       $('mNew').onclick = function () {
-        $('file').open = false;
         ask('Start a new project? The current photo, painting and progress are removed from this browser. Export it first if you want to keep it.', 'Yes, start new', function () {
           GS.photo = null; GS.photoURL = ''; GS.name = ''; GS.res = null; GS.params = null; GS.applied = ''; GS.fitted = false; GS.draftDirty = false;
           $('gName').textContent = 'Upload photo'; drawGenPreview(); clearPainting();
@@ -2695,7 +2972,7 @@
         [o, pc, tc].forEach(function (c) { c.style.width = R.w + 'px'; c.style.height = R.h + 'px' });
         var got = R.pal.length, want = R.p.k;
         $('gBadge').textContent = got + ' colors used' + (got !== want ? ' (of ' + want + ' requested)' : '') + ' · ' + R.geo.rl.length + ' regions';
-        $('gUse').disabled = false; genWarn(); genApplied(); gShow(GS.view);
+        $('gUse').disabled = false; genWarn(); genApplied(); gShow(GS.view); refreshPrint();
         if (!GS.fitted && curTab === 'gen') { gFit(); GS.fitted = true }
       }
       function genApplied() {
@@ -2720,14 +2997,14 @@
       function gApply() { $('gst').style.transform = 'translate(' + gz.x + 'px,' + gz.y + 'px) scale(' + gz.s + ')'; $('gZl').textContent = Math.round(gz.s * 100) + '%'; $('gst').className = gz.s >= 3 ? 'px' : '' }
       function gFit() {
         var R = GS.res, vp = $('gvp'); if (!R || !vp.clientWidth) return;
-        gz.s = Math.min(vp.clientWidth / R.w, vp.clientHeight / R.h); gz.x = (vp.clientWidth - R.w * gz.s) / 2; gz.y = (vp.clientHeight - R.h * gz.s) / 2; gApply()
+        gz.fit = true; gz.s = Math.max(.05, Math.min((vp.clientWidth - FITPAD * 2) / R.w, (vp.clientHeight - FITPAD * 2) / R.h)); gz.x = (vp.clientWidth - R.w * gz.s) / 2; gz.y = (vp.clientHeight - R.h * gz.s) / 2; gApply()
       }
-      function gZoomAt(f, cx, cy) { var ns = Math.min(Math.max(gz.s * f, .05), 40); gz.x = cx - (cx - gz.x) * ns / gz.s; gz.y = cy - (cy - gz.y) * ns / gz.s; gz.s = ns; gApply() }
+      function gZoomAt(f, cx, cy) { var ns = Math.min(Math.max(gz.s * f, .05), 40); gz.x = cx - (cx - gz.x) * ns / gz.s; gz.y = cy - (cy - gz.y) * ns / gz.s; gz.s = ns; gz.fit = false; gApply() }
       (function () {
         var vp = $('gvp'), drag = null;
         vp.onwheel = function (e) { e.preventDefault(); var r = vp.getBoundingClientRect(); gZoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top) };
         vp.onmousedown = function (e) { drag = { x: e.clientX - gz.x, y: e.clientY - gz.y }; vp.style.cursor = 'grabbing' };
-        addEventListener('mousemove', function (e) { if (!drag) return; gz.x = e.clientX - drag.x; gz.y = e.clientY - drag.y; gApply() });
+        addEventListener('mousemove', function (e) { if (!drag) return; gz.x = e.clientX - drag.x; gz.y = e.clientY - drag.y; gz.fit = false; gApply() });
         addEventListener('mouseup', function () { drag = null; vp.style.cursor = 'grab' });
         $('gZp').onclick = function () { gZoomAt(1.4, vp.clientWidth / 2, vp.clientHeight / 2) };
         $('gZm').onclick = function () { gZoomAt(1 / 1.4, vp.clientWidth / 2, vp.clientHeight / 2) };
@@ -2755,72 +3032,139 @@
         if (labels && (rset.size || clusters.some(function (c) { return c.done }))) ask('Applying these settings replaces the current painting and resets your painting progress.', 'Yes, replace', go); else go()
       };
 
-      /* ---- print ---- */
+      /* ---- print & save (Generating sidebar) ----
+         Prints what the Generating tab shows; with no generated result (a project opened without its photo)
+         it prints the Painting tab's painting instead. */
       var PAPERS = { letter: [8.5, 11], a4: [8.27, 11.69], legal: [8.5, 14], tabloid: [11, 17], a3: [11.69, 16.54] };
-      var KEYCSS = '.kp{padding:.6in;font:12pt Arial,sans-serif}.kp h2{margin:0 0 12px}.kr{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid #ddd;break-inside:avoid}.ks{width:34px;height:34px;border:1px solid #888;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.kr b{width:30px;font-size:16pt}.km{font-size:10pt;color:#444}';
       function orient(P, w, h) {
         var a = w > h ? [P[1], P[0]] : [P[0], P[1]], b = [a[1], a[0]];
         if (w <= a[0] && h <= a[1]) return { pw: a[0], ph: a[1], land: a[0] > a[1], fits: true };
         if (w <= b[0] && h <= b[1]) return { pw: b[0], ph: b[1], land: b[0] > b[1], fits: true };
         return { pw: a[0], ph: a[1], land: a[0] > a[1], fits: false }
       }
+      function printSrc() {
+        if (GS.res) { var R = GS.res; return { src: R, w: R.w, h: R.h, G: R.geo, lb: R.labels, nums: R.nums, pal: R.pal, painted: R.painted, pw: R.p.pw } }
+        if (labels) {
+          var ap = null; try { ap = JSON.parse(GS.applied || 'null') } catch (e) { }
+          return { src: labels, w: W, h: H, G: null, lb: labels, nums: clusters.map(function (c) { return c.num || 0 }), pal: clusters, painted: orig, pw: ap && ap.pw }
+        }
+        return null
+      }
+      /* the outline geometry is measured once per source; numbers are re-read every time (they can be edited) */
+      function ensurePRG() {
+        var S = printSrc(); if (!S) { PRG = null; return false }
+        if (!PRG || PRG.src !== S.src) { if (!S.G) S.G = geoOf(S.lb, S.w, S.h); PRG = S; if (S.pw) setPrintW(S.pw); else fitPage() }
+        else { PRG.nums = S.nums; PRG.pal = S.pal; PRG.painted = S.painted }
+        return true
+      }
       function printWarn() {
         var el = $('pWarn'); el.hidden = true;
         if (!$('pNum').checked || !PRG) return; /* numbers off: region size is not a problem */
-        var t = tinyNumbers(PRG.G, PRG.nums, (+$('pW').value || 1) * 25.4 / W, +$('pLine').value || .25); if (!t.bad) return;
-        el.hidden = false; el.textContent = '⚠ ' + t.bad + ' of ' + t.tot + ' regions are too small for their numbers to print clearly at this size. Print larger, turn off Print numbers, or regenerate with a larger Narrowest.'
+        var t = tinyNumbers(PRG.G, PRG.nums, (+$('pW').value || 1) * 25.4 / PRG.w, +$('pLine').value || .25); if (!t.bad) return;
+        el.hidden = false; el.textContent = '⚠ ' + t.bad + ' of ' + t.tot + ' regions are too small for their numbers to print clearly at this size. Print larger, turn off Print numbers, or raise Narrowest.'
       }
       function printInfo() {
-        var o = orient(PAPERS[$('pPaper').value], +$('pW').value, +$('pH').value), nm = $('pPaper').selectedOptions[0].text;
-        $('pInfo').textContent = (o.fits ? 'Fits on ' + nm + ' (' + (o.land ? 'landscape' : 'portrait') + ').' : 'Too big for ' + nm + ': pick bigger paper or a smaller width.') + ' In the print dialog set Margins to None and Scale to 100%.';
+        if (!PRG) return;
+        var wIn = +$('pW').value, hIn = +$('pH').value, o = orient(PAPERS[$('pPaper').value], wIn, hIn), nm = $('pPaper').selectedOptions[0].text;
+        var edge = Math.min((o.pw - wIn) / 2, (o.ph - hIn) / 2);
+        $('pInfo').textContent = o.fits ? 'Fits on ' + nm + ' (' + (o.land ? 'landscape' : 'portrait') + '), ' + Math.max(0, edge).toFixed(2) + ' in from the nearest edge.' : 'Too big for ' + nm + ': pick bigger paper or a smaller width.';
+        /* most printers cannot ink the outer ~1/4 in: a template that reaches it needs borderless printing */
+        var full = o.fits && edge < .25;
+        $('pBorder').hidden = !full; $('pPlain').hidden = full || !o.fits;
         printWarn()
       }
-      function setPrintW(w) { $('pW').value = (+w).toFixed(2); $('pH').value = (w * H / W).toFixed(2); printInfo() }
+      /* the Print section: there is something to print once a photo is generated (or a painting is open) */
+      function refreshPrint() {
+        var S = printSrc();
+        ['pGo', 'pFit'].forEach(function (id) { $(id).disabled = !S }); $('pMore').classList.toggle('off', !S);
+        if (!S) { PRG = null; $('pWarn').hidden = $('pBorder').hidden = $('pPlain').hidden = true; $('pInfo').textContent = 'Upload a photo to print its template.'; return }
+        ensurePRG(); printInfo()
+      }
+      function setPrintW(w) { $('pW').value = (+w).toFixed(2); $('pH').value = (w * PRG.h / PRG.w).toFixed(2); printInfo() }
       function fitPage() {
-        var P = PAPERS[$('pPaper').value], a = W / H, m = .4, land = a > 1, pw = land ? P[1] : P[0], ph = land ? P[0] : P[1];
+        if (!PRG) return;
+        var P = PAPERS[$('pPaper').value], a = PRG.w / PRG.h, m = .4, land = a > 1, pw = land ? P[1] : P[0], ph = land ? P[0] : P[1];
         setPrintW(Math.min(pw - 2 * m, (ph - 2 * m) * a))
       }
-      function openPrint() {
-        if (!labels) { say('Make a painting first (Generating tab).'); return }
-        var ap = null; try { ap = JSON.parse(GS.applied || 'null') } catch (e) { }
-        PRG = { G: geoOf(labels, W, H), nums: clusters.map(function (c) { return c.num || 0 }) };
-        if (ap && ap.pw) setPrintW(ap.pw); else fitPage();
-        $('prt').style.display = 'grid'
-      }
-      function closePrint() { $('prt').style.display = 'none' }
       function renderForPrint() {
-        var wIn = +$('pW').value; if (!(wIn > 0) || !PRG) return null;
-        var hIn = wIn * H / W, dpi = Math.min(+$('pDpi').value, Math.floor(Math.sqrt(16e6 / (wIn * hIn)))), cv2 = document.createElement('canvas');
-        drawTemplate(cv2, PRG.G, PRG.nums, { scale: wIn * dpi / W, pxMm: dpi / 25.4, lineMm: +$('pLine').value || .25, numbers: $('pNum').checked, minFont: NUM_MIN, maxFont: NUM_MAX });
+        if (!ensurePRG()) { say('Upload a photo first.'); return null }
+        var wIn = +$('pW').value; if (!(wIn > 0)) return null;
+        var hIn = wIn * PRG.h / PRG.w, dpi = Math.min(+$('pDpi').value, Math.floor(Math.sqrt(16e6 / (wIn * hIn)))), cv2 = document.createElement('canvas');
+        drawTemplate(cv2, PRG.G, PRG.nums, { scale: wIn * dpi / PRG.w, pxMm: dpi / 25.4, lineMm: +$('pLine').value || .25, numbers: $('pNum').checked, minFont: NUM_MIN, maxFont: NUM_MAX });
         return { cv: cv2, wIn: wIn, hIn: hIn, dpi: dpi }
-      }
-      function keyHTML() {
-        var rows = clusters.filter(function (c) { return c.num }).sort(function (a, b) { return a.num - b.num }).map(function (c) {
-          var mix = c.rec ? mixLines(c.rec, unit()).map(esc).join('<br>') : '';
-          return '<div class="kr"><span class="ks" style="background:' + c.hex + '"></span><b>' + c.num + '</b><span>' + c.hex.toUpperCase() + '</span><span class="km">' + mix + '</span></div>'
-        }).join('');
-        return '<div class="kp"><h2>Color key</h2>' + rows + '</div>'
       }
       function doPrint() {
         var R = renderForPrint(); if (!R) return;
-        var o = orient(PAPERS[$('pPaper').value], R.wIn, R.hIn), key = $('pKey').checked;
+        var o = orient(PAPERS[$('pPaper').value], R.wIn, R.hIn);
         var html = '<!doctype html><html><head><meta charset="utf-8"><title>Template</title><style>@page{size:' + o.pw + 'in ' + o.ph + 'in;margin:0}html,body{margin:0;padding:0}'
-          + '.pg{position:relative;width:' + o.pw + 'in;height:' + o.ph + 'in;overflow:hidden' + (key ? ';page-break-after:always' : '') + '}'
-          + '.pg img{position:absolute;left:' + ((o.pw - R.wIn) / 2) + 'in;top:' + ((o.ph - R.hIn) / 2) + 'in;width:' + R.wIn + 'in;height:' + R.hIn + 'in}' + KEYCSS
-          + '</style></head><body><div class="pg"><img id="t" src="' + R.cv.toDataURL('image/png') + '"></div>' + (key ? keyHTML() : '') + '</body></html>';
+          + '.pg{position:relative;width:' + o.pw + 'in;height:' + o.ph + 'in;overflow:hidden}'
+          + '.pg img{position:absolute;left:' + ((o.pw - R.wIn) / 2) + 'in;top:' + ((o.ph - R.hIn) / 2) + 'in;width:' + R.wIn + 'in;height:' + R.hIn + 'in}'
+          + '</style></head><body><div class="pg"><img id="t" src="' + R.cv.toDataURL('image/png') + '"></div></body></html>';
         var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0'; document.body.appendChild(f);
         var d = f.contentWindow.document; d.open(); d.write(html); d.close();
         var t = d.getElementById('t'), go = function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove() }, 120000) };
         if (t.complete) setTimeout(go, 150); else t.onload = function () { setTimeout(go, 150) }
       }
-      $('bPrint').onclick = openPrint; $('prClose').onclick = closePrint; $('prt').onmousedown = function (e) { if (e.target === $('prt')) closePrint() };
+      /* "Save as": ask where to save (where the browser allows it), otherwise fall back to Downloads.
+         The picker opens first, while the click still counts as a user action; the file is made after. */
+      function saveAs(name, kind, make) {
+        if (window.showSaveFilePicker) {
+          var acc = {}; acc[kind.mime] = [kind.ext];
+          return showSaveFilePicker({ suggestedName: name, types: [{ description: kind.desc, accept: acc }] }).then(function (h) {
+            return Promise.resolve(make()).then(function (b) {
+              if (!b) throw new Error('nothing to save');
+              return h.createWritable().then(function (w) { return w.write(b).then(function () { return w.close() }) })
+            }).then(function () { say('Saved ' + h.name) })
+          }).catch(function (e) { if (e && e.name === 'AbortError') return; say('Could not save: ' + (e && e.message)) })
+        }
+        return Promise.resolve(make()).then(function (b) { if (b) download(name, b) })
+      }
+      var PNG = { desc: 'PNG image', mime: 'image/png', ext: '.png' };
+      function pngOf(cv2) { return new Promise(function (ok) { cv2.toBlob(ok, 'image/png') }) }
+      function baseName() { return (GS.name || 'painting').replace(/\.[^.]+$/, '').replace(/[^\w\- ]+/g, '').trim() || 'painting' }
+      function closeMore() { $('pMore').open = false }
+      $('xImg').onclick = function () {
+        closeMore(); if (!ensurePRG()) return say('Upload a photo first.');
+        var d = PRG.painted; saveAs(baseName() + '-painted.png', PNG, function () { return pngOf(canvasOf(d, d.width, d.height)) })
+      };
+      $('pPng').onclick = function () {
+        closeMore(); if (!ensurePRG()) return say('Upload a photo first.');
+        var wIn = +$('pW').value, hIn = wIn * PRG.h / PRG.w, dpi = Math.min(+$('pDpi').value, Math.floor(Math.sqrt(16e6 / (wIn * hIn))));
+        saveAs(baseName() + '-template-' + wIn.toFixed(1) + 'x' + hIn.toFixed(1) + 'in-' + dpi + 'dpi.png', PNG, function () { var R = renderForPrint(); return R && pngOf(R.cv) })
+      };
+      /* color key: one row per number with its swatch, hex and paint mix, as a printable image */
+      function keyCanvas() {
+        var k = +$('kmax').value, u = unit(), rows = [];
+        PRG.pal.forEach(function (c, i) {
+          var num = PRG.nums[i] || (c.num || 0); if (!num) return;
+          var hex = c.hex || hexOf(c), rec = c.rec && c.rec.k === k ? c.rec : (OWN.length ? bestMix(hex, k) : null);
+          rows.push({ num: num, hex: hex, mix: rec ? mixLines(rec, u) : [] })
+        });
+        rows.sort(function (a, b) { return a.num - b.num });
+        var cols = rows.length > 12 ? 2 : 1, Wd = 1700, pad = 90, cw = (Wd - pad * 2) / cols, rh = 46 + 26 * Math.max(2, Math.max.apply(null, rows.map(function (r) { return r.mix.length }).concat([1]))), per = Math.ceil(rows.length / cols);
+        var c2 = document.createElement('canvas'); c2.width = Wd; c2.height = pad * 2 + 70 + per * rh; var g = c2.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, c2.width, c2.height); g.fillStyle = '#111'; g.font = 'bold 40px Arial,sans-serif'; g.textBaseline = 'top';
+        g.fillText('Color key' + (GS.name ? ' · ' + baseName() : ''), pad, pad);
+        rows.forEach(function (r, i) {
+          var x = pad + Math.floor(i / per) * cw, y = pad + 70 + (i % per) * rh;
+          g.fillStyle = r.hex; g.fillRect(x, y + 8, 70, 70); g.strokeStyle = '#888'; g.lineWidth = 2; g.strokeRect(x, y + 8, 70, 70);
+          g.fillStyle = '#111'; g.font = 'bold 40px Arial,sans-serif'; g.fillText(String(r.num), x + 90, y + 10);
+          g.font = '22px Arial,sans-serif'; g.fillStyle = '#555'; g.fillText(r.hex.toUpperCase(), x + 160, y + 8);
+          g.fillStyle = '#222'; r.mix.forEach(function (m, j) { g.fillText(m, x + 160, y + 38 + j * 26) });
+          g.fillStyle = '#ddd'; g.fillRect(x, y + rh - 6, cw - 30, 2)
+        });
+        return c2
+      }
+      $('pKeyB').onclick = function () {
+        closeMore(); if (!ensurePRG()) return say('Upload a photo first.');
+        saveAs(baseName() + '-color-key.png', PNG, function () { return pngOf(keyCanvas()) })
+      };
       $('pPaper').onchange = printInfo; $('pFit').onclick = fitPage; $('pGo').onclick = doPrint; $('pNum').onchange = printInfo; $('pLine').oninput = printInfo;
-      $('pW').oninput = function () { $('pH').value = ((+this.value || 0) * H / W).toFixed(2); printInfo() };
-      $('pH').oninput = function () { $('pW').value = ((+this.value || 0) * W / H).toFixed(2); printInfo() };
-      $('pPng').onclick = function () { var R = renderForPrint(); if (!R) return; R.cv.toBlob(function (b) { download('template-' + R.wIn.toFixed(1) + 'x' + R.hIn.toFixed(1) + 'in-' + R.dpi + 'dpi.png', b) }, 'image/png') };
+      $('pW').oninput = function () { if (PRG) $('pH').value = ((+this.value || 0) * PRG.h / PRG.w).toFixed(2); printInfo() };
+      $('pH').oninput = function () { if (PRG) $('pW').value = ((+this.value || 0) * PRG.w / PRG.h).toFixed(2); printInfo() };
 
       /* Options → Restore Defaults (the import settings are gone) */
-      $('resetOpt').onclick = function () { $('kmax').value = 3; $('unit').value = 'pct'; clusters.forEach(function (c) { c.rec = null }); if (clusters.length) { build(); render(); mixAll() } };
+      var resetOpt = function () { $('kmax').value = 3; $('unit').value = 'pct'; clusters.forEach(function (c) { c.rec = null }); if (clusters.length) { build(); render(); mixAll() } };
       /* ---------- paint library dialog ---------- */
       var pDirty = false;
       function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
@@ -2884,12 +3228,21 @@
       };
       paintLabel();
       /* ---------- pan / zoom / click ---------- */
+      var pFitted = true;
       function applyT() {
-        stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+        stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'; $('pZl').textContent = W ? Math.round(scale * 100) + '%' : '–';
         clearTimeout(numT); numT = setTimeout(function () { numC = null; drawOverlay() }, 100);
         drawOverlay()
       }
-      function resetView() { if (!W) return; scale = Math.min(view.clientWidth / W, view.clientHeight / H); tx = (view.clientWidth - W * scale) / 2; ty = (view.clientHeight - H * scale) / 2; applyT() }
+      function resetView() {
+        if (!W || !view.clientWidth) return; pFitted = true;
+        scale = Math.max(.05, Math.min((view.clientWidth - FITPAD * 2) / W, (view.clientHeight - FITPAD * 2) / H));
+        tx = (view.clientWidth - W * scale) / 2; ty = (view.clientHeight - H * scale) / 2; applyT()
+      }
+      function pZoomAt(k, mx, my) { if (!W) return; var ns = Math.min(Math.max(scale * k, .05), 40); tx = mx - (mx - tx) * ns / scale; ty = my - (my - ty) * ns / scale; scale = ns; pFitted = false; applyT() }
+      $('pZp').onclick = function () { pZoomAt(1.4, view.clientWidth / 2, view.clientHeight / 2) };
+      $('pZm').onclick = function () { pZoomAt(1 / 1.4, view.clientWidth / 2, view.clientHeight / 2) };
+      $('p100').onclick = function () { pZoomAt(1 / scale, view.clientWidth / 2, view.clientHeight / 2) };
       var drag = null, moved = false;
       view.onmousedown = function (e) { if (e.target.closest('#reset')) return; drag = { x: e.clientX - tx, y: e.clientY - ty }; moved = false };
       addEventListener('mousemove', function (e) {
@@ -2898,7 +3251,7 @@
           if (Math.hypot(e.clientX - tx - drag.x, e.clientY - ty - drag.y) < 5) return; /* still a click */
           moved = true; view.style.cursor = 'grabbing'
         }
-        tx = e.clientX - drag.x; ty = e.clientY - drag.y; applyT()
+        tx = e.clientX - drag.x; ty = e.clientY - drag.y; pFitted = false; applyT()
       });
       addEventListener('mouseup', function (e) {
         if (drag && !moved && labels && view.contains(e.target)) {
@@ -2912,17 +3265,19 @@
         drag = null; updateCursor(e)
       });
       view.onwheel = function (e) {
-        e.preventDefault(); var r = view.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, k = e.deltaY < 0 ? 1.2 : 1 / 1.2, ns = Math.min(Math.max(scale * k, .05), 40);
-        tx = mx - (mx - tx) * ns / scale; ty = my - (my - ty) * ns / scale; scale = ns; applyT()
+        e.preventDefault(); var r = view.getBoundingClientRect(); pZoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top)
       };
       $('reset').onclick = resetView; $('clear').onclick = function () { sel.clear(); render() };
-      addEventListener('resize', resetView);
+      /* keep each canvas fitted (or its centre in place, after a manual zoom) when its area changes size:
+         window resizes, sidebar collapse/resize */
+      function watchSize(el, fn) { var lw = el.clientWidth, lh = el.clientHeight; new ResizeObserver(function () { var w = el.clientWidth, h = el.clientHeight; if (w && h && (w !== lw || h !== lh)) { fn(w - lw, h - lh, lw && lh); lw = w; lh = h } }).observe(el) }
+      watchSize(view, function (dw, dh, had) { if (curTab !== 'paint' || !W) return; if (pFitted || !had || scale < .01) resetView(); else { tx += dw / 2; ty += dh / 2; applyT() } });
+      watchSize($('gvp'), function (dw, dh, had) { if (curTab !== 'gen' || !GS.res) return; if (gz.fit || !had) gFit(); else { gz.x += dw / 2; gz.y += dh / 2; gApply() } });
       /* type a number to jump to that color */
       var typed = '', tt = null;
       addEventListener('keydown', function (e) {
         if (curTab === 'gen') return;
-        var openD = ['pnt', 'prt'].filter(function (id) { return $(id).style.display === 'grid' })[0];
-        if (openD) { if (e.key === 'Escape') ({ pnt: closePaints, prt: closePrint })[openD](); return }
+        if ($('pnt').style.display === 'grid') { if (e.key === 'Escape') closePaints(); return }
         if (fs.style.display === 'flex') { if (e.key === 'Escape') closeFs(); else if (e.key === 'ArrowRight') stepFs(1); else if (e.key === 'ArrowLeft') stepFs(-1); return } if (e.target.tagName === 'INPUT') return;
         if (e.key === 'Escape') { sel.clear(); render(); return }
         if (/^[0-9]$/.test(e.key)) {
@@ -2948,9 +3303,93 @@
       function ask(msg, label, yes) { $('dmsg').textContent = msg; $('dyes').textContent = label; dlg.style.display = 'grid'; $('dno').onclick = function () { dlg.style.display = 'none' }; $('dyes').onclick = function () { dlg.style.display = 'none'; yes() } }
       $('resetDisp').onclick = function () {
         $('optPaint').checked = true; $('hlColor').value = 'magenta'; $('dimSel').checked = false; $('outSel').checked = false;
-        $('showOut').checked = true; $('showNum').checked = false;
-        setTheme('dark'); syncMode(); if (orig) render(); drawOverlay()
+        $('showOut').checked = true; $('showNum').checked = false; $('opts').open = false;
+        resetOpt(); syncMode(); if (orig) render(); drawOverlay()
       };
+      /* ---------- accent colours ----------
+         A soft rainbow repeats every ACP px across the window (drawn as the thin line under the header).
+         Each accented control takes the single colour of that rainbow under its centre, as --ac. */
+      var ACP = 520, ACS = {
+        dark: ['#e27a9e', '#e3956f', '#d4b35e', '#7fbf8c', '#62b2c4', '#7d92e6', '#a689d9'],
+        light: ['#c24f7a', '#c06a3c', '#9c7d24', '#3c8f55', '#2b8597', '#4d64c4', '#7a57bd']
+      };
+      var ACSEL = '.split, .tabs button, .seg, .pri, .tgl, .chk, .fr, .sbh, .sbr, #prog, #scroll, .zg, .dd, .gup, .hb, #pGo, #dyes, #pAdd, .pft, .optp, #theme';
+      function hx(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)] }
+      function acAt(x) {
+        var st = ACS[root.dataset.theme === 'light' ? 'light' : 'dark'], n = st.length, t = ((x % ACP) + ACP) % ACP / ACP * n, i = Math.floor(t), f = t - i, a = hx(st[i % n]), b = hx(st[(i + 1) % n]);
+        return 'rgb(' + a.map(function (v, k) { return Math.round(v + (b[k] - v) * f) }).join(',') + ')'
+      }
+      var acT = 0;
+      function paintAccents() {
+        cancelAnimationFrame(acT); acT = requestAnimationFrame(function () {
+          var st = ACS[root.dataset.theme === 'light' ? 'light' : 'dark'], g = st.concat(st[0]).map(function (c, i) { return c + ' ' + Math.round(i * ACP / st.length) + 'px' });
+          root.style.setProperty('--rb', 'repeating-linear-gradient(90deg,' + g.join(',') + ')');
+          document.querySelectorAll(ACSEL).forEach(function (el) {
+            if (el.parentElement && el.parentElement.closest('.split')) { el.style.removeProperty('--ac'); return } /* a split button is one colour */
+            var r = el.getBoundingClientRect(); if (!r.width) return; /* hidden (other workspace): done when it shows */
+            el.style.setProperty('--ac', acAt(r.left + r.width / 2))
+          })
+        })
+      }
+      addEventListener('resize', paintAccents);
+      document.addEventListener('toggle', function (e) { if (e.target.matches && e.target.matches('details')) paintAccents() }, true);
+      /* ---------- sidebar: collapse (shared by both workspaces) and drag-to-resize ---------- */
+      (function () {
+        var KEY = 'pigment:sidebar', st = { w: 320, hide: false }, rs = document.documentElement.style, narrow = matchMedia('(max-width: 760px)');
+        try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) st = { w: +v.w || 320, hide: !!v.hide } } catch (e) { }
+        var put = function () { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
+        var apply = function () {
+          rs.setProperty('--sbw', Math.round(st.w) + 'px'); document.body.classList.toggle('sbc', st.hide);
+          document.querySelectorAll('.sbt').forEach(function (b) { b.classList.toggle('on', !st.hide); b.setAttribute('aria-pressed', !st.hide) });
+          paintAccents(); setTimeout(paintAccents, 260) /* again once the slide has finished */
+        };
+        if (narrow.matches) st.hide = true; /* small screens start with the canvas, the sidebar slides over it */
+        apply();
+        document.querySelectorAll('.sbt').forEach(function (b) { b.onclick = function () { st.hide = !st.hide; apply(); put() } });
+        document.querySelectorAll('.sbr').forEach(function (h) {
+          h.onpointerdown = function (e) {
+            e.preventDefault(); h.setPointerCapture(e.pointerId); document.body.classList.add('rsz');
+            var x0 = e.clientX, w0 = st.w;
+            h.onpointermove = function (ev) { st.w = Math.max(240, Math.min(560, w0 + ev.clientX - x0)); apply() };
+            h.onpointerup = h.onpointercancel = function () { h.onpointermove = h.onpointerup = h.onpointercancel = null; document.body.classList.remove('rsz'); put() }
+          };
+          h.ondblclick = function () { st.w = 320; apply(); put() }
+        })
+      })();
+      refreshPrint();
+      /* narrow screens: the sidebar drawer starts just below its workspace's toolbar, however tall it wraps */
+      document.querySelectorAll('.ws').forEach(function (ws) {
+        var tb = ws.querySelector('.ctb'); new ResizeObserver(function () { if (tb.offsetHeight) ws.style.setProperty('--tbh', tb.offsetHeight + 'px') }).observe(tb)
+      });
+      $('ver').textContent = 'Pigment ' + APP_VERSION;
+      /* ---------- info tooltips: hover with a mouse, tap or click (and Enter/Space) anywhere ---------- */
+      (function () {
+        var tip = $('tip'), cur = null, pinned = false, hoverT = 0;
+        var place = function (el) {
+          tip.innerHTML = el.querySelector('.tipt').innerHTML; tip.hidden = false;
+          var r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, x = r.left + r.width / 2 - tw / 2, y = r.bottom + 8;
+          if (y + th > innerHeight - 8) y = r.top - th - 8;
+          tip.style.left = Math.max(8, Math.min(innerWidth - tw - 8, x)) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+          cur = el; el.setAttribute('aria-expanded', 'true')
+        };
+        var hide = function () { tip.hidden = true; if (cur) cur.setAttribute('aria-expanded', 'false'); cur = null; pinned = false };
+        document.addEventListener('pointerover', function (e) {
+          if (e.pointerType !== 'mouse' || pinned) return; var el = e.target.closest && e.target.closest('.ii');
+          clearTimeout(hoverT); if (el) { if (el !== cur) place(el) } else if (cur) hoverT = setTimeout(hide, 80)
+        });
+        document.addEventListener('click', function (e) {
+          var el = e.target.closest && e.target.closest('.ii');
+          if (el) { e.preventDefault(); e.stopPropagation(); if (cur === el && pinned) hide(); else { place(el); pinned = true } return }
+          if (cur && !tip.contains(e.target)) hide()
+        }, true);
+        document.addEventListener('keydown', function (e) {
+          var el = e.target.closest && e.target.closest('.ii');
+          if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (cur === el) hide(); else { place(el); pinned = true } }
+          else if (e.key === 'Escape' && cur) hide()
+        });
+        document.addEventListener('focusout', function (e) { if (cur && e.target === cur) hide() });
+        addEventListener('scroll', function () { if (cur) hide() }, true); addEventListener('resize', function () { if (cur) hide() })
+      })();
       gShow('tpl'); showEmpty(); restoreSession();
     })();
   </script>
