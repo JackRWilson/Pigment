@@ -1317,361 +1317,2066 @@
     /* =====================================================================
        Pigment layout: header · [sidebar | toolbar / canvas / status] in both workspaces
        ===================================================================== */
-    body { font-size: 13px }
-    button, .btn, select, input[type=number] { height: 30px; padding: 0 10px; border-radius: 7px; background: transparent; display: inline-flex; align-items: center; gap: 6px; line-height: 1 }
-    select, input[type=number] { background: var(--bg) }
-    button:hover, .btn:hover { border-color: var(--line); background: var(--hover) }
-    button:focus-visible, .btn:focus-within, select:focus-visible, input:focus-visible, .ii:focus-visible, summary:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px }
-    input[type=checkbox], input[type=radio] { accent-color: var(--ac) }
-    button:disabled { opacity: .45; cursor: default; background: transparent }
-    button svg, .btn svg { width: 16px; height: 16px; flex: none }
-    .sm { height: 26px; padding: 0 9px; font-size: 12px }
-    .ib { width: 30px; padding: 0; justify-content: center; border-color: transparent; color: var(--mute) }
-    .ib:hover { color: var(--ink) }
-    .ib.on { color: var(--ink) }
-    .pri, #pGo, #dyes, #pAdd { border: 1px solid transparent; color: #141519; font-weight: 600; background: var(--ac); justify-content: center }
-    :root[data-theme="light"] .pri, :root[data-theme="light"] #pGo, :root[data-theme="light"] #dyes, :root[data-theme="light"] #pAdd { color: #fff }
-    .pri:hover, #pGo:hover, #dyes:hover, #pAdd:hover { filter: brightness(1.07); background: var(--ac); border-color: transparent }
-    .pri:disabled, #pGo:disabled { opacity: .35; filter: saturate(.3); background: var(--ac) }
-    .hr.bar { align-items: center }
-    #reset { position: static; font-family: inherit; padding: 0; line-height: 1 }
-    .tile { height: auto; min-height: 40px }
-    .pgh button { height: 22px }
-    .pft button, .phd button { height: 30px }
-    .ws > .gside { overflow-y: auto; max-height: none }
-    .ws > .gside .sbf { position: sticky; bottom: 0; background: var(--panel); z-index: 2 }
-    .vh { position: absolute !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; margin: 0 }
+    body {
+      font-size: 13px
+    }
+
+    button,
+    .btn,
+    select,
+    input[type=number] {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 7px;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1
+    }
+
+    select,
+    input[type=number] {
+      background: var(--bg)
+    }
+
+    button:hover,
+    .btn:hover {
+      border-color: var(--line);
+      background: var(--hover)
+    }
+
+    button:focus-visible,
+    .btn:focus-within,
+    select:focus-visible,
+    input:focus-visible,
+    .ii:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--ac);
+      outline-offset: 1px
+    }
+
+    input[type=checkbox],
+    input[type=radio] {
+      accent-color: var(--ac)
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: default;
+      background: transparent
+    }
+
+    button svg,
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex: none
+    }
+
+    .sm {
+      height: 26px;
+      padding: 0 9px;
+      font-size: 12px
+    }
+
+    .ib {
+      width: 30px;
+      padding: 0;
+      justify-content: center;
+      border-color: transparent;
+      color: var(--mute)
+    }
+
+    .ib:hover {
+      color: var(--ink)
+    }
+
+    .ib.on {
+      color: var(--ink)
+    }
+
+    .pri,
+    #pGo,
+    #dyes,
+    #pAdd {
+      border: 1px solid transparent;
+      color: #141519;
+      font-weight: 600;
+      background: var(--ac);
+      justify-content: center
+    }
+
+    :root[data-theme="light"] .pri,
+    :root[data-theme="light"] #pGo,
+    :root[data-theme="light"] #dyes,
+    :root[data-theme="light"] #pAdd {
+      color: #fff
+    }
+
+    .pri:hover,
+    #pGo:hover,
+    #dyes:hover,
+    #pAdd:hover {
+      filter: brightness(1.07);
+      background: var(--ac);
+      border-color: transparent
+    }
+
+    .pri:disabled,
+    #pGo:disabled {
+      opacity: .35;
+      filter: saturate(.3);
+      background: var(--ac)
+    }
+
+    .hr.bar {
+      align-items: center
+    }
+
+    #reset {
+      position: static;
+      font-family: inherit;
+      padding: 0;
+      line-height: 1
+    }
+
+    .tile {
+      height: auto;
+      min-height: 40px
+    }
+
+    .pgh button {
+      height: 22px
+    }
+
+    .pft button,
+    .phd button {
+      height: 30px
+    }
+
+    .ws>.gside {
+      overflow-y: auto;
+      max-height: none
+    }
+
+    .ws>.gside .sbf {
+      position: sticky;
+      bottom: 0;
+      background: var(--panel);
+      z-index: 2
+    }
+
+    .vh {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      margin: 0
+    }
 
     /* header */
-    header { padding: 0 12px; height: 52px; justify-content: center; background: var(--bg); border-bottom: 1px solid var(--line); flex: none; position: relative; z-index: 30 }
-    header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--rb, var(--accent)); opacity: .45 }
-    .hr { flex-wrap: nowrap; gap: 14px }
-    h1 { font-size: 17px; margin: 0; gap: 8px; letter-spacing: -.01em; flex: none }
-    .logo { width: 26px; height: 26px }
-    .tabs { padding: 3px; gap: 2px; border-radius: 10px; background: var(--panel); border-color: var(--line) }
-    .tabs button { height: 30px; border-radius: 8px; padding: 0 16px; font-size: 13px; color: var(--mute) }
-    .tabs button:hover { background: var(--hover); color: var(--ink); border-color: transparent }
-    .tabs button.on { background: color-mix(in srgb, var(--ac) 22%, var(--elev)); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 55%, transparent) }
-    .hb { height: 30px; border-color: transparent; color: var(--ink); white-space: nowrap }
-    .hb svg { color: var(--ac) }
-    .hb:hover { background: var(--hover); border-color: transparent }
-    .sv { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--mute); white-space: nowrap }
-    .sv svg { width: 14px; height: 14px; color: var(--ok) }
-    .sv i { width: 8px; height: 8px; border-radius: 50%; background: var(--mute); animation: svp 1s ease-in-out infinite alternate }
-    .sv b { color: #e6b800 }
-    @keyframes svp { to { opacity: .3 } }
-    .rt { gap: 4px; align-items: center }
-    .dd summary { height: 30px; display: flex; align-items: center; padding: 0 10px; border-color: transparent; background: transparent; border-radius: 7px; color: var(--ink) }
-    .dd summary::after { content: ""; width: 6px; height: 6px; margin-left: 7px; border: solid var(--mute); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg) }
-    .dd summary:hover, .dd[open] summary { background: var(--hover); border-color: transparent }
-    .optp { background: var(--elev); border-color: var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, .35); padding: 10px; gap: 8px }
-    .menu { padding: 5px; gap: 1px; min-width: 200px }
-    .menu button, .menu .btn { border: 0; width: 100%; height: 32px; justify-content: flex-start; color: var(--ink) }
-    .xmenu { min-width: 290px }
-    .xmenu button { height: auto; padding: 8px 10px; align-items: flex-start; gap: 11px; text-align: left }
-    .xmenu svg { width: 20px; height: 20px; margin-top: 1px; color: var(--mute) }
-    .xmenu b { display: block; font-weight: 600; font-size: 13px }
-    .xmenu small { display: block; color: var(--mute); font-size: 11.5px; margin-top: 2px; line-height: 1.3 }
-    .xmenu button:hover svg { color: var(--ink) }
+    header {
+      padding: 0 12px;
+      height: 52px;
+      justify-content: center;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      flex: none;
+      position: relative;
+      z-index: 30
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--rb, var(--accent));
+      opacity: .45
+    }
+
+    .hr {
+      flex-wrap: nowrap;
+      gap: 14px
+    }
+
+    h1 {
+      font-size: 17px;
+      margin: 0;
+      gap: 8px;
+      letter-spacing: -.01em;
+      flex: none
+    }
+
+    .logo {
+      width: 26px;
+      height: 26px
+    }
+
+    .tabs {
+      padding: 3px;
+      gap: 2px;
+      border-radius: 10px;
+      background: var(--panel);
+      border-color: var(--line)
+    }
+
+    .tabs button {
+      height: 30px;
+      border-radius: 8px;
+      padding: 0 16px;
+      font-size: 13px;
+      color: var(--mute)
+    }
+
+    .tabs button:hover {
+      background: var(--hover);
+      color: var(--ink);
+      border-color: transparent
+    }
+
+    .tabs button.on {
+      background: color-mix(in srgb, var(--ac) 22%, var(--elev));
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 55%, transparent)
+    }
+
+    .hb {
+      height: 30px;
+      border-color: transparent;
+      color: var(--ink);
+      white-space: nowrap
+    }
+
+    .hb svg {
+      color: var(--ac)
+    }
+
+    .hb:hover {
+      background: var(--hover);
+      border-color: transparent
+    }
+
+    .sv {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--mute);
+      white-space: nowrap
+    }
+
+    .sv svg {
+      width: 14px;
+      height: 14px;
+      color: var(--ok)
+    }
+
+    .sv i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mute);
+      animation: svp 1s ease-in-out infinite alternate
+    }
+
+    .sv b {
+      color: #e6b800
+    }
+
+    @keyframes svp {
+      to {
+        opacity: .3
+      }
+    }
+
+    .rt {
+      gap: 4px;
+      align-items: center
+    }
+
+    .dd summary {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      border-color: transparent;
+      background: transparent;
+      border-radius: 7px;
+      color: var(--ink)
+    }
+
+    .dd summary::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      margin-left: 7px;
+      border: solid var(--mute);
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg)
+    }
+
+    .dd summary:hover,
+    .dd[open] summary {
+      background: var(--hover);
+      border-color: transparent
+    }
+
+    .optp {
+      background: var(--elev);
+      border-color: var(--line);
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+      padding: 10px;
+      gap: 8px
+    }
+
+    .menu {
+      padding: 5px;
+      gap: 1px;
+      min-width: 200px
+    }
+
+    .menu button,
+    .menu .btn {
+      border: 0;
+      width: 100%;
+      height: 32px;
+      justify-content: flex-start;
+      color: var(--ink)
+    }
+
+    .xmenu {
+      min-width: 290px
+    }
+
+    .xmenu button {
+      height: auto;
+      padding: 8px 10px;
+      align-items: flex-start;
+      gap: 11px;
+      text-align: left
+    }
+
+    .xmenu svg {
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      color: var(--mute)
+    }
+
+    .xmenu b {
+      display: block;
+      font-weight: 600;
+      font-size: 13px
+    }
+
+    .xmenu small {
+      display: block;
+      color: var(--mute);
+      font-size: 11.5px;
+      margin-top: 2px;
+      line-height: 1.3
+    }
+
+    .xmenu button:hover svg {
+      color: var(--ink)
+    }
 
     /* workspaces */
-    main.ws, #genview.ws { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--sbw, 320px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); position: relative }
-    main.ws, #genview.ws { transition: grid-template-columns .22s ease }
-    body.rsz main.ws, body.rsz #genview.ws { transition: none }
-    body.sbc main.ws, body.sbc #genview.ws { grid-template-columns: 0 minmax(0, 1fr) }
-    body.sbc .ws > .sb { visibility: hidden; border-right: 0; transition: visibility 0s .22s }
-    body.rsz, body.rsz * { cursor: col-resize !important; user-select: none }
-    .ws > .sb { grid-column: 1; grid-row: 1; position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: var(--panel); border: 0; border-right: 1px solid var(--line); padding: 0; gap: 0 }
-    .ws > .work { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0 }
-    .sbr { position: absolute; top: 0; right: -3px; bottom: 0; width: 6px; cursor: col-resize; z-index: 6 }
-    .sbr:hover, body.rsz .sbr { background: linear-gradient(var(--ac), var(--ac)) center / 2px 100% no-repeat }
-    .sbh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 14px 6px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--mute); flex: none }
-    .sbh button { text-transform: none; letter-spacing: 0; font-weight: 500 }
-    .sbs { padding: 4px 14px 12px; display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid var(--line) }
-    .sbf { margin-top: auto; padding: 12px 14px 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; flex: none }
-    .sbf .pri { height: 36px; width: 100% }
+    main.ws,
+    #genview.ws {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: var(--sbw, 320px) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      position: relative
+    }
+
+    main.ws,
+    #genview.ws {
+      transition: grid-template-columns .22s ease
+    }
+
+    body.rsz main.ws,
+    body.rsz #genview.ws {
+      transition: none
+    }
+
+    body.sbc main.ws,
+    body.sbc #genview.ws {
+      grid-template-columns: 0 minmax(0, 1fr)
+    }
+
+    body.sbc .ws>.sb {
+      visibility: hidden;
+      border-right: 0;
+      transition: visibility 0s .22s
+    }
+
+    body.rsz,
+    body.rsz * {
+      cursor: col-resize !important;
+      user-select: none
+    }
+
+    .ws>.sb {
+      grid-column: 1;
+      grid-row: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--panel);
+      border: 0;
+      border-right: 1px solid var(--line);
+      padding: 0;
+      gap: 0
+    }
+
+    .ws>.work {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0
+    }
+
+    .sbr {
+      position: absolute;
+      top: 0;
+      right: -3px;
+      bottom: 0;
+      width: 6px;
+      cursor: col-resize;
+      z-index: 6
+    }
+
+    .sbr:hover,
+    body.rsz .sbr {
+      background: linear-gradient(var(--ac), var(--ac)) center / 2px 100% no-repeat
+    }
+
+    .sbh {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 14px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--mute);
+      flex: none
+    }
+
+    .sbh button {
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 500
+    }
+
+    .sbs {
+      padding: 4px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .sbf {
+      margin-top: auto;
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: none
+    }
+
+    .sbf .pri {
+      height: 36px;
+      width: 100%
+    }
 
     /* canvas toolbar + viewport + status bar (same in both workspaces) */
-    .ctb, .gtb { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 8px; flex: none; flex-wrap: wrap; background: var(--bg); border-bottom: 1px solid var(--line); position: relative; z-index: 15 }
-    .ctb .optp { top: calc(100% + 6px) }
-    .tsep { width: 1px; height: 20px; background: var(--line); flex: none; margin: 0 2px }
-    .gsp { flex: 1; min-width: 8px }
-    .seg { border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; background: var(--panel); flex: none }
-    .seg button { height: 24px; padding: 0 11px; font-size: 12px; border-radius: 6px; color: var(--mute); border: 0 }
-    .seg button:hover { color: var(--ink) }
-    .seg button.on { background: var(--elev); color: var(--ink); box-shadow: inset 0 -2px 0 0 var(--ac), 0 1px 2px rgba(0, 0, 0, .25) }
-    .chk { height: 28px; padding: 0 8px; border-radius: 7px; color: var(--ink); font-size: 12px; white-space: nowrap; cursor: pointer; flex: none }
-    .chk:hover { background: var(--hover) }
-    .chk input { accent-color: var(--ac); margin: 0 }
-    .zg { display: flex; align-items: center; flex: none }
-    .zl { min-width: 46px; text-align: center; font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums }
-    #view, #gvp { flex: 1; min-height: 0; background: var(--canvas) }
-    #view.empty #stage { display: none }
-    #stage canvas:first-child, #gst canvas.on { box-shadow: 0 0 0 1px rgba(0, 0, 0, .25), 0 6px 24px rgba(0, 0, 0, .35) }
-    .sbar, .gfoot { flex: none; height: 28px; min-height: 0; display: flex; align-items: center; gap: 14px; padding: 0 12px; border: 0; border-top: 1px solid var(--line); background: var(--bg); color: var(--mute); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-    #info.sbar div { padding: 0; overflow: hidden; text-overflow: ellipsis }
-    #info.sbar div + div::before { content: "·"; margin-right: 14px; color: var(--line) }
+    .ctb,
+    .gtb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 7px 8px;
+      flex: none;
+      flex-wrap: wrap;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 15
+    }
+
+    .ctb .optp {
+      top: calc(100% + 6px)
+    }
+
+    .tsep {
+      width: 1px;
+      height: 20px;
+      background: var(--line);
+      flex: none;
+      margin: 0 2px
+    }
+
+    .gsp {
+      flex: 1;
+      min-width: 8px
+    }
+
+    .seg {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+      background: var(--panel);
+      flex: none
+    }
+
+    .seg button {
+      height: 24px;
+      padding: 0 11px;
+      font-size: 12px;
+      border-radius: 6px;
+      color: var(--mute);
+      border: 0
+    }
+
+    .seg button:hover {
+      color: var(--ink)
+    }
+
+    .seg button.on {
+      background: var(--elev);
+      color: var(--ink);
+      box-shadow: inset 0 -2px 0 0 var(--ac), 0 1px 2px rgba(0, 0, 0, .25)
+    }
+
+    .chk {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
+      color: var(--ink);
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex: none
+    }
+
+    .chk:hover {
+      background: var(--hover)
+    }
+
+    .chk input {
+      accent-color: var(--ac);
+      margin: 0
+    }
+
+    .zg {
+      display: flex;
+      align-items: center;
+      flex: none
+    }
+
+    .zl {
+      min-width: 46px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--mute);
+      font-variant-numeric: tabular-nums
+    }
+
+    #view,
+    #gvp {
+      flex: 1;
+      min-height: 0;
+      background: var(--canvas)
+    }
+
+    #view.empty #stage {
+      display: none
+    }
+
+    #stage canvas:first-child,
+    #gst canvas.on {
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .25), 0 6px 24px rgba(0, 0, 0, .35)
+    }
+
+    .sbar,
+    .gfoot {
+      flex: none;
+      height: 28px;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 12px;
+      border: 0;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--mute);
+      font-size: 11.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    #info.sbar div {
+      padding: 0;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    #info.sbar div+div::before {
+      content: "·";
+      margin-right: 14px;
+      color: var(--line)
+    }
 
     /* painting sidebar */
-    #prog { padding: 4px 14px 12px; border-bottom: 1px solid var(--line) }
-    #prog .track { height: 6px; border: 0; background: var(--hover) }
-    #prog .fill { background: var(--ac) }
-    #selbar { padding: 10px 14px; align-items: center; border-bottom: 1px solid var(--line) }
-    #scroll { padding: 4px 0 }
-    #list { padding: 0 6px }
-    .row { border: 0; border-radius: 8px; background: transparent; margin: 0; padding: 8px; position: relative }
-    .row::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 1px; background: var(--line); opacity: .6 }
-    .row:hover { background: var(--hover) }
-    .row.on { background: var(--hover); box-shadow: none; border: 0 }
-    .row.on::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: var(--ac) }
-    .row.on { background: color-mix(in srgb, var(--ac) 9%, transparent) }
-    .row.on::after { opacity: 0 }
-    .cw { margin-bottom: 0 }
-    .row input[type=number] { height: 28px }
-    .xp { height: 22px; padding: 0; justify-content: center }
+    #prog {
+      padding: 4px 14px 12px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    #prog .track {
+      height: 6px;
+      border: 0;
+      background: var(--hover)
+    }
+
+    #prog .fill {
+      background: var(--ac)
+    }
+
+    #selbar {
+      padding: 10px 14px;
+      align-items: center;
+      border-bottom: 1px solid var(--line)
+    }
+
+    #scroll {
+      padding: 4px 0
+    }
+
+    #list {
+      padding: 0 6px
+    }
+
+    .row {
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      margin: 0;
+      padding: 8px;
+      position: relative
+    }
+
+    .row::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 0;
+      height: 1px;
+      background: var(--line);
+      opacity: .6
+    }
+
+    .row:hover {
+      background: var(--hover)
+    }
+
+    .row.on {
+      background: var(--hover);
+      box-shadow: none;
+      border: 0
+    }
+
+    .row.on::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--ac)
+    }
+
+    .row.on {
+      background: color-mix(in srgb, var(--ac) 9%, transparent)
+    }
+
+    .row.on::after {
+      opacity: 0
+    }
+
+    .cw {
+      margin-bottom: 0
+    }
+
+    .row input[type=number] {
+      height: 28px
+    }
+
+    .xp {
+      height: 22px;
+      padding: 0;
+      justify-content: center
+    }
 
     /* generating sidebar */
-    .gup { width: 100%; height: 42px; justify-content: center; border-style: dashed; border-color: var(--line); background: var(--bg) }
-    .gup:hover { border-color: var(--ac) }
-    .gup svg { color: var(--ac) }
-    .gup span { max-width: none; flex: 0 1 auto; min-width: 0; line-height: 1.4; padding: 1px 0 }
-    .fr { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 40px; padding: 4px 0 }
-    .fr + .fr { border-top: 1px solid var(--line) }
-    .fr > label { color: var(--ink); font-size: 13px; flex: none }
-    .fr > select, .fr > .unit, .fr > .val, .fr > .tgl { margin-left: auto }
-    .fr > select { min-width: 120px }
-    .fr .unit { display: inline-flex; align-items: center; gap: 6px; color: var(--mute) }
-    .fr .unit input { width: 68px }
-    .fr .val { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 24px; text-align: right }
-    .fr > input[type=range] { width: 100%; flex: 1 0 100%; margin: 0 0 4px; accent-color: var(--ac) }
-    input[type=range]::-webkit-slider-runnable-track { height: 4px; background: var(--line) }
-    input[type=range]::-moz-range-track { height: 4px; background: var(--line) }
-    input[type=range]::-webkit-slider-thumb { background: var(--ac); border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--ac) }
-    input[type=range]::-moz-range-thumb { background: var(--ac); border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--ac) }
-    #gApplied { font-size: 11.5px; text-align: center }
+    .gup {
+      width: 100%;
+      height: 42px;
+      justify-content: center;
+      border-style: dashed;
+      border-color: var(--line);
+      background: var(--bg)
+    }
+
+    .gup:hover {
+      border-color: var(--ac)
+    }
+
+    .gup svg {
+      color: var(--ac)
+    }
+
+    .gup span {
+      max-width: none;
+      flex: 0 1 auto;
+      min-width: 0;
+      line-height: 1.4;
+      padding: 1px 0
+    }
+
+    .fr {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 40px;
+      padding: 4px 0
+    }
+
+    .fr+.fr {
+      border-top: 1px solid var(--line)
+    }
+
+    .fr>label {
+      color: var(--ink);
+      font-size: 13px;
+      flex: none
+    }
+
+    .fr>select,
+    .fr>.unit,
+    .fr>.val,
+    .fr>.tgl {
+      margin-left: auto
+    }
+
+    .fr>select {
+      min-width: 120px
+    }
+
+    .fr .unit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--mute)
+    }
+
+    .fr .unit input {
+      width: 68px
+    }
+
+    .fr .val {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      min-width: 24px;
+      text-align: right
+    }
+
+    .fr>input[type=range] {
+      width: 100%;
+      flex: 1 0 100%;
+      margin: 0 0 4px;
+      accent-color: var(--ac)
+    }
+
+    input[type=range]::-webkit-slider-runnable-track {
+      height: 4px;
+      background: var(--line)
+    }
+
+    input[type=range]::-moz-range-track {
+      height: 4px;
+      background: var(--line)
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      background: var(--ac);
+      border: 2px solid var(--panel);
+      box-shadow: 0 0 0 1px var(--ac)
+    }
+
+    input[type=range]::-moz-range-thumb {
+      background: var(--ac);
+      border: 2px solid var(--panel);
+      box-shadow: 0 0 0 1px var(--ac)
+    }
+
+    #gApplied {
+      font-size: 11.5px;
+      text-align: center
+    }
 
     /* info icon + tooltip */
-    .ii { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--mute); color: var(--mute); font: 600 10px/1 Georgia, serif; cursor: help; flex: none; user-select: none }
-    .ii::before { content: "i" }
-    .ii:hover, .ii[aria-expanded=true] { color: var(--ink); border-color: var(--ink) }
-    .ii .tipt { display: none }
-    #tip { position: fixed; z-index: 100; max-width: 280px; padding: 9px 11px; border-radius: 8px; background: var(--elev); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(0, 0, 0, .4); font-size: 12px; line-height: 1.45; pointer-events: auto }
-    #tip[hidden] { display: none }
+    .ii {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid var(--mute);
+      color: var(--mute);
+      font: 600 10px/1 Georgia, serif;
+      cursor: help;
+      flex: none;
+      user-select: none
+    }
+
+    .ii::before {
+      content: "i"
+    }
+
+    .ii:hover,
+    .ii[aria-expanded=true] {
+      color: var(--ink);
+      border-color: var(--ink)
+    }
+
+    .ii .tipt {
+      display: none
+    }
+
+    #tip {
+      position: fixed;
+      z-index: 100;
+      max-width: 280px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--elev);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .4);
+      font-size: 12px;
+      line-height: 1.45;
+      pointer-events: auto
+    }
+
+    #tip[hidden] {
+      display: none
+    }
 
     /* toggles and dialogs pick up the new tokens */
-    input.tgl { height: 20px; width: 36px; border-color: var(--line); background: var(--elev) }
-    input.tgl::before { width: 14px; height: 14px; top: 2px }
-    input.tgl:checked { background: var(--ac); border-color: transparent }
-    input.tgl:checked::before { transform: translateX(16px); background: #fff }
-    .pbox, #dlg .box { background: var(--panel); border-color: var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, .5) }
-    .tile.own { border-color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac) }
-    .tile.own .ck { background: var(--ac); border-color: var(--ac) }
-    #toast { background: var(--elev); box-shadow: 0 10px 28px rgba(0, 0, 0, .35) }
-    .sw::before { background: var(--ac) }
-    :root[data-theme="dark"] .sw span:last-child { color: #141519 }
-    :root[data-theme="light"] header::after { opacity: .6 }
+    input.tgl {
+      height: 20px;
+      width: 36px;
+      border-color: var(--line);
+      background: var(--elev)
+    }
+
+    input.tgl::before {
+      width: 14px;
+      height: 14px;
+      top: 2px
+    }
+
+    input.tgl:checked {
+      background: var(--ac);
+      border-color: transparent
+    }
+
+    input.tgl:checked::before {
+      transform: translateX(16px);
+      background: #fff
+    }
+
+    .pbox,
+    #dlg .box {
+      background: var(--panel);
+      border-color: var(--line);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .5)
+    }
+
+    .tile.own {
+      border-color: var(--ac);
+      box-shadow: inset 0 0 0 1px var(--ac)
+    }
+
+    .tile.own .ck {
+      background: var(--ac);
+      border-color: var(--ac)
+    }
+
+    #toast {
+      background: var(--elev);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .35)
+    }
+
+    .sw::before {
+      background: var(--ac)
+    }
+
+    :root[data-theme="dark"] .sw span:last-child {
+      color: #141519
+    }
+
+    :root[data-theme="light"] header::after {
+      opacity: .6
+    }
 
     /* sidebar sections: a fixed label, then the section's controls (same in both workspaces) */
-    .sx { display: flex; flex-direction: column; min-height: 0; flex: none; border-bottom: 1px solid var(--line) }
-    .sx > .sbh { padding: 14px 14px 4px }
-    .sxt { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--mute) }
-    .sx > .sxb { display: flex; flex-direction: column; min-height: 0 }
-    .sx > .sbs { border-bottom: 0; padding-top: 0 }
-    #sxCol { flex: 1 1 auto; min-height: 160px; border-bottom: 0 }
-    #sxCol > .sbh { padding-top: 10px; padding-bottom: 8px }
-    #sxCol .sxb { flex: 1; border-top: 1px solid var(--line) }
-    .oph { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--mute); margin-top: 4px }
-    .oph:first-child { margin-top: 0 }
-    .note { margin-top: 8px; padding: 9px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ac) 10%, transparent); border: 1px solid color-mix(in srgb, var(--ac) 35%, transparent); font-size: 11.5px; line-height: 1.45 }
-    .note[hidden] { display: none }
-    .note ol { margin: 6px 0 0; padding-left: 18px }
-    .note li + li { margin-top: 4px }
-    .split { display: flex; margin: 12px 0 2px; position: relative }
-    .split #pGo { flex: 1; height: 36px; border-radius: 7px 0 0 7px }
-    .split .dd summary { height: 36px; width: 34px; padding: 0; justify-content: center; border-radius: 0 7px 7px 0; background: var(--ac); border-left: 1px solid rgba(0, 0, 0, .25) }
-    .split .dd summary::after { margin: 0; border-color: #141519; transform: translateY(-2px) rotate(45deg) }
-    :root[data-theme="light"] .split .dd summary::after { border-color: #fff }
-    .split .dd summary:hover, .split .dd[open] summary { background: var(--ac); filter: brightness(1.07) }
-    .split .optp { top: auto; bottom: calc(100% + 6px) }
-    #pMore.off { pointer-events: none; opacity: .35 }
-    .appbar .sw { width: 46px; height: 18px; flex: none }
-    .appbar .sw svg { width: 11px; height: 11px }
+    .sx {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex: none;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .sx>.sbh {
+      padding: 14px 14px 4px
+    }
+
+    .sxt {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--mute)
+    }
+
+    .sx>.sxb {
+      display: flex;
+      flex-direction: column;
+      min-height: 0
+    }
+
+    .sx>.sbs {
+      border-bottom: 0;
+      padding-top: 0
+    }
+
+    #sxCol {
+      flex: 1 1 auto;
+      min-height: 160px;
+      border-bottom: 0
+    }
+
+    #sxCol>.sbh {
+      padding-top: 10px;
+      padding-bottom: 8px
+    }
+
+    #sxCol .sxb {
+      flex: 1;
+      border-top: 1px solid var(--line)
+    }
+
+    .oph {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-top: 4px
+    }
+
+    .oph:first-child {
+      margin-top: 0
+    }
+
+    .note {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--ac) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--ac) 35%, transparent);
+      font-size: 11.5px;
+      line-height: 1.45
+    }
+
+    .note[hidden] {
+      display: none
+    }
+
+    .note ol {
+      margin: 6px 0 0;
+      padding-left: 18px
+    }
+
+    .note li+li {
+      margin-top: 4px
+    }
+
+    .split {
+      display: flex;
+      margin: 12px 0 2px;
+      position: relative
+    }
+
+    .split #pGo {
+      flex: 1;
+      height: 36px;
+      border-radius: 7px 0 0 7px
+    }
+
+    .split .dd summary {
+      height: 36px;
+      width: 34px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 0 7px 7px 0;
+      background: var(--ac);
+      border-left: 1px solid rgba(0, 0, 0, .25)
+    }
+
+    .split .dd summary::after {
+      margin: 0;
+      border-color: #141519;
+      transform: translateY(-2px) rotate(45deg)
+    }
+
+    :root[data-theme="light"] .split .dd summary::after {
+      border-color: #fff
+    }
+
+    .split .dd summary:hover,
+    .split .dd[open] summary {
+      background: var(--ac);
+      filter: brightness(1.07)
+    }
+
+    .split .optp {
+      top: auto;
+      bottom: calc(100% + 6px)
+    }
+
+    #pMore.off {
+      pointer-events: none;
+      opacity: .35
+    }
+
+    .appbar .sw {
+      width: 46px;
+      height: 18px;
+      flex: none
+    }
+
+    .appbar .sw svg {
+      width: 11px;
+      height: 11px
+    }
+
     /* sections stand apart: a short rainbow rule (the header's, fixed to the window so colours line up) */
-    hr.rbl { border: 0; height: 2px; margin: 10px 0 4px; background: var(--rb, var(--line)) fixed; opacity: .5; flex: none }
-    :root[data-theme="light"] hr.rbl { opacity: .7 }
-    .gsc { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain }
-    .gsc > .sx { border-bottom: 0; padding-bottom: 8px }
-    .gsc > .sx + .sx::before { content: ""; display: block; height: 2px; margin: 4px 14px 2px; background: var(--rb, var(--line)) fixed; opacity: .5 }
-    :root[data-theme="light"] .gsc > .sx + .sx::before { opacity: .7 }
-    .ws > .gside .sbf { position: static; border-top: 1px solid var(--line) }
-    #dlg .box { text-align: center }
-    #dlg p { text-wrap: pretty }
-    body.notr *, body.notr *::before, body.notr *::after { transition: none !important }
-    svg.plus { color: #5fbf7f }
-    .pfr { display: flex; gap: 8px }
-    :root[data-theme="light"] svg.plus { color: #2e9a55 }
-    #mHelp { width: 34px; padding: 0; justify-content: center }
-    .sbha { display: flex; align-items: center; gap: 6px }
-    .cart { gap: 4px; color: #e3956f; border-color: color-mix(in srgb, #e3956f 50%, transparent) }
-    .cart[hidden] { display: none }
-    .cart b { font-size: 11px }
-    #pBorder { display: flex; align-items: center; gap: 6px }
-    #pBorder[hidden] { display: none }
-    #gApplied:empty { display: none }
-    #pBig, #pWarn { display: flex; align-items: center; gap: 6px }
-    #pBig[hidden], #pWarn[hidden] { display: none }
-    #pBig .ii, #pWarn .ii { flex: none }
-    #gvp.empty #gst, #gvp.empty #gRul { display: none }
+    hr.rbl {
+      border: 0;
+      height: 2px;
+      margin: 10px 0 4px;
+      background: var(--rb, var(--line)) fixed;
+      opacity: .5;
+      flex: none
+    }
+
+    :root[data-theme="light"] hr.rbl {
+      opacity: .7
+    }
+
+    .gsc {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain
+    }
+
+    .gsc>.sx {
+      border-bottom: 0;
+      padding-bottom: 8px
+    }
+
+    .gsc>.sx+.sx::before {
+      content: "";
+      display: block;
+      height: 2px;
+      margin: 4px 14px 2px;
+      background: var(--rb, var(--line)) fixed;
+      opacity: .5
+    }
+
+    :root[data-theme="light"] .gsc>.sx+.sx::before {
+      opacity: .7
+    }
+
+    .ws>.gside .sbf {
+      position: static;
+      border-top: 1px solid var(--line)
+    }
+
+    #dlg .box {
+      text-align: center
+    }
+
+    #dlg p {
+      text-wrap: pretty
+    }
+
+    body.notr *,
+    body.notr *::before,
+    body.notr *::after {
+      transition: none !important
+    }
+
+    svg.plus {
+      color: #5fbf7f
+    }
+
+    .pfr {
+      display: flex;
+      gap: 8px
+    }
+
+    :root[data-theme="light"] svg.plus {
+      color: #2e9a55
+    }
+
+    #mHelp {
+      width: 34px;
+      padding: 0;
+      justify-content: center
+    }
+
+    .sbha {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .cart {
+      gap: 4px;
+      color: #e3956f;
+      border-color: color-mix(in srgb, #e3956f 50%, transparent)
+    }
+
+    .cart[hidden] {
+      display: none
+    }
+
+    .cart b {
+      font-size: 11px
+    }
+
+    #pBorder {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    #pBorder[hidden] {
+      display: none
+    }
+
+    #gApplied:empty {
+      display: none
+    }
+
+    #pBig,
+    #pWarn {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    #pBig[hidden],
+    #pWarn[hidden] {
+      display: none
+    }
+
+    #pBig .ii,
+    #pWarn .ii {
+      flex: none
+    }
+
+    #gvp.empty #gst,
+    #gvp.empty #gRul {
+      display: none
+    }
+
     /* paints to get */
-    #cartD { position: fixed; inset: 0; z-index: 72; display: grid; place-items: center; background: rgba(0, 0, 0, .5) }
-    #cartD[hidden] { display: none }
-    #cartD .box { width: min(520px, calc(100vw - 24px)); max-height: calc(100vh - 40px); display: flex; flex-direction: column; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5) }
-    .chd { display: flex; align-items: center; gap: 10px; padding: 14px 16px 6px }
-    .chd h2 { margin: 0; font-size: 16px; flex: 1; display: flex; align-items: center; gap: 8px }
-    .chd h2 svg { width: 18px; height: 18px; color: #e3956f }
-    .csub { margin: 0; padding: 0 16px 10px; font-size: 12px; color: var(--mute) }
-    #cartL { overflow: auto; padding: 0 16px; display: flex; flex-direction: column; gap: 8px }
-    .ci { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px }
-    .ci .sw3 { width: 30px; height: 30px; border-radius: 6px; flex: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25) }
-    .ci .cn { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px }
-    .ci .cn b { font-size: 13px }
-    .ci .cn span { font-size: 11.5px; color: var(--mute) }
-    .cft { display: flex; gap: 8px; justify-content: flex-end; padding: 12px 16px 14px }
+    #cartD {
+      position: fixed;
+      inset: 0;
+      z-index: 72;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 0, 0, .5)
+    }
+
+    #cartD[hidden] {
+      display: none
+    }
+
+    #cartD .box {
+      width: min(520px, calc(100vw - 24px));
+      max-height: calc(100vh - 40px);
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .5)
+    }
+
+    .chd {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px 6px
+    }
+
+    .chd h2 {
+      margin: 0;
+      font-size: 16px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .chd h2 svg {
+      width: 18px;
+      height: 18px;
+      color: #e3956f
+    }
+
+    .csub {
+      margin: 0;
+      padding: 0 16px 10px;
+      font-size: 12px;
+      color: var(--mute)
+    }
+
+    #cartL {
+      overflow: auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .ci {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px
+    }
+
+    .ci .sw3 {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      flex: none;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25)
+    }
+
+    .ci .cn {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px
+    }
+
+    .ci .cn b {
+      font-size: 13px
+    }
+
+    .ci .cn span {
+      font-size: 11.5px;
+      color: var(--mute)
+    }
+
+    .cft {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      padding: 12px 16px 14px
+    }
+
     /* guide and tour */
-    #tour { position: fixed; inset: 0; z-index: 95 }
-    #tour[hidden] { display: none }
-    #tour.nohole { background: rgba(0, 0, 0, .62) }
-    #tourH { position: fixed; border-radius: 9px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .62); outline: 2px solid var(--ac); pointer-events: none; transition: left .25s, top .25s, width .25s, height .25s }
-    #tour.nohole #tourH { display: none }
-    #tourC { position: fixed; width: 330px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow: auto; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); padding: 16px 18px 14px }
-    #tourC.wide { width: 600px }
-    #tourC h3 { margin: 0 0 8px; font-size: 16px; display: flex; align-items: center; gap: 8px }
-    #tourC .tb { font-size: 13px; line-height: 1.5 }
-    #tourC .tb p { margin: 0 0 8px }
-    .tf { display: flex; align-items: center; gap: 8px; margin-top: 14px }
-    .tf .td { flex: 1; font-size: 11.5px; color: var(--mute) }
-    .tmat { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 4px 0 8px }
-    .tmat div { display: flex; gap: 8px; align-items: baseline }
-    .tmat i { font-style: normal; width: 22px; text-align: center; flex: none }
-    .tmat small { color: var(--mute) }
-    .tsteps { margin: 4px 0 6px; padding: 0; list-style: none; counter-reset: s }
-    .tsteps li { position: relative; padding: 0 0 9px 34px; counter-increment: s }
-    .tsteps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; background: var(--ac); color: #141519 }
-    .tsteps b { display: block }
-    .tsteps span { color: var(--mute) }
-    @media (max-width: 640px) { .tmat { grid-template-columns: 1fr } }
-    .pcf { align-items: flex-end; gap: 10px 12px; padding-top: 4px }
-    .pch { width: 100%; font-size: 12px; color: var(--mute) }
-    .pch2 { width: 100%; font-size: 11.5px; color: var(--mute); margin-top: -4px }
-    .pcl { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; font-size: 11.5px; color: var(--mute) }
-    .pcc { display: flex; align-items: center; gap: 6px }
-    #pcName { width: 180px }
-    #swx { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px }
-    #swx[hidden] { display: none }
-    .swb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; width: 100%; max-width: 760px; margin: 0 auto; padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, .55); color: #fff; backdrop-filter: blur(6px) }
-    .swt { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 3px }
-    .swt b { font-size: 20px; letter-spacing: .02em }
-    .swt span { font-size: 12.5px; opacity: .85; line-height: 1.4 }
-    .swp { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 6px 0 10px; border-radius: 7px; cursor: pointer; font-size: 13px }
-    .swb button, .swb .swp { color: #fff; border: 1px solid rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .12) }
-    .swp input { width: 28px; height: 20px; padding: 0; border: 1px solid rgba(255, 255, 255, .6); border-radius: 4px; background: none; cursor: pointer }
-    .pact { display: flex; gap: 6px; margin-top: 8px }
-    .pact[hidden] { display: none }
-    .pact button { flex: 1; justify-content: center }
-    #gCropInfo { margin-top: 6px }
-    .unit.sz { gap: 5px }
-    .unit.sz input { width: 74px; padding-right: 4px }
-    .lk { width: 26px; height: 26px; padding: 0; justify-content: center; border-color: transparent; color: var(--mute); flex: none }
-    .lk.on { color: var(--ac) }
-    .lk svg { width: 15px; height: 15px }
-    .lnk { height: auto; padding: 0; border: 0; background: none; color: var(--ac); font-size: inherit; text-decoration: underline; text-underline-offset: 2px; display: inline }
-    .lnk:hover { background: none; color: var(--ink) }
-    #gBadge > span + span::before { content: "·"; margin-right: 12px; opacity: .5 }
-    #gBadge .dif { cursor: help }
-    #gBadge .dif i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 0 }
-    #pBig { margin-top: 6px }
-    #gRul { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1 }
-    #gSheet { position: absolute; display: none; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25), 0 6px 24px rgba(0, 0, 0, .35) }
-    #gvp.pview #gSheet { display: block }
-    #gvp.pview #gst canvas.on { box-shadow: none }
-    #gCrop { position: absolute; inset: 0; z-index: 5; background: var(--canvas); cursor: default; overflow: hidden }
-    #gCrop[hidden] { display: none }
-    #cImg { position: absolute }
-    #cBox { position: absolute; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .6); outline: 2px solid #fff; cursor: move; touch-action: none }
-    #cBox::before, #cBox::after { content: ""; position: absolute; pointer-events: none; border: 0 solid rgba(255, 255, 255, .45) }
-    #cBox::before { left: 0; right: 0; top: 33.33%; bottom: 33.33%; border-width: 1px 0 }
-    #cBox::after { top: 0; bottom: 0; left: 33.33%; right: 33.33%; border-width: 0 1px }
-    #cBox i { position: absolute; width: 16px; height: 16px; background: #fff; border-radius: 4px; box-shadow: 0 1px 5px rgba(0, 0, 0, .55); z-index: 1 }
-    #cBox i[data-h="nw"] { left: -8px; top: -8px; cursor: nwse-resize }
-    #cBox i[data-h="ne"] { right: -8px; top: -8px; cursor: nesw-resize }
-    #cBox i[data-h="sw"] { left: -8px; bottom: -8px; cursor: nesw-resize }
-    #cBox i[data-h="se"] { right: -8px; bottom: -8px; cursor: nwse-resize }
-    .cbar { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0 auto; max-width: 620px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; background: var(--elev); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 28px rgba(0, 0, 0, .4); z-index: 2 }
-    .cbar .gsp { flex: 1 }
-    .cmsg { width: 100%; font-size: 11.5px; color: var(--mute) }
-    .cbar select { height: 26px; font-size: 12px }
-    .wide { width: 100%; justify-content: center }
-    .fr > .unit select { width: auto }
-    #pWarn { margin-top: 6px }
-    #pInfo { margin-top: 8px }
+    #tour {
+      position: fixed;
+      inset: 0;
+      z-index: 95
+    }
+
+    #tour[hidden] {
+      display: none
+    }
+
+    #tour.nohole {
+      background: rgba(0, 0, 0, .62)
+    }
+
+    #tourH {
+      position: fixed;
+      border-radius: 9px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, .62);
+      outline: 2px solid var(--ac);
+      pointer-events: none;
+      transition: left .25s, top .25s, width .25s, height .25s
+    }
+
+    #tour.nohole #tourH {
+      display: none
+    }
+
+    #tourC {
+      position: fixed;
+      width: 330px;
+      max-width: calc(100vw - 24px);
+      max-height: calc(100vh - 24px);
+      overflow: auto;
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+      padding: 16px 18px 14px
+    }
+
+    #tourC.wide {
+      width: 600px
+    }
+
+    #tourC h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    #tourC .tb {
+      font-size: 13px;
+      line-height: 1.5
+    }
+
+    #tourC .tb p {
+      margin: 0 0 8px
+    }
+
+    .tf {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px
+    }
+
+    .tf .td {
+      flex: 1;
+      font-size: 11.5px;
+      color: var(--mute)
+    }
+
+    .tmat {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      margin: 4px 0 8px
+    }
+
+    .tmat div {
+      display: flex;
+      gap: 8px;
+      align-items: baseline
+    }
+
+    .tmat i {
+      font-style: normal;
+      width: 22px;
+      text-align: center;
+      flex: none
+    }
+
+    .tmat small {
+      color: var(--mute)
+    }
+
+    .tsteps {
+      margin: 4px 0 6px;
+      padding: 0;
+      list-style: none;
+      counter-reset: s
+    }
+
+    .tsteps li {
+      position: relative;
+      padding: 0 0 9px 34px;
+      counter-increment: s
+    }
+
+    .tsteps li::before {
+      content: counter(s);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--ac);
+      color: #141519
+    }
+
+    .tsteps b {
+      display: block
+    }
+
+    .tsteps span {
+      color: var(--mute)
+    }
+
+    @media (max-width: 640px) {
+      .tmat {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .pcf {
+      align-items: flex-end;
+      gap: 10px 12px;
+      padding-top: 4px
+    }
+
+    .pch {
+      width: 100%;
+      font-size: 12px;
+      color: var(--mute)
+    }
+
+    .pch2 {
+      width: 100%;
+      font-size: 11.5px;
+      color: var(--mute);
+      margin-top: -4px
+    }
+
+    .pcl {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--mute)
+    }
+
+    .pcc {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    #pcName {
+      width: 180px
+    }
+
+    #swx {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px
+    }
+
+    #swx[hidden] {
+      display: none
+    }
+
+    .swb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, .55);
+      color: #fff;
+      backdrop-filter: blur(6px)
+    }
+
+    .swt {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px
+    }
+
+    .swt b {
+      font-size: 20px;
+      letter-spacing: .02em
+    }
+
+    .swt span {
+      font-size: 12.5px;
+      opacity: .85;
+      line-height: 1.4
+    }
+
+    .swp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 30px;
+      padding: 0 6px 0 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px
+    }
+
+    .swb button,
+    .swb .swp {
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .5);
+      background: rgba(255, 255, 255, .12)
+    }
+
+    .swp input {
+      width: 28px;
+      height: 20px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .6);
+      border-radius: 4px;
+      background: none;
+      cursor: pointer
+    }
+
+    .pact {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px
+    }
+
+    .pact[hidden] {
+      display: none
+    }
+
+    .pact button {
+      flex: 1;
+      justify-content: center
+    }
+
+    #gCropInfo {
+      margin-top: 6px
+    }
+
+    .unit.sz {
+      gap: 5px
+    }
+
+    .unit.sz input {
+      width: 74px;
+      padding-right: 4px
+    }
+
+    .lk {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      justify-content: center;
+      border-color: transparent;
+      color: var(--mute);
+      flex: none
+    }
+
+    .lk.on {
+      color: var(--ac)
+    }
+
+    .lk svg {
+      width: 15px;
+      height: 15px
+    }
+
+    .lnk {
+      height: auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--ac);
+      font-size: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      display: inline
+    }
+
+    .lnk:hover {
+      background: none;
+      color: var(--ink)
+    }
+
+    #gBadge>span+span::before {
+      content: "·";
+      margin-right: 12px;
+      opacity: .5
+    }
+
+    #gBadge .dif {
+      cursor: help
+    }
+
+    #gBadge .dif i {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: 0
+    }
+
+    #pBig {
+      margin-top: 6px
+    }
+
+    #gRul {
+      position: absolute;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 1
+    }
+
+    #gSheet {
+      position: absolute;
+      display: none;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .25), 0 6px 24px rgba(0, 0, 0, .35)
+    }
+
+    #gvp.pview #gSheet {
+      display: block
+    }
+
+    #gvp.pview #gst canvas.on {
+      box-shadow: none
+    }
+
+    #gCrop {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: var(--canvas);
+      cursor: default;
+      overflow: hidden
+    }
+
+    #gCrop[hidden] {
+      display: none
+    }
+
+    #cImg {
+      position: absolute
+    }
+
+    #cBox {
+      position: absolute;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, .6);
+      outline: 2px solid #fff;
+      cursor: move;
+      touch-action: none
+    }
+
+    #cBox::before,
+    #cBox::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border: 0 solid rgba(255, 255, 255, .45)
+    }
+
+    #cBox::before {
+      left: 0;
+      right: 0;
+      top: 33.33%;
+      bottom: 33.33%;
+      border-width: 1px 0
+    }
+
+    #cBox::after {
+      top: 0;
+      bottom: 0;
+      left: 33.33%;
+      right: 33.33%;
+      border-width: 0 1px
+    }
+
+    #cBox i {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, .55);
+      z-index: 1
+    }
+
+    #cBox i[data-h="nw"] {
+      left: -8px;
+      top: -8px;
+      cursor: nwse-resize
+    }
+
+    #cBox i[data-h="ne"] {
+      right: -8px;
+      top: -8px;
+      cursor: nesw-resize
+    }
+
+    #cBox i[data-h="sw"] {
+      left: -8px;
+      bottom: -8px;
+      cursor: nesw-resize
+    }
+
+    #cBox i[data-h="se"] {
+      right: -8px;
+      bottom: -8px;
+      cursor: nwse-resize
+    }
+
+    .cbar {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      margin: 0 auto;
+      max-width: 620px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding: 8px 10px;
+      background: var(--elev);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .4);
+      z-index: 2
+    }
+
+    .cbar .gsp {
+      flex: 1
+    }
+
+    .cmsg {
+      width: 100%;
+      font-size: 11.5px;
+      color: var(--mute)
+    }
+
+    .cbar select {
+      height: 26px;
+      font-size: 12px
+    }
+
+    .wide {
+      width: 100%;
+      justify-content: center
+    }
+
+    .fr>.unit select {
+      width: auto
+    }
+
+    #pWarn {
+      margin-top: 6px
+    }
+
+    #pInfo {
+      margin-top: 8px
+    }
 
     /* app-wide status bar: workspace info on the left, save state and version on the right */
-    .appbar { flex: none; height: 26px; display: flex; align-items: center; gap: 14px; padding: 0 12px; border-top: 1px solid var(--line); background: var(--bg); color: var(--mute); font-size: 11px; white-space: nowrap }
-    .abl { flex: 1; min-width: 0; overflow: hidden }
-    .abl > div { display: flex; gap: 12px; overflow: hidden; text-overflow: ellipsis }
-    .abl #info div { padding: 0; overflow: hidden; text-overflow: ellipsis }
-    .abl #info div + div::before { content: "·"; margin-right: 12px; opacity: .5 }
-    .abl #info { padding: 0; border: 0; font-size: 11px }
-    body[data-tab="paint"] #gBadge, body[data-tab="gen"] #info { display: none }
-    .appbar .sv { font-size: 11px; gap: 4px }
-    .appbar .sv svg { width: 12px; height: 12px; color: var(--ok); opacity: .85 }
-    .appbar .sv i { width: 6px; height: 6px }
-    .appbar .sv.err { color: #e0a800 }
-    .ver { opacity: .7; padding-left: 12px; border-left: 1px solid var(--line) }
+    .appbar {
+      flex: none;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 12px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--mute);
+      font-size: 11px;
+      white-space: nowrap
+    }
+
+    .abl {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden
+    }
+
+    .abl>div {
+      display: flex;
+      gap: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .abl #info div {
+      padding: 0;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .abl #info div+div::before {
+      content: "·";
+      margin-right: 12px;
+      opacity: .5
+    }
+
+    .abl #info {
+      padding: 0;
+      border: 0;
+      font-size: 11px
+    }
+
+    body[data-tab="paint"] #gBadge,
+    body[data-tab="gen"] #info {
+      display: none
+    }
+
+    .appbar .sv {
+      font-size: 11px;
+      gap: 4px
+    }
+
+    .appbar .sv svg {
+      width: 12px;
+      height: 12px;
+      color: var(--ok);
+      opacity: .85
+    }
+
+    .appbar .sv i {
+      width: 6px;
+      height: 6px
+    }
+
+    .appbar .sv.err {
+      color: #e0a800
+    }
+
+    .ver {
+      opacity: .7;
+      padding-left: 12px;
+      border-left: 1px solid var(--line)
+    }
 
     /* smaller windows */
     @media (max-width: 1000px) {
-      .hr { gap: 8px }
-      .wm { display: none }
-      .tabs button { padding: 0 11px }
+      .hr {
+        gap: 8px
+      }
+
+      .wm {
+        display: none
+      }
+
+      .tabs button {
+        padding: 0 11px
+      }
     }
+
     @media (max-width: 760px) {
-      header { height: auto; padding: 6px 8px }
-      .hr { flex-wrap: wrap; row-gap: 6px }
-      .rt { margin-left: auto }
-      .dd summary { padding: 0 7px }
-      main.ws, #genview.ws, body.sbc main.ws, body.sbc #genview.ws { grid-template-columns: minmax(0, 1fr); transition: none }
-      .ws > .work { grid-column: 1 }
-      .ws > .sb { position: absolute; left: 0; top: var(--tbh, 44px); bottom: 0; z-index: 20; width: min(88vw, var(--sbw, 320px)); max-height: none; box-shadow: 12px 0 32px rgba(0, 0, 0, .45) }
-      .ws > .gside { position: absolute }
-      body.sbc .ws > .sb { display: none }
-      .sbr { display: none }
-      .xmenu { min-width: 250px }
+      header {
+        height: auto;
+        padding: 6px 8px
+      }
+
+      .hr {
+        flex-wrap: wrap;
+        row-gap: 6px
+      }
+
+      .rt {
+        margin-left: auto
+      }
+
+      .dd summary {
+        padding: 0 7px
+      }
+
+      main.ws,
+      #genview.ws,
+      body.sbc main.ws,
+      body.sbc #genview.ws {
+        grid-template-columns: minmax(0, 1fr);
+        transition: none
+      }
+
+      .ws>.work {
+        grid-column: 1
+      }
+
+      .ws>.sb {
+        position: absolute;
+        left: 0;
+        top: var(--tbh, 44px);
+        bottom: 0;
+        z-index: 20;
+        width: min(88vw, var(--sbw, 320px));
+        max-height: none;
+        box-shadow: 12px 0 32px rgba(0, 0, 0, .45)
+      }
+
+      .ws>.gside {
+        position: absolute
+      }
+
+      body.sbc .ws>.sb {
+        display: none
+      }
+
+      .sbr {
+        display: none
+      }
+
+      .xmenu {
+        min-width: 250px
+      }
     }
   </style>
 </head>
 
 <body data-tab="gen">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor"/></symbol>
-    <symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 4v16" stroke="currentColor" stroke-width="1.8"/></symbol>
-    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-    <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="i-proj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v6M9.5 13.5 12 16l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2.5V17a1 1 0 0 0 1 1h14.5M2.5 6H17a1 1 0 0 1 1 1v14.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
-    <symbol id="i-unlink" viewBox="0 0 24 24"><path d="M15.5 13.5l3-3a4 4 0 0 0-5.66-5.66l-1.5 1.5M8.5 10.5l-3 3a4 4 0 0 0 5.66 5.66l1.5-1.5M4 4l2.5 2.5M17.5 17.5 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
-    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.6" r="1.4" fill="currentColor"/><circle cx="17" cy="19.6" r="1.4" fill="currentColor"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.1" fill="currentColor"/></symbol>
-    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2" />
+      <path
+        d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor" />
+    </symbol>
+    <symbol id="i-side" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <path d="M9 4v16" stroke="currentColor" stroke-width="1.8" />
+    </symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24">
+      <path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"
+        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <path d="M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-print" viewBox="0 0 24 24">
+      <path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"
+        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4" fill="none"
+        stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-img" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <circle cx="9" cy="10" r="1.8" fill="currentColor" />
+      <path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-proj" viewBox="0 0 24 24">
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none"
+        stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M12 10v6M9.5 13.5 12 16l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24">
+      <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9"
+        stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24">
+      <path d="M6 2.5V17a1 1 0 0 0 1 1h14.5M2.5 6H17a1 1 0 0 1 1 1v14.5" fill="none" stroke="currentColor"
+        stroke-width="1.9" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24">
+      <path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"
+        fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-unlink" viewBox="0 0 24 24">
+      <path
+        d="M15.5 13.5l3-3a4 4 0 0 0-5.66-5.66l-1.5 1.5M8.5 10.5l-3 3a4 4 0 0 0 5.66 5.66l1.5-1.5M4 4l2.5 2.5M17.5 17.5 20 20"
+        fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24">
+      <path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1" fill="none"
+        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="9.5" cy="19.6" r="1.4" fill="currentColor" />
+      <circle cx="17" cy="19.6" r="1.4" fill="currentColor" />
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" />
+      <circle cx="12" cy="17.6" r="1.1" fill="currentColor" />
+    </symbol>
+    <symbol id="i-up" viewBox="0 0 24 24">
+      <path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9"
+        stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
   </svg>
   <!-- ===== header: logo, tabs, help / New / Load / Save ===== -->
   <header>
@@ -1682,10 +3387,19 @@
         <button id="tPaint" role="tab">Painting</button>
       </div>
       <div class="rt">
-        <button id="mHelp" class="hb ib" title="Guide and app tour" aria-label="Guide and app tour"><svg><use href="#i-help"/></svg></button>
-        <button id="mNew" class="hb" title="Start a new, empty project"><svg class="plus"><use href="#i-plus"/></svg>New</button>
-        <label class="btn hb" title="Open a saved project file (.json)"><svg><use href="#i-up"/></svg>Load<input type="file" id="fOpen" accept=".json,application/json"></label>
-        <button id="mExport" class="hb" title="Save the complete, editable project as a file: choose where to save it"><svg><use href="#i-dl"/></svg>Save</button>
+        <button id="mHelp" class="hb ib" title="Guide and app tour" aria-label="Guide and app tour"><svg>
+            <use href="#i-help" />
+          </svg></button>
+        <button id="mNew" class="hb" title="Start a new, empty project"><svg class="plus">
+            <use href="#i-plus" />
+          </svg>New</button>
+        <label class="btn hb" title="Open a saved project file (.json)"><svg>
+            <use href="#i-up" />
+          </svg>Load<input type="file" id="fOpen" accept=".json,application/json"></label>
+        <button id="mExport" class="hb"
+          title="Save the complete, editable project as a file: choose where to save it"><svg>
+            <use href="#i-dl" />
+          </svg>Save</button>
       </div>
     </div>
   </header>
@@ -1693,7 +3407,10 @@
   <main class="ws">
     <aside class="sb">
       <section class="sx" id="sxCol">
-        <div class="sbh"><span class="sxt">Colors</span><span class="sbha"><button id="cartB" class="sm cart" hidden title="Paints to get: your paints can't mix some colors well"><svg><use href="#i-cart"/></svg><b id="cartN"></b></button><button id="pBtn" class="sm">Paints</button></span></div>
+        <div class="sbh"><span class="sxt">Colors</span><span class="sbha"><button id="cartB" class="sm cart" hidden
+              title="Paints to get: your paints can't mix some colors well"><svg>
+                <use href="#i-cart" />
+              </svg><b id="cartN"></b></button><button id="pBtn" class="sm">Paints</button></span></div>
         <div class="sxb">
           <div id="prog" hidden>
             <div class="lbl"><span id="progTxt"></span><b id="progPct"></b></div>
@@ -1716,11 +3433,16 @@
     </aside>
     <div class="work">
       <div class="ctb">
-        <button class="ib sbt" title="Show or hide the sidebar" aria-label="Toggle sidebar"><svg><use href="#i-side"/></svg></button>
+        <button class="ib sbt" title="Show or hide the sidebar" aria-label="Toggle sidebar"><svg>
+            <use href="#i-side" />
+          </svg></button>
         <span class="tsep"></span>
-        <div class="seg" id="pSeg"><button data-m="1" class="on" title="Only finished regions show color">Progress</button><button data-m="0" title="Show the whole painting">Full color</button></div>
+        <div class="seg" id="pSeg"><button data-m="1" class="on"
+            title="Only finished regions show color">Progress</button><button data-m="0"
+            title="Show the whole painting">Full color</button></div>
         <input type="checkbox" id="optPaint" class="vh" checked tabindex="-1" aria-hidden="true">
-        <span class="ii" tabindex="0" role="button" aria-label="About the painting view"><span class="tipt"><span id="paintHint"></span></span></span>
+        <span class="ii" tabindex="0" role="button" aria-label="About the painting view"><span class="tipt"><span
+              id="paintHint"></span></span></span>
         <span class="tsep"></span>
         <label class="chk"><input type="checkbox" id="showOut" checked> Outlines</label>
         <label class="chk"><input type="checkbox" id="showNum"> Numbers</label>
@@ -1753,8 +3475,14 @@
           </div>
         </details>
         <span class="gsp"></span>
-        <div class="zg"><button id="pZm" class="ib" title="Zoom out"><svg><use href="#i-minus"/></svg></button><span id="pZl" class="zl">100%</span><button id="pZp" class="ib" title="Zoom in"><svg><use href="#i-plus"/></svg></button></div>
-        <button id="reset" class="ib" title="Fit to screen" aria-label="Fit to screen"><svg><use href="#i-fit"/></svg></button><button id="p100" class="sm">100%</button>
+        <div class="zg"><button id="pZm" class="ib" title="Zoom out"><svg>
+              <use href="#i-minus" />
+            </svg></button><span id="pZl" class="zl">100%</span><button id="pZp" class="ib" title="Zoom in"><svg>
+              <use href="#i-plus" />
+            </svg></button></div>
+        <button id="reset" class="ib" title="Fit to screen" aria-label="Fit to screen"><svg>
+            <use href="#i-fit" />
+          </svg></button><button id="p100" class="sm">100%</button>
       </div>
       <div id="view">
         <div id="stage"><canvas id="cv"></canvas><canvas id="tcv"></canvas></div>
@@ -1768,88 +3496,152 @@
   <section id="genview" class="ws">
     <div class="gside sb">
       <div class="gsc">
-      <section class="sx">
-        <div class="sbh"><span class="sxt">Photo</span></div>
-        <div class="sxb sbs">
-          <label class="btn gup"><svg><use href="#i-up"/></svg><span id="gName">Upload photo</span><input type="file" id="gFile" accept="image/*"></label>
-          <div class="pact" id="gPhotoAct" hidden><button id="gCropB" class="sm"><svg><use href="#i-crop"/></svg>Crop</button><button id="gClear" class="sm"><svg><use href="#i-x"/></svg>Clear photo</button></div>
-          <div class="hint2" id="gCropInfo" hidden><span id="gCropTxt"></span> <button id="gCropReset" class="lnk">Reset crop</button></div>
-        </div>
-      </section>
-      <section class="sx" id="sxSize">
-        <div class="sbh"><span class="sxt">Size</span></div>
-        <div class="sxb sbs">
-          <div class="fr"><label for="pPaper">Paper</label><span class="ii" tabindex="0" role="button" aria-label="About paper sizes"><span class="tipt"><b>Standard paper sizes</b><br>Letter: 8.5 × 11 in (216 × 279 mm), the US and Canada standard<br>A4: 8.27 × 11.69 in (210 × 297 mm), the standard almost everywhere else<br>Legal: 8.5 × 14 in (216 × 356 mm)<br>Tabloid: 11 × 17 in (279 × 432 mm)<br>A3: 11.69 × 16.54 in (297 × 420 mm), twice the size of A4</span></span>
-            <select id="pPaper">
-              <option value="letter">Letter</option>
-              <option value="a4">A4</option>
-              <option value="legal">Legal</option>
-              <option value="tabloid">Tabloid</option>
-              <option value="a3">A3</option>
-            </select></div>
-          <div class="fr"><label for="pW">Painting</label><span class="ii" tabindex="0" role="button" aria-label="About painting size"><span class="tipt">The finished size of your painting, width × height in inches. It starts out as big as the paper allows. With the chain linked, changing one side changes the other so the picture keeps its shape. Unlink it to type a canvas size (for example 8 × 10): the photo is then cropped to that shape, and <b>Crop</b> chooses which part. Narrowest is measured at this size, so changing it updates the template.</span></span>
-            <span class="unit sz"><input type="number" id="pW" min="1" max="60" step="0.1" aria-label="Width in inches"><button id="pLock" class="lk on" type="button" aria-pressed="true" title="Linked: changing one side changes the other to keep the shape. Click to set width and height separately."><svg><use href="#i-link"/></svg></button><input type="number" id="pH" min="1" max="60" step="0.1" aria-label="Height in inches"> in</span></div>
-          <div class="fr"><button id="pFit" class="sm wide">Fill the paper</button></div>
-          <div class="warn" id="pBig" hidden></div>
-          <div class="hint2" id="pInfo"></div>
-        </div>
-      </section>
-      <section class="sx">
-        <div class="sbh"><span class="sxt">Settings</span></div>
-        <div class="sxb sbs">
-        <div class="fr"><label for="gPre">Detail</label><span class="ii" tabindex="0" role="button" aria-label="About Detail"><span class="tipt">Quick starting points. Changing any setting below switches this to Custom.</span></span>
-          <select id="gPre">
-            <option value="simple">Simple</option>
-            <option value="std" selected>Standard</option>
-            <option value="det">Detailed</option>
-            <option value="custom">Custom</option>
-          </select></div>
-        <div class="fr"><label for="gK">Colors</label><span class="ii" tabindex="0" role="button" aria-label="About Colors"><span class="tipt">How many paints you'll mix. More colors look more realistic but make more regions to paint.</span></span>
-          <span id="gKv" class="val">12</span>
-          <input type="range" id="gK" min="4" max="30" value="12"></div>
-        <div class="fr"><label for="gF">Flatten</label><span class="ii" tabindex="0" role="button" aria-label="About Flatten"><span class="tipt">Smooths fine texture (fur, grass, noise) before colors are chosen while keeping real edges
-            sharp, so it doesn't break into hundreds of tiny patches. Higher means smoother, simpler regions.</span></span>
-          <select id="gF">
-            <option value="0">Off</option>
-            <option value="1">Low</option>
-            <option value="2" selected>Medium</option>
-            <option value="3">High</option>
-          </select></div>
-        <div class="fr"><label for="gMM">Narrowest</label><span class="ii" tabindex="0" role="button" aria-label="About Narrowest"><span class="tipt">The width of the smallest region on the printed sheet, at the painting size set in Size: every region is at
-            least this wide (only its tips may be thinner), so match it to your smallest brush. Long thin strands
-            are kept. Bigger means fewer, larger regions. A region too small for a legible number is flagged.</span></span>
-          <span class="unit"><input type="number" id="gMM" min="1" max="12" step="0.5" value="4.5"> mm</span></div>
-        <div class="fr"><label for="gKeep">Keep fine details</label><span class="ii" tabindex="0" role="button" aria-label="About Keep fine details"><span class="tipt">Lets a small spot that clearly stands out (like an eye's highlight) stay as its own region
-            even if it has little paint area. It is still at least Narrowest wide.</span></span>
-          <input type="checkbox" id="gKeep" class="tgl" checked></div>
-        </div>
-      </section>
-      <section class="sx" id="sxPrt">
-        <div class="sbh"><span class="sxt">Print</span></div>
-        <div class="sxb sbs">
-          <div class="fr"><label for="pNum">Print numbers</label><input type="checkbox" id="pNum" class="tgl" checked></div>
-          <div class="fr"><label for="pLine">Line weight</label><span class="unit"><input type="number" id="pLine" min="0.1" max="1.5" step="0.05" value="0.25"> mm</span></div>
-          <div class="fr"><label for="pDpi">Quality</label><span class="ii" tabindex="0" role="button" aria-label="About Quality"><span class="tipt">How sharp the printed or saved template is, in dots per inch. 300 dpi is crisp on any home printer. 600 dpi gives slightly finer lines on big prints but makes a much larger file and slower printing. 150 dpi is fine for a quick test print. Very large prints are lowered automatically to stay within the browser's image limit.</span></span><span class="unit"><select id="pDpi">
-                <option>150</option>
-                <option selected>300</option>
-                <option>600</option>
-              </select> dpi</span></div>
-          <div class="warn" id="pWarn" hidden></div>
-          <div class="hint2" id="pPlain" hidden>Print at <b>100%</b>, margins <b>None</b></div>
-          <div class="note" id="pBorder" hidden>Fills the page: print <b>borderless</b> <span class="ii" tabindex="0" role="button" aria-label="How to print borderless"><span class="tipt"><b>Printing borderless</b><br>Most printers leave about ¼ in blank at the edges, which would cut off the template.<br>1. Press Print template. Set <b>Margins</b> to <b>None</b> and <b>Scale</b> to <b>100%</b>.<br>2. Open your printer's own settings (<b>Print using system dialog</b>, then <b>Preferences</b>) and turn on <b>Borderless</b>. Some printers only offer it with a photo paper type.<br>3. No borderless mode? Make the painting about ½ in smaller than the paper instead.</span></span></div>
-          <div class="split">
-            <button id="pGo" class="pri"><svg><use href="#i-print"/></svg>Print template</button>
-            <details id="pMore" class="dd">
-              <summary aria-label="More save options" title="More save options"></summary>
-              <div class="optp r menu xmenu">
-                <button id="pPng"><svg><use href="#i-dl"/></svg><span><b>Save template PNG</b><small>The numbered outline at this size and quality</small></span></button>
-                <button id="xImg"><svg><use href="#i-img"/></svg><span><b>Save painted PNG</b><small>The finished-look picture in its paint colors</small></span></button>
-                <button id="pKeyB"><svg><use href="#i-pdf"/></svg><span><b>Save color key</b><small>Every number with its color and paint mix</small></span></button>
-              </div>
-            </details>
+        <section class="sx">
+          <div class="sbh"><span class="sxt">Photo</span></div>
+          <div class="sxb sbs">
+            <label class="btn gup"><svg>
+                <use href="#i-up" />
+              </svg><span id="gName">Upload photo</span><input type="file" id="gFile" accept="image/*"></label>
+            <div class="pact" id="gPhotoAct" hidden><button id="gCropB" class="sm"><svg>
+                  <use href="#i-crop" />
+                </svg>Crop</button><button id="gClear" class="sm"><svg>
+                  <use href="#i-x" />
+                </svg>Clear photo</button></div>
+            <div class="hint2" id="gCropInfo" hidden><span id="gCropTxt"></span> <button id="gCropReset"
+                class="lnk">Reset crop</button></div>
           </div>
-        </div>
-      </section>
+        </section>
+        <section class="sx" id="sxSize">
+          <div class="sbh"><span class="sxt">Size</span></div>
+          <div class="sxb sbs">
+            <div class="fr"><label for="pPaper">Paper</label><span class="ii" tabindex="0" role="button"
+                aria-label="About paper sizes"><span class="tipt"><b>Standard paper sizes</b><br>Letter: 8.5 × 11 in
+                  (216 × 279 mm), the US and Canada standard<br>A4: 8.27 × 11.69 in (210 × 297 mm), the standard almost
+                  everywhere else<br>Legal: 8.5 × 14 in (216 × 356 mm)<br>Tabloid: 11 × 17 in (279 × 432 mm)<br>A3:
+                  11.69 × 16.54 in (297 × 420 mm), twice the size of A4</span></span>
+              <select id="pPaper">
+                <option value="letter">Letter</option>
+                <option value="a4">A4</option>
+                <option value="legal">Legal</option>
+                <option value="tabloid">Tabloid</option>
+                <option value="a3">A3</option>
+              </select>
+            </div>
+            <div class="fr"><label for="pW">Painting</label><span class="ii" tabindex="0" role="button"
+                aria-label="About painting size"><span class="tipt">The finished size of your painting, width × height
+                  in inches. It starts out as big as the paper allows. With the chain linked, changing one side changes
+                  the other so the picture keeps its shape. Unlink it to type a canvas size (for example 8 × 10): the
+                  photo is then cropped to that shape, and <b>Crop</b> chooses which part. Narrowest is measured at this
+                  size, so changing it updates the template.</span></span>
+              <span class="unit sz"><input type="number" id="pW" min="1" max="60" step="0.1"
+                  aria-label="Width in inches"><button id="pLock" class="lk on" type="button" aria-pressed="true"
+                  title="Linked: changing one side changes the other to keep the shape. Click to set width and height separately."><svg>
+                    <use href="#i-link" />
+                  </svg></button><input type="number" id="pH" min="1" max="60" step="0.1" aria-label="Height in inches">
+                in</span>
+            </div>
+            <div class="fr"><button id="pFit" class="sm wide">Fill the paper</button></div>
+            <div class="warn" id="pBig" hidden></div>
+            <div class="hint2" id="pInfo"></div>
+          </div>
+        </section>
+        <section class="sx">
+          <div class="sbh"><span class="sxt">Settings</span></div>
+          <div class="sxb sbs">
+            <div class="fr"><label for="gPre">Detail</label><span class="ii" tabindex="0" role="button"
+                aria-label="About Detail"><span class="tipt">Quick starting points. Changing any setting below switches
+                  this to Custom.</span></span>
+              <select id="gPre">
+                <option value="simple">Simple</option>
+                <option value="std" selected>Standard</option>
+                <option value="det">Detailed</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div class="fr"><label for="gK">Colors</label><span class="ii" tabindex="0" role="button"
+                aria-label="About Colors"><span class="tipt">How many paints you'll mix. More colors look more realistic
+                  but make more regions to paint.</span></span>
+              <span id="gKv" class="val">12</span>
+              <input type="range" id="gK" min="4" max="30" value="12">
+            </div>
+            <div class="fr"><label for="gF">Flatten</label><span class="ii" tabindex="0" role="button"
+                aria-label="About Flatten"><span class="tipt">Smooths fine texture (fur, grass, noise) before colors are
+                  chosen while keeping real edges
+                  sharp, so it doesn't break into hundreds of tiny patches. Higher means smoother, simpler
+                  regions.</span></span>
+              <select id="gF">
+                <option value="0">Off</option>
+                <option value="1">Low</option>
+                <option value="2" selected>Medium</option>
+                <option value="3">High</option>
+              </select>
+            </div>
+            <div class="fr"><label for="gMM">Narrowest</label><span class="ii" tabindex="0" role="button"
+                aria-label="About Narrowest"><span class="tipt">The width of the smallest region on the printed sheet,
+                  at the painting size set in Size: every region is at
+                  least this wide (only its tips may be thinner), so match it to your smallest brush. Long thin strands
+                  are kept. Bigger means fewer, larger regions. A region too small for a legible number is
+                  flagged.</span></span>
+              <span class="unit"><input type="number" id="gMM" min="1" max="12" step="0.5" value="4.5"> mm</span>
+            </div>
+            <div class="fr"><label for="gKeep">Keep fine details</label><span class="ii" tabindex="0" role="button"
+                aria-label="About Keep fine details"><span class="tipt">Lets a small spot that clearly stands out (like
+                  an eye's highlight) stay as its own region
+                  even if it has little paint area. It is still at least Narrowest wide.</span></span>
+              <input type="checkbox" id="gKeep" class="tgl" checked>
+            </div>
+          </div>
+        </section>
+        <section class="sx" id="sxPrt">
+          <div class="sbh"><span class="sxt">Print</span></div>
+          <div class="sxb sbs">
+            <div class="fr"><label for="pNum">Print numbers</label><input type="checkbox" id="pNum" class="tgl" checked>
+            </div>
+            <div class="fr"><label for="pLine">Line weight</label><span class="unit"><input type="number" id="pLine"
+                  min="0.1" max="1.5" step="0.05" value="0.25"> mm</span></div>
+            <div class="fr"><label for="pDpi">Quality</label><span class="ii" tabindex="0" role="button"
+                aria-label="About Quality"><span class="tipt">How sharp the printed or saved template is, in dots per
+                  inch. 300 dpi is crisp on any home printer. 600 dpi gives slightly finer lines on big prints but makes
+                  a much larger file and slower printing. 150 dpi is fine for a quick test print. Very large prints are
+                  lowered automatically to stay within the browser's image limit.</span></span><span
+                class="unit"><select id="pDpi">
+                  <option>150</option>
+                  <option selected>300</option>
+                  <option>600</option>
+                </select> dpi</span></div>
+            <div class="warn" id="pWarn" hidden></div>
+            <div class="hint2" id="pPlain" hidden>Print at <b>100%</b>, margins <b>None</b></div>
+            <div class="note" id="pBorder" hidden>Fills the page: print <b>borderless</b> <span class="ii" tabindex="0"
+                role="button" aria-label="How to print borderless"><span class="tipt"><b>Printing borderless</b><br>Most
+                  printers leave about ¼ in blank at the edges, which would cut off the template.<br>1. Press Print
+                  template. Set <b>Margins</b> to <b>None</b> and <b>Scale</b> to <b>100%</b>.<br>2. Open your printer's
+                  own settings (<b>Print using system dialog</b>, then <b>Preferences</b>) and turn on
+                  <b>Borderless</b>. Some printers only offer it with a photo paper type.<br>3. No borderless mode? Make
+                  the painting about ½ in smaller than the paper instead.</span></span></div>
+            <div class="split">
+              <button id="pGo" class="pri"><svg>
+                  <use href="#i-print" />
+                </svg>Print template</button>
+              <details id="pMore" class="dd">
+                <summary aria-label="More save options" title="More save options"></summary>
+                <div class="optp r menu xmenu">
+                  <button id="pPng"><svg>
+                      <use href="#i-dl" />
+                    </svg><span><b>Save template PNG</b><small>The numbered outline at this size and
+                        quality</small></span></button>
+                  <button id="xImg"><svg>
+                      <use href="#i-img" />
+                    </svg><span><b>Save painted PNG</b><small>The finished-look picture in its paint
+                        colors</small></span></button>
+                  <button id="pKeyB"><svg>
+                      <use href="#i-pdf" />
+                    </svg><span><b>Save color key</b><small>Every number with its color and paint
+                        mix</small></span></button>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
       </div>
       <div class="sbf">
         <button id="gUse" class="pri" disabled>Use in Painting tab</button>
@@ -1859,39 +3651,63 @@
     </div>
     <div class="gmain work">
       <div class="gtb ctb">
-        <button class="ib sbt" title="Show or hide the sidebar" aria-label="Toggle sidebar"><svg><use href="#i-side"/></svg></button>
+        <button class="ib sbt" title="Show or hide the sidebar" aria-label="Toggle sidebar"><svg>
+            <use href="#i-side" />
+          </svg></button>
         <span class="tsep"></span>
         <div class="seg" id="gSeg"><button data-v="orig">Original</button><button data-v="paint">Painted</button><button
             data-v="tpl" class="on">Template</button></div>
         <span class="tsep"></span>
-        <label class="chk" title="Show inch rulers along the preview"><input type="checkbox" id="gRulOn" checked> Rulers</label>
-        <label class="chk" title="Show the template on the printing paper"><input type="checkbox" id="gPprOn"> Print Preview</label>
+        <label class="chk" title="Show inch rulers along the preview"><input type="checkbox" id="gRulOn" checked>
+          Rulers</label>
+        <label class="chk" title="Show the template on the printing paper"><input type="checkbox" id="gPprOn"> Print
+          Preview</label>
         <span class="gsp"></span>
-        <div class="zg"><button id="gZm" class="ib" title="Zoom out"><svg><use href="#i-minus"/></svg></button><span id="gZl" class="zl">100%</span><button id="gZp" class="ib" title="Zoom in"><svg><use href="#i-plus"/></svg></button></div>
-        <button id="gFit" class="ib" title="Fit to screen" aria-label="Fit to screen"><svg><use href="#i-fit"/></svg></button><button id="g100" class="sm">100%</button>
+        <div class="zg"><button id="gZm" class="ib" title="Zoom out"><svg>
+              <use href="#i-minus" />
+            </svg></button><span id="gZl" class="zl">100%</span><button id="gZp" class="ib" title="Zoom in"><svg>
+              <use href="#i-plus" />
+            </svg></button></div>
+        <button id="gFit" class="ib" title="Fit to screen" aria-label="Fit to screen"><svg>
+            <use href="#i-fit" />
+          </svg></button><button id="g100" class="sm">100%</button>
       </div>
       <div id="gvp" class="empty">
-        <div id="gst"><div id="gSheet"></div><canvas id="gOrig"></canvas><canvas id="gPaint"></canvas><canvas id="gTpl" class="on"></canvas>
+        <div id="gst">
+          <div id="gSheet"></div><canvas id="gOrig"></canvas><canvas id="gPaint"></canvas><canvas id="gTpl"
+            class="on"></canvas>
         </div>
         <canvas id="gRul"></canvas>
         <div id="gEmpty">Loading…</div>
         <div id="gCrop" hidden><canvas id="cImg"></canvas>
           <div id="cBox"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div>
           <div class="cbar"><span class="cmsg" id="cMsg">Drag to move · drag a corner to resize · scroll to zoom</span>
-            <select id="cAsp" aria-label="Frame shape"><option value="size">Painting shape</option><option value="free">Free shape</option></select>
+            <select id="cAsp" aria-label="Frame shape">
+              <option value="size">Painting shape</option>
+              <option value="free">Free shape</option>
+            </select>
             <button id="cRot" class="sm" title="Swap the painting's width and height">Rotate frame</button>
             <button id="cAll" class="sm" title="Go back to the whole photo">Reset</button>
             <span class="gsp"></span>
-            <button id="cNo" class="sm">Cancel</button><button id="cOk" class="sm pri">Apply crop</button></div>
+            <button id="cNo" class="sm">Cancel</button><button id="cOk" class="sm pri">Apply crop</button>
+          </div>
         </div>
       </div>
     </div>
   </section>
   <!-- ===== status bar ===== -->
   <footer class="appbar">
-    <div class="abl"><div id="info">No image loaded.</div><div id="gBadge"></div></div>
+    <div class="abl">
+      <div id="info">No image loaded.</div>
+      <div id="gBadge"></div>
+    </div>
     <span id="saved" class="sv" role="status" aria-live="polite"></span>
-    <button id="theme" class="sw" role="switch" aria-checked="true" title="Switch light/dark mode" aria-label="Dark mode"><span><svg><use href="#i-sun"/></svg></span><span><svg><use href="#i-moon"/></svg></span></button>
+    <button id="theme" class="sw" role="switch" aria-checked="true" title="Switch light/dark mode"
+      aria-label="Dark mode"><span><svg>
+          <use href="#i-sun" />
+        </svg></span><span><svg>
+          <use href="#i-moon" />
+        </svg></span></button>
     <span class="ver" id="ver"></span>
   </footer>
   <!-- ===== floating UI and dialogs: tooltip, toast, paint library, color view, cart, tour, confirm ===== -->
@@ -1915,13 +3731,23 @@
       <div id="pGrid"></div>
       <div class="pft">
         <button id="pCustBtn">+ Custom paint</button>
-        <span class="pfr"><button id="pNone" title="Untick every paint">Clear all</button><button id="pReset">Reset to my set</button></span>
+        <span class="pfr"><button id="pNone" title="Untick every paint">Clear all</button><button id="pReset">Reset to
+            my set</button></span>
       </div>
       <div class="pcf" id="pcf" hidden>
         <div class="pch">Add a paint you own that isn't in the list, so mixes can use it.</div>
         <label class="pcl">Name<input type="text" id="pcName" placeholder="e.g. Hooker's Green"></label>
-        <label class="pcl">Color<span class="pcc"><input type="color" id="pcHex" value="#cc3333" title="Paint color"><button id="pcBig" class="sm" type="button" title="Show this color full screen to compare with a dab of your paint">Expand to match</button></span></label>
-        <label class="pcl">Tinting strength<span class="pcc"><input type="number" id="pcStr" value="1" min="0.1" max="8" step="0.1"><span class="ii" tabindex="0" role="button" aria-label="About tinting strength"><span class="tipt"><b>Tinting strength</b> is how strongly the paint colors a mix, compared with an average paint at <b>1</b>.<br>Strong paints (phthalo blue or green, quinacridones, Prussian blue) are about <b>2–3</b>: a little changes a mix a lot.<br>Titanium white is about <b>5</b>.<br>Weak or very transparent paints are below 1, for example <b>0.5</b>.<br>Not sure? Leave it at 1.</span></span></span></label>
+        <label class="pcl">Color<span class="pcc"><input type="color" id="pcHex" value="#cc3333"
+              title="Paint color"><button id="pcBig" class="sm" type="button"
+              title="Show this color full screen to compare with a dab of your paint">Expand to
+              match</button></span></label>
+        <label class="pcl">Tinting strength<span class="pcc"><input type="number" id="pcStr" value="1" min="0.1" max="8"
+              step="0.1"><span class="ii" tabindex="0" role="button" aria-label="About tinting strength"><span
+                class="tipt"><b>Tinting strength</b> is how strongly the paint colors a mix, compared with an average
+                paint at <b>1</b>.<br>Strong paints (phthalo blue or green, quinacridones, Prussian blue) are about
+                <b>2–3</b>: a little changes a mix a lot.<br>Titanium white is about <b>5</b>.<br>Weak or very
+                transparent paints are below 1, for example <b>0.5</b>.<br>Not sure? Leave it at
+                1.</span></span></span></label>
         <div class="pch2">Strength: 1 is an average paint. Higher means a little of it goes a long way in a mix.</div>
         <button id="pAdd">Add</button><span id="pcMsg"></span>
       </div>
@@ -1929,22 +3755,33 @@
   </div>
   <div id="swx" hidden>
     <div class="swb">
-      <div class="swt"><b id="swHex"></b><span>Dab your paint on white paper and hold it up to the screen. Adjust the color until they roughly match. Screens differ, so turn the brightness up and compare in daylight.</span></div>
+      <div class="swt"><b id="swHex"></b><span>Dab your paint on white paper and hold it up to the screen. Adjust the
+          color until they roughly match. Screens differ, so turn the brightness up and compare in daylight.</span>
+      </div>
       <label class="swp">Adjust<input type="color" id="swPick"></label>
       <button id="swX">Done (Esc)</button>
     </div>
   </div>
   <div id="cartD" hidden>
     <div class="box">
-      <div class="chd"><h2><svg><use href="#i-cart"/></svg>Paints to get</h2><button id="cartX" class="sm">Done</button></div>
+      <div class="chd">
+        <h2><svg>
+            <use href="#i-cart" />
+          </svg>Paints to get</h2><button id="cartX" class="sm">Done</button>
+      </div>
       <p class="csub">Your paints can't mix some colors closely. These would help the most.</p>
       <div id="cartL"></div>
-      <div class="cft"><button id="cartCopy" class="sm">Copy list</button><button id="cartAll" class="sm pri">I have all of these</button></div>
+      <div class="cft"><button id="cartCopy" class="sm">Copy list</button><button id="cartAll" class="sm pri">I have all
+          of these</button></div>
     </div>
   </div>
-  <div id="tour" hidden><div id="tourH"></div>
-    <div id="tourC" role="dialog" aria-modal="true" aria-labelledby="tourT"><h3 id="tourT"></h3><div class="tb" id="tourB"></div>
-      <div class="tf"><span class="td" id="tourN"></span><button id="tourS" class="sm">Skip</button><button id="tourP" class="sm">Back</button><button id="tourX" class="sm pri">Next</button></div>
+  <div id="tour" hidden>
+    <div id="tourH"></div>
+    <div id="tourC" role="dialog" aria-modal="true" aria-labelledby="tourT">
+      <h3 id="tourT"></h3>
+      <div class="tb" id="tourB"></div>
+      <div class="tf"><span class="td" id="tourN"></span><button id="tourS" class="sm">Skip</button><button id="tourP"
+          class="sm">Back</button><button id="tourX" class="sm pri">Next</button></div>
     </div>
   </div>
   <div id="dlg">
@@ -2974,7 +4811,7 @@
       var GS = { photo: null, photoURL: '', name: '', res: null, params: null, applied: '', view: 'tpl', fitted: false, timer: 0, draftDirty: false, crop: null, sizeAuto: 'photo', lock: true, tiny: null };
       var PRE = { simple: [8, 3, 6], std: [12, 2, 4.5], det: [20, 1, 2] }; /* [colors, flatten, narrowest mm] */
       var GV = { orig: 'gOrig', paint: 'gPaint', tpl: 'gTpl' };
-      var APP_VERSION = '3.8'; /* shown in the status bar */
+      var APP_VERSION = '3.8.1'; /* shown in the status bar */
       var FITPAD = 24; /* breathing room around a fitted image */
       var curTab = 'gen', gz = { s: 1, x: 0, y: 0, fit: true }, tpT = 0, PRG = null;
 
@@ -3292,13 +5129,16 @@
       }
       function printInfo() {
         var wIn = +$('pW').value, hIn = +$('pH').value, P = PAPERS[$('pPaper').value], nm = $('pPaper').selectedOptions[0].text, big = $('pBig');
-        if (!PRG && !GS.photo) { big.hidden = true; $('pBorder').hidden = $('pPlain').hidden = true; $('pInfo').textContent = 'Upload a photo to choose its size.'; return }
+        /* the warnings describe the generated template of the current photo, nothing else */
+        var mine = GS.photo && GS.res && PRG && PRG.src === GS.res;
+        if (!mine) { $('pWarn').hidden = true; GS.tiny = null; genBadge() }
+        if (!GS.photo) { big.hidden = true; $('pBorder').hidden = $('pPlain').hidden = true; $('pInfo').textContent = 'Upload a photo to choose its size.'; return }
         if (!(wIn > 0 && hIn > 0)) { big.hidden = true; $('pBorder').hidden = $('pPlain').hidden = true; $('pInfo').textContent = PRG || GS.photo ? 'Enter the width and height.' : ''; return }
         var o = orient(P, wIn, hIn), edge = Math.min((o.pw - wIn) / 2, (o.ph - hIn) / 2);
         big.hidden = o.fits;
         big.innerHTML = '⚠ Bigger than ' + nm + ' (' + num2(P[0]) + ' × ' + num2(P[1]) + ' in) ' + tipI('Part of it won\'t print. Choose bigger paper or a smaller size.');
         $('pInfo').textContent = o.fits ? '✓ Fits ' + nm + ' ' + (o.land ? 'landscape' : 'portrait') + ' · ' + Math.max(0, edge).toFixed(2) + ' in margin' : '';
-        if (!PRG) { $('pBorder').hidden = $('pPlain').hidden = true; return }
+        if (!mine) { $('pBorder').hidden = $('pPlain').hidden = true; return }
         /* most printers cannot ink the outer ~1/4 in: a template that reaches it needs borderless printing */
         var full = o.fits && edge < .25;
         $('pBorder').hidden = !full; $('pPlain').hidden = full || !o.fits;
@@ -3455,8 +5295,11 @@
       $('gClear').onclick = function () {
         ask('Clear this photo? Its template preview is removed. The Painting tab keeps its painting.', 'Yes, clear photo', function () {
           clearTimeout(GS.timer); if (CR) cropClose(); GS.photo = null; GS.photoURL = ''; GS.name = ''; GS.res = null; GS.crop = null; GS.sizeAuto = 'photo'; GS.fitted = false;
-          $('gFile').value = ''; $('gName').textContent = 'Upload photo'; GS.params = genParams(); GS.draftDirty = true;
-          drawGenPreview(); refreshPrint(); touchProject()
+          $('gFile').value = ''; $('gName').textContent = 'Upload photo';
+          drawGenPreview(); refreshPrint();
+          /* back to the defaults: the painting is the paper, linked */
+          var P = PAPERS[$('pPaper').value]; $('pW').value = num2(P[0]); $('pH').value = num2(P[1]); GS.sizeAuto = 'paper'; GS.lock = true; lockUI(); printInfo();
+          GS.params = genParams(); GS.draftDirty = true; touchProject()
         })
       };
       /* ---- crop editor: the whole photo with a frame over it, inside the preview ---- */
@@ -3541,7 +5384,7 @@
         if (!S.fits) {
           g.save(); g.beginPath(); g.rect(gz.x, gz.y, R.w * gz.s, R.h * gz.s); g.rect(x, y, w, h); g.fillStyle = bg; g.globalAlpha = .72; g.fill('evenodd'); g.restore()
         }
-        g.save(); g.lineWidth = 1.5; g.strokeStyle = ac; 
+        g.save(); g.lineWidth = 1.5; g.strokeStyle = ac;
         g.strokeRect(Math.round(x) + .5, Math.round(y) + .5, Math.round(w), Math.round(h));
         /* most printers can't ink the outer 1/4 in */
         if (m > 3) { g.lineWidth = 1; g.globalAlpha = .55; g.setLineDash([2, 4]); g.strokeRect(Math.round(x + m) + .5, Math.round(y + m) + .5, Math.round(w - 2 * m), Math.round(h - 2 * m)) }
@@ -3875,14 +5718,14 @@
       /* ---------- guide: materials, the process, then a tour of the app ---------- */
       (function () {
         var MATS = [['🖼️', 'Canvas', 'in your painting size'], ['🪧', 'Tabletop easel', ''], ['🎨', 'Acrylic paints', 'the ones in My Paints'], ['🖌️', 'Brushes', 'fine detail rounds and a few flats'],
-          ['📄', 'Graphite transfer paper', ''], ['🖨️', 'Printer and paper', 'for the template'], ['📌', "Painter's tape", ''], ['✏️', 'Pen or pencil', 'for tracing'],
-          ['🥢', 'Mixing tools', 'toothpicks or a palette knife'], ['🍽️', 'Palette', 'or a paper plate'], ['🥛', 'Water cup and paper towels', ''], ['🧴', 'Acrylic spray sealer', 'matte or gloss']];
+        ['📄', 'Graphite transfer paper', ''], ['🖨️', 'Printer and paper', 'for the template'], ['📌', "Painter's tape", ''], ['✏️', 'Pen or pencil', 'for tracing'],
+        ['🥢', 'Mixing tools', 'toothpicks or a palette knife'], ['🍽️', 'Palette', 'or a paper plate'], ['🥛', 'Water cup and paper towels', ''], ['🧴', 'Acrylic spray sealer', 'matte or gloss']];
         var STEPS = [['Generate', 'Add a photo, choose its size and detail, then press Use in Painting tab.'],
-          ['Print', 'Print the template at 100% scale.'],
-          ['Trace', 'Tape graphite paper (dark side down) onto the canvas, tape the template over it, and trace every line. Tracing the numbers is optional: they help, but can show through light paints unless you erase them first.'],
-          ['Paint', 'Remove both papers. Mix each color from its recipe in the Painting tab and tick it off as you go.'],
-          ['Seal', 'Let it dry 24 hours, then spray acrylic sealer: 3 light coats, 20 minutes apart.'],
-          ['Done', 'Hang it up and enjoy it.']];
+        ['Print', 'Print the template at 100% scale.'],
+        ['Trace', 'Tape graphite paper (dark side down) onto the canvas, tape the template over it, and trace every line. Tracing the numbers is optional: they help, but can show through light paints unless you erase them first.'],
+        ['Paint', 'Remove both papers. Mix each color from its recipe in the Painting tab and tick it off as you go.'],
+        ['Seal', 'Let it dry 24 hours, then spray acrylic sealer: 3 light coats, 20 minutes apart.'],
+        ['Done', 'Hang it up and enjoy it.']];
         var T = [
           { t: '👋 Welcome to Pigment', b: '<p>Pigment turns a photo into a paint-by-number canvas: a printable template, paint recipes from the paints you own, and a checklist as you paint.</p><p>This short guide covers what you need, how the process works, and a quick tour of the app.</p>', wide: 1 },
           { t: '🧰 What you\'ll need', b: '<div class="tmat">' + MATS.map(function (m) { return '<div><i>' + m[0] + '</i><span>' + m[1] + (m[2] ? ' <small>' + m[2] + '</small>' : '') + '</span></div>' }).join('') + '</div>', wide: 1 },
