@@ -1,4 +1,20 @@
 <!DOCTYPE html>
+<!--
+  Pigment: turn a photo into a paint-by-number template, then paint it with the paints you own.
+  One self-contained file, no build step and no server. Everything is stored in the browser
+  (localStorage for settings, IndexedDB for the photo, painting and progress).
+
+  How this file is laid out:
+    1. <style>   base styles, then the "Pigment layout" block that overrides and restyles them
+    2. <body>    header · Painting workspace · Generating workspace · status bar · dialogs
+    3. <script>  one IIFE, in this order:
+                   A. setup: theme, paint catalog
+                   B. colour math and paint mixing
+                   C. Painting tab: loading, reading numbers, progress, drawing
+                   D. generator: photo -> colours -> regions -> outlines and numbers
+                   E. app shell: project, tabs, autosave, Generating tab, size, crop, print
+                   F. dialogs and extras: paint library, shopping cart, pan/zoom, accents, sidebar, guide, tooltips
+-->
 <html lang="en" data-theme="dark">
 
 <head>
@@ -8,6 +24,9 @@
   <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96x96.png">
   <link rel="shortcut icon" href="assets/favicon.ico">
   <style>
+    /* =====================================================================
+       Base styles: theme colours (dark / light), controls, workspaces, dialogs
+       ===================================================================== */
     :root {
       --bg: #16171a;
       --panel: #1e2024;
@@ -1412,10 +1431,10 @@
     .xp { height: 22px; padding: 0; justify-content: center }
 
     /* generating sidebar */
-    .gup { width: 100%; height: 36px; justify-content: center; border-style: dashed; border-color: var(--line); background: var(--bg) }
+    .gup { width: 100%; height: 42px; justify-content: center; border-style: dashed; border-color: var(--line); background: var(--bg) }
     .gup:hover { border-color: var(--ac) }
     .gup svg { color: var(--ac) }
-    .gup span { max-width: none; flex: 0 1 auto; min-width: 0 }
+    .gup span { max-width: none; flex: 0 1 auto; min-width: 0; line-height: 1.4; padding: 1px 0 }
     .fr { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 40px; padding: 4px 0 }
     .fr + .fr { border-top: 1px solid var(--line) }
     .fr > label { color: var(--ink); font-size: 13px; flex: none }
@@ -1572,6 +1591,9 @@
     #gBadge .dif i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 0 }
     #pBig { margin-top: 6px }
     #gRul { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1 }
+    #gSheet { position: absolute; display: none; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25), 0 6px 24px rgba(0, 0, 0, .35) }
+    #gvp.pview #gSheet { display: block }
+    #gvp.pview #gst canvas.on { box-shadow: none }
     #gCrop { position: absolute; inset: 0; z-index: 5; background: var(--canvas); cursor: default; overflow: hidden }
     #gCrop[hidden] { display: none }
     #cImg { position: absolute }
@@ -1651,6 +1673,7 @@
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.1" fill="currentColor"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
+  <!-- ===== header: logo, tabs, help / New / Load / Save ===== -->
   <header>
     <div class="hr bar">
       <h1><img class="logo" src="assets/favicon-96x96.png" alt=""><span class="wm">Pigment</span></h1>
@@ -1666,6 +1689,7 @@
       </div>
     </div>
   </header>
+  <!-- ===== Painting workspace: color list sidebar + the painting canvas ===== -->
   <main class="ws">
     <aside class="sb">
       <section class="sx" id="sxCol">
@@ -1740,6 +1764,7 @@
       </div>
     </div>
   </main>
+  <!-- ===== Generating workspace: photo, size, settings, print sidebar + preview ===== -->
   <section id="genview" class="ws">
     <div class="gside sb">
       <div class="gsc">
@@ -1840,12 +1865,13 @@
             data-v="tpl" class="on">Template</button></div>
         <span class="tsep"></span>
         <label class="chk" title="Show inch rulers along the preview"><input type="checkbox" id="gRulOn" checked> Rulers</label>
+        <label class="chk" title="Show the template on the printing paper"><input type="checkbox" id="gPprOn"> Print Preview</label>
         <span class="gsp"></span>
         <div class="zg"><button id="gZm" class="ib" title="Zoom out"><svg><use href="#i-minus"/></svg></button><span id="gZl" class="zl">100%</span><button id="gZp" class="ib" title="Zoom in"><svg><use href="#i-plus"/></svg></button></div>
         <button id="gFit" class="ib" title="Fit to screen" aria-label="Fit to screen"><svg><use href="#i-fit"/></svg></button><button id="g100" class="sm">100%</button>
       </div>
       <div id="gvp" class="empty">
-        <div id="gst"><canvas id="gOrig"></canvas><canvas id="gPaint"></canvas><canvas id="gTpl" class="on"></canvas>
+        <div id="gst"><div id="gSheet"></div><canvas id="gOrig"></canvas><canvas id="gPaint"></canvas><canvas id="gTpl" class="on"></canvas>
         </div>
         <canvas id="gRul"></canvas>
         <div id="gEmpty">Loading…</div>
@@ -1861,12 +1887,14 @@
       </div>
     </div>
   </section>
+  <!-- ===== status bar ===== -->
   <footer class="appbar">
     <div class="abl"><div id="info">No image loaded.</div><div id="gBadge"></div></div>
     <span id="saved" class="sv" role="status" aria-live="polite"></span>
     <button id="theme" class="sw" role="switch" aria-checked="true" title="Switch light/dark mode" aria-label="Dark mode"><span><svg><use href="#i-sun"/></svg></span><span><svg><use href="#i-moon"/></svg></span></button>
     <span class="ver" id="ver"></span>
   </footer>
+  <!-- ===== floating UI and dialogs: tooltip, toast, paint library, color view, cart, tour, confirm ===== -->
   <div id="tip" role="tooltip" hidden></div>
   <div id="toast"></div>
   <div id="fs"></div>
@@ -1926,6 +1954,9 @@
   </div>
   <script>
     (function () {
+      /* =====================================================================
+         A. Setup: shared state, theme, paint catalog
+         ===================================================================== */
       var $ = function (i) { return document.getElementById(i) };
       var cv = $('cv'), ctx = cv.getContext('2d', { willReadFrequently: true }), tcv = $('tcv'), view = $('view'), stage = $('stage'), list = $('list');
       var W = 0, H = 0, orig = null, labels = null, clusters = [], sel = new Set(), img = null, tplImg = null, store = {}, skey = '', gen = 0, scale = 1, tx = 0, ty = 0, MAXD = 2400, curOrder = [], note = [];
@@ -1956,6 +1987,9 @@
       var PAINTS = []; FAMS.forEach(function (f) { (CATALOG[f] || []).forEach(function (p) { PAINTS.push([p[0], p[1], p[2], f]) }) });
       /* the paints you own today; used as the starting selection */
       var OWNED_DEFAULT = ["Titanium White", "Mars Black", "Cadmium Red Medium Hue", "Cadmium Orange Hue", "Alizarin Crimson Hue", "Prussian Blue Hue", "Lemon Yellow", "Cadmium Yellow", "Deep Yellow", "Yellow Ochre", "Orange Red", "Vermilion", "Scarlet", "Crimson Red", "Magenta", "Light Green", "Sap Green", "Hooker’s Green", "Viridian", "Phthalo Green", "Sky Blue", "Cerulean Blue", "Cobalt Blue", "Ultramarine Blue", "Phthalo Blue", "Pale Purple", "Purple", "Burnt Sienna", "Burnt Umber", "Payne’s Grey", "Lamp Black"];
+      /* =====================================================================
+         B. Colour math and paint mixing
+         ===================================================================== */
       /* ---------- color math (same Kubelka-Munk idea as paint_mixer.py) ---------- */
       function s2l(c) { return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4) }
       function l2s(c) { c = Math.min(Math.max(c, 0), 1); return c <= .0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - .055 }
@@ -2007,6 +2041,9 @@
       function hexOf(c) { return '#' + [c.r, c.g, c.b].map(function (v) { return v.toString(16).padStart(2, '0') }).join('') }
       function lum(c) { return .299 * c.r + .587 * c.g + .114 * c.b }
       function d2(a, b) { var x = a.r - b.r, y = a.g - b.g, z = a.b - b.b; return x * x + y * y + z * z }
+      /* =====================================================================
+         C. Painting tab: load a painting + template, read its numbers, track progress, draw
+         ===================================================================== */
       /* ---------- loading ---------- */
       function loadImg(file, cb) { if (!file) return; var u = URL.createObjectURL(file), im = new Image(); im.onload = function () { cb(im, file); URL.revokeObjectURL(u) }; im.src = u }
       function drawTpl() { if (!W || !tplImg) return; tcv.width = W; tcv.height = H; var c = tcv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.imageSmoothingQuality = 'high'; c.drawImage(tplImg, 0, 0, W, H); tcv.style.display = 'none' }
@@ -2501,6 +2538,9 @@
         if (add) { sel.has(i) ? sel.delete(i) : sel.add(i) } else if (sel.size === 1 && sel.has(i)) sel.clear(); else { sel.clear(); sel.add(i) }
         render(); var el = list.querySelector('.row.on'); if (el) el.scrollIntoView({ block: 'nearest' })
       }
+      /* =====================================================================
+         D. Generator: photo -> colours -> regions -> outlines and numbers
+         ===================================================================== */
       /* ---------- generator engine ---------- */
       function chamfer(D, w, h) {
         var x, y, p, v;
@@ -2925,14 +2965,16 @@
         stage.style.width = W + 'px'; stage.style.height = H + 'px';
         drawTpl(); $('hint').style.display = 'none'; save(); saveRegs(); resetView(); build(); render(); mixAll()
       }
-      /* ===== project, tabs, generating view, autosave, print ===== */
+      /* =====================================================================
+         E. App shell: project, tabs, autosave, Generating tab, size, crop, print, preview
+         ===================================================================== */
       var NUM_MIN = 1.8, NUM_MAX = 5; /* printed font size range, mm: 1.8 mm bold digits are about 1.3 mm tall */
       /* Bold Arial digits are .556 em wide and .73 em tall; drawn with textBaseline 'middle' plus NUM_DY they are centred. */
       var NUM_DY = .079;
       var GS = { photo: null, photoURL: '', name: '', res: null, params: null, applied: '', view: 'tpl', fitted: false, timer: 0, draftDirty: false, crop: null, sizeAuto: 'photo', lock: true, tiny: null };
       var PRE = { simple: [8, 3, 6], std: [12, 2, 4.5], det: [20, 1, 2] }; /* [colors, flatten, narrowest mm] */
       var GV = { orig: 'gOrig', paint: 'gPaint', tpl: 'gTpl' };
-      var APP_VERSION = '3.7'; /* shown in the status bar */
+      var APP_VERSION = '3.8'; /* shown in the status bar */
       var FITPAD = 24; /* breathing room around a fitted image */
       var curTab = 'gen', gz = { s: 1, x: 0, y: 0, fit: true }, tpT = 0, PRG = null;
 
@@ -3177,7 +3219,8 @@
       function gFit() {
         var R = GS.res, vp = $('gvp'); if (!R || !vp.clientWidth) return;
         var px = rulersOn() ? 58 : FITPAD, py = rulersOn() ? 36 : FITPAD; /* room for the rulers' numbers */
-        gz.fit = true; gz.s = Math.max(.05, Math.min((vp.clientWidth - px * 2) / R.w, (vp.clientHeight - py * 2) / R.h)); gz.x = (vp.clientWidth - R.w * gz.s) / 2; gz.y = (vp.clientHeight - R.h * gz.s) / 2; gApply()
+        var sh = sheetOf(R), ew = R.w, eh = R.h; if (sh && pviewOn()) { ew = Math.max(ew, sh.pw * sh.k); eh = Math.max(eh, sh.ph * sh.k) }
+        gz.fit = true; gz.s = Math.max(.05, Math.min((vp.clientWidth - px * 2) / ew, (vp.clientHeight - py * 2) / eh)); gz.x = (vp.clientWidth - R.w * gz.s) / 2; gz.y = (vp.clientHeight - R.h * gz.s) / 2; gApply()
       }
       function gZoomAt(f, cx, cy) { var ns = Math.min(Math.max(gz.s * f, .05), 40); gz.x = cx - (cx - gz.x) * ns / gz.s; gz.y = cy - (cy - gz.y) * ns / gz.s; gz.s = ns; gz.fit = false; gApply() }
       (function () {
@@ -3357,7 +3400,7 @@
         closeMore(); if (!ensurePRG()) return say('Upload a photo first.');
         saveAs(baseName() + '-color-key.png', PNG, function () { return pngOf(keyCanvas()) })
       };
-      $('pPaper').onchange = function () { if (GS.photo && GS.sizeAuto) fitPage(GS.sizeAuto); else { printInfo(); if (GS.photo) { GS.params = genParams(); GS.draftDirty = true; touchProject() } } };
+      $('pPaper').onchange = function () { if (GS.photo && GS.sizeAuto) fitPage(GS.sizeAuto); else { printInfo(); if (GS.photo) { GS.params = genParams(); GS.draftDirty = true; touchProject() } } if (pviewOn() && gz.fit) gFit(); else drawRulers() };
       $('pFit').onclick = function () { fitPage('paper') }; $('pGo').onclick = doPrint; $('pNum').onchange = function () { GS.params = genParams(); GS.draftDirty = true; touchProject(); if (GS.res) drawGenTpl(); printInfo(); genApplied() }; /* shows or hides the numbers everywhere; regions stay the same */ $('pLine').oninput = printInfo;
       /* with a photo, width and height are both free: the photo is cropped to that shape.
          Without one (printing the Painting tab's painting), they keep the painting's shape. */
@@ -3474,11 +3517,48 @@
       function rulersOn() { return $('gRulOn').checked }
       try { $('gRulOn').checked = localStorage.getItem('pigment:rulers') !== 'off' } catch (e) { }
       $('gRulOn').onchange = function () { try { localStorage.setItem('pigment:rulers', this.checked ? 'on' : 'off') } catch (e) { } if (gz.fit) gFit(); else drawRulers() };
+      /* ---- Print Preview: the sheet the template prints on, centred on the painting ---- */
+      function pviewOn() { return $('gPprOn').checked }
+      try { $('gPprOn').checked = localStorage.getItem('pigment:paper') === 'on' } catch (e) { }
+      $('gPprOn').onchange = function () { try { localStorage.setItem('pigment:paper', this.checked ? 'on' : 'off') } catch (e) { } if (gz.fit) gFit(); else drawRulers() };
+      /* the paper in inches (turned as printing turns it) and k, preview pixels per inch */
+      function sheetOf(R) {
+        var P = PAPERS[$('pPaper').value]; if (!R || !P) return null;
+        var wIn = R.p.w || R.p.pw; if (!(wIn > 0)) return null;
+        var hIn = wIn * R.h / R.w, o = orient(P, wIn, hIn);
+        return { pw: o.pw, ph: o.ph, wIn: wIn, hIn: hIn, k: R.w / wIn, fits: o.fits, nm: $('pPaper').selectedOptions[0].text }
+      }
+      function drawSheet(g, R, W2, H2) {
+        var S = sheetOf(R), el = $('gSheet'), pv = pviewOn();
+        $('gvp').classList.toggle('pview', !!(S && pv));
+        if (!S) return;
+        var ox = -(S.pw - S.wIn) / 2 * S.k, oy = -(S.ph - S.hIn) / 2 * S.k; /* the sheet in image pixels */
+        el.style.left = ox + 'px'; el.style.top = oy + 'px'; el.style.width = S.pw * S.k + 'px'; el.style.height = S.ph * S.k + 'px';
+        if (!pv) return;
+        var x = gz.x + ox * gz.s, y = gz.y + oy * gz.s, w = S.pw * S.k * gz.s, h = S.ph * S.k * gz.s, m = .25 * S.k * gz.s;
+        var cs = getComputedStyle(document.documentElement), ac = cs.getPropertyValue('--ac').trim() || '#e9a', bg = cs.getPropertyValue('--bg').trim() || '#000';
+        /* what falls off the sheet won't print: dim it */
+        if (!S.fits) {
+          g.save(); g.beginPath(); g.rect(gz.x, gz.y, R.w * gz.s, R.h * gz.s); g.rect(x, y, w, h); g.fillStyle = bg; g.globalAlpha = .72; g.fill('evenodd'); g.restore()
+        }
+        g.save(); g.lineWidth = 1.5; g.strokeStyle = ac; 
+        g.strokeRect(Math.round(x) + .5, Math.round(y) + .5, Math.round(w), Math.round(h));
+        /* most printers can't ink the outer 1/4 in */
+        if (m > 3) { g.lineWidth = 1; g.globalAlpha = .55; g.setLineDash([2, 4]); g.strokeRect(Math.round(x + m) + .5, Math.round(y + m) + .5, Math.round(w - 2 * m), Math.round(h - 2 * m)) }
+        g.restore();
+        var t = S.nm + ' · ' + num2(S.pw) + ' × ' + num2(S.ph) + ' in' + (S.fits ? '' : ' · doesn\'t fit');
+        g.save(); g.font = '600 11px system-ui, sans-serif'; g.textBaseline = 'top'; g.textAlign = 'left';
+        var tw = g.measureText(t).width, tx = Math.max(x + 6, 58), ty = Math.max(y + 6, 28);
+        if (tx < W2 && ty < H2) { g.fillStyle = ac; g.globalAlpha = .92; g.fillRect(tx - 5, ty - 3, tw + 10, 18); g.globalAlpha = 1; g.fillStyle = '#141519'; g.fillText(t, tx, ty) }
+        g.restore()
+      }
       function drawRulers() {
         var c = $('gRul'), vp = $('gvp'), d = devicePixelRatio || 1, W2 = vp.clientWidth, H2 = vp.clientHeight;
         if (c.width !== Math.round(W2 * d) || c.height !== Math.round(H2 * d)) { c.width = Math.round(W2 * d); c.height = Math.round(H2 * d); c.style.width = W2 + 'px'; c.style.height = H2 + 'px' }
         var g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W2, H2);
-        var R = GS.res; if (!R || CR || !rulersOn() || curTab !== 'gen') return;
+        var R = GS.res; if (!R || CR || curTab !== 'gen') { $('gvp').classList.remove('pview'); return }
+        drawSheet(g, R, W2, H2);
+        if (!rulersOn()) return;
         var wIn = R.p.w || R.p.pw, hIn = wIn * R.h / R.w, sw = R.w * gz.s, sh = R.h * gz.s, ppi = sw / wIn;
         var cs = getComputedStyle(document.documentElement), ink = cs.getPropertyValue('--mute').trim() || '#999', bg = cs.getPropertyValue('--canvas').trim() || '#000';
         var minor = ppi / 8 >= 5 ? 8 : ppi / 4 >= 5 ? 4 : ppi / 2 >= 5 ? 2 : 1, every = [1, 2, 5, 10, 20].filter(function (n) { return n * ppi >= 30 })[0] || 50;
@@ -3511,6 +3591,10 @@
 
       /* Options → Restore Defaults (the import settings are gone) */
       var resetOpt = function () { $('kmax').value = 3; $('unit').value = 'pct'; clusters.forEach(function (c) { c.rec = null }); if (clusters.length) { build(); render(); mixAll() } };
+      /* =====================================================================
+         F. Dialogs and extras: paint library, shopping cart, pan / zoom, color view,
+            resets, accent colours, sidebar, guide, tooltips
+         ===================================================================== */
       /* ---------- paint library dialog ---------- */
       var pDirty = false;
       function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
@@ -3807,7 +3891,7 @@
           { sel: '#genview .gsc > .sx:first-child', tab: 'gen', t: '📷 Photo', b: 'Add your photo here. <b>Crop</b> chooses which part of it to use.' },
           { sel: '#sxSize', tab: 'gen', t: '📐 Size', b: 'Pick your paper and the painting\'s size. With 🔗 linked, the picture keeps its shape. Unlink it to type your canvas size, such as 8 × 10. <b>Fill the paper</b> uses the whole sheet.' },
           { sel: '#genview .gsc > .sx:nth-child(3)', tab: 'gen', t: '🎚️ Settings', b: '<b>Detail</b> presets, how many <b>Colors</b>, and <b>Narrowest</b>: the thinnest region, so match it to your smallest brush. Hover any ⓘ for more.' },
-          { sel: '#gSeg', tab: 'gen', t: '👀 Preview', b: 'Switch between the original photo, the painted result and the numbered template. The rulers show the printed size in inches. Scroll to zoom and drag to pan.' },
+          { sel: '#gSeg', tab: 'gen', t: '👀 Preview', b: 'Switch between the original photo, the painted result and the numbered template. The rulers show the printed size in inches. Print Preview shows the template on the paper. Scroll to zoom and drag to pan.' },
           { sel: '.appbar .abl', tab: 'gen', t: '📊 At a glance', b: 'Colors, regions, any regions too small to number, and a difficulty score out of 100.' },
           { sel: '#sxPrt .split', tab: 'gen', t: '🖨️ Print', b: 'Print the template, or use ▾ to save it, the painted preview or a color key as an image.' },
           { sel: '#gUse', tab: 'gen', t: '➡️ Use in Painting tab', b: 'Sends the template to the Painting tab, where you get paint mixes and a checklist.' },
