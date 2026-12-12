@@ -3474,6 +3474,10 @@
             <button id="resetDisp">Restore defaults</button>
           </div>
         </details>
+        <span class="tsep"></span>
+        <button id="pClr" class="sm" title="Remove this painting and its progress" disabled><svg>
+            <use href="#i-x" />
+          </svg>Clear painting</button>
         <span class="gsp"></span>
         <div class="zg"><button id="pZm" class="ib" title="Zoom out"><svg>
               <use href="#i-minus" />
@@ -4811,7 +4815,7 @@
       var GS = { photo: null, photoURL: '', name: '', res: null, params: null, applied: '', view: 'tpl', fitted: false, timer: 0, draftDirty: false, crop: null, sizeAuto: 'photo', lock: true, tiny: null };
       var PRE = { simple: [8, 3, 6], std: [12, 2, 4.5], det: [20, 1, 2] }; /* [colors, flatten, narrowest mm] */
       var GV = { orig: 'gOrig', paint: 'gPaint', tpl: 'gTpl' };
-      var APP_VERSION = '3.8.1'; /* shown in the status bar */
+      var APP_VERSION = '3.8.2'; /* shown in the status bar */
       var FITPAD = 24; /* breathing room around a fitted image */
       var curTab = 'gen', gz = { s: 1, x: 0, y: 0, fit: true }, tpT = 0, PRG = null;
 
@@ -4837,6 +4841,7 @@
         $('hint').style.display = ''; $('info').textContent = 'No painting yet.'; $('prog').hidden = true; view.classList.add('empty')
       }
       function installPainting(P) {
+        $('pClr').disabled = false;
         gen++; closeFs(); skey = P.key; store = {}; rset = new Set(P.rset || []);
         W = P.W; H = P.H; cv.width = W; cv.height = H; orig = P.orig; labels = P.labels; clusters = P.clusters;
         regs = null; numC = null; sel.clear(); note = P.note || [];
@@ -4847,7 +4852,7 @@
       function clearPainting() {
         gen++; closeFs(); orig = null; labels = null; clusters = []; regs = null; numC = null; sel.clear(); W = 0; H = 0; note = []; curOrder = []; rset = new Set();
         cv.width = 1; cv.height = 1; stage.style.width = ''; stage.style.height = ''; list.innerHTML = ''; $('selInfo').innerHTML = '<div>No color selected</div>';
-        showEmpty(); drawOverlay(); refreshPrint(); cartCompute()
+        showEmpty(); drawOverlay(); refreshPrint(); cartCompute(); $('pClr').disabled = true
       }
       function useGenerated() {
         var R = GS.res; if (!R) return;
@@ -4965,6 +4970,14 @@
           if (labels || GS.photo) ask('Opening a project replaces the current one. Export it first if you want to keep it.', 'Yes, open', go); else go()
         };
         fr.readAsText(f)
+      };
+      /* Painting tab: remove the painting and its progress (the Generating tab's photo stays) */
+      $('pClr').onclick = function () {
+        if (!labels) return;
+        ask('Clear this painting? It and its progress are removed from this browser. The Generating tab keeps its photo.', 'Yes, clear painting', function () {
+          clearPainting(); GS.applied = ''; GS.draftDirty = true; genApplied();
+          idbDel('assets').catch(function () { }); idbDel('state').catch(function () { }); touchProject()
+        })
       };
       $('mNew').onclick = function () {
         ask('Start a new project? The current photo, painting and progress are removed from this browser. Export it first if you want to keep it.', 'Yes, start new', function () {
