@@ -1429,7 +1429,6 @@
     input[type=range]::-moz-range-track { height: 4px; background: var(--line) }
     input[type=range]::-webkit-slider-thumb { background: var(--ac); border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--ac) }
     input[type=range]::-moz-range-thumb { background: var(--ac); border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--ac) }
-    #gWarn { margin-top: 8px }
     #gApplied { font-size: 11.5px; text-align: center }
 
     /* info icon + tooltip */
@@ -1476,8 +1475,119 @@
     .split .dd summary:hover, .split .dd[open] summary { background: var(--ac); filter: brightness(1.07) }
     .split .optp { top: auto; bottom: calc(100% + 6px) }
     #pMore.off { pointer-events: none; opacity: .35 }
-    .appbar .sw { width: 92px; height: 18px; flex: none }
-    .appbar .sw span { font-size: 10.5px }
+    .appbar .sw { width: 46px; height: 18px; flex: none }
+    .appbar .sw svg { width: 11px; height: 11px }
+    /* sections stand apart: a short rainbow rule (the header's, fixed to the window so colours line up) */
+    hr.rbl { border: 0; height: 2px; margin: 10px 0 4px; background: var(--rb, var(--line)) fixed; opacity: .5; flex: none }
+    :root[data-theme="light"] hr.rbl { opacity: .7 }
+    .gsc { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain }
+    .gsc > .sx { border-bottom: 0; padding-bottom: 8px }
+    .gsc > .sx + .sx::before { content: ""; display: block; height: 2px; margin: 4px 14px 2px; background: var(--rb, var(--line)) fixed; opacity: .5 }
+    :root[data-theme="light"] .gsc > .sx + .sx::before { opacity: .7 }
+    .ws > .gside .sbf { position: static; border-top: 1px solid var(--line) }
+    #dlg .box { text-align: center }
+    #dlg p { text-wrap: pretty }
+    body.notr *, body.notr *::before, body.notr *::after { transition: none !important }
+    svg.plus { color: #5fbf7f }
+    .pfr { display: flex; gap: 8px }
+    :root[data-theme="light"] svg.plus { color: #2e9a55 }
+    #mHelp { width: 34px; padding: 0; justify-content: center }
+    .sbha { display: flex; align-items: center; gap: 6px }
+    .cart { gap: 4px; color: #e3956f; border-color: color-mix(in srgb, #e3956f 50%, transparent) }
+    .cart[hidden] { display: none }
+    .cart b { font-size: 11px }
+    #pBorder { display: flex; align-items: center; gap: 6px }
+    #pBorder[hidden] { display: none }
+    #gApplied:empty { display: none }
+    #pBig, #pWarn { display: flex; align-items: center; gap: 6px }
+    #pBig[hidden], #pWarn[hidden] { display: none }
+    #pBig .ii, #pWarn .ii { flex: none }
+    #gvp.empty #gst, #gvp.empty #gRul { display: none }
+    /* paints to get */
+    #cartD { position: fixed; inset: 0; z-index: 72; display: grid; place-items: center; background: rgba(0, 0, 0, .5) }
+    #cartD[hidden] { display: none }
+    #cartD .box { width: min(520px, calc(100vw - 24px)); max-height: calc(100vh - 40px); display: flex; flex-direction: column; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5) }
+    .chd { display: flex; align-items: center; gap: 10px; padding: 14px 16px 6px }
+    .chd h2 { margin: 0; font-size: 16px; flex: 1; display: flex; align-items: center; gap: 8px }
+    .chd h2 svg { width: 18px; height: 18px; color: #e3956f }
+    .csub { margin: 0; padding: 0 16px 10px; font-size: 12px; color: var(--mute) }
+    #cartL { overflow: auto; padding: 0 16px; display: flex; flex-direction: column; gap: 8px }
+    .ci { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px }
+    .ci .sw3 { width: 30px; height: 30px; border-radius: 6px; flex: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25) }
+    .ci .cn { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px }
+    .ci .cn b { font-size: 13px }
+    .ci .cn span { font-size: 11.5px; color: var(--mute) }
+    .cft { display: flex; gap: 8px; justify-content: flex-end; padding: 12px 16px 14px }
+    /* guide and tour */
+    #tour { position: fixed; inset: 0; z-index: 95 }
+    #tour[hidden] { display: none }
+    #tour.nohole { background: rgba(0, 0, 0, .62) }
+    #tourH { position: fixed; border-radius: 9px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .62); outline: 2px solid var(--ac); pointer-events: none; transition: left .25s, top .25s, width .25s, height .25s }
+    #tour.nohole #tourH { display: none }
+    #tourC { position: fixed; width: 330px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow: auto; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); padding: 16px 18px 14px }
+    #tourC.wide { width: 600px }
+    #tourC h3 { margin: 0 0 8px; font-size: 16px; display: flex; align-items: center; gap: 8px }
+    #tourC .tb { font-size: 13px; line-height: 1.5 }
+    #tourC .tb p { margin: 0 0 8px }
+    .tf { display: flex; align-items: center; gap: 8px; margin-top: 14px }
+    .tf .td { flex: 1; font-size: 11.5px; color: var(--mute) }
+    .tmat { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 4px 0 8px }
+    .tmat div { display: flex; gap: 8px; align-items: baseline }
+    .tmat i { font-style: normal; width: 22px; text-align: center; flex: none }
+    .tmat small { color: var(--mute) }
+    .tsteps { margin: 4px 0 6px; padding: 0; list-style: none; counter-reset: s }
+    .tsteps li { position: relative; padding: 0 0 9px 34px; counter-increment: s }
+    .tsteps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; background: var(--ac); color: #141519 }
+    .tsteps b { display: block }
+    .tsteps span { color: var(--mute) }
+    @media (max-width: 640px) { .tmat { grid-template-columns: 1fr } }
+    .pcf { align-items: flex-end; gap: 10px 12px; padding-top: 4px }
+    .pch { width: 100%; font-size: 12px; color: var(--mute) }
+    .pch2 { width: 100%; font-size: 11.5px; color: var(--mute); margin-top: -4px }
+    .pcl { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; font-size: 11.5px; color: var(--mute) }
+    .pcc { display: flex; align-items: center; gap: 6px }
+    #pcName { width: 180px }
+    #swx { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px }
+    #swx[hidden] { display: none }
+    .swb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; width: 100%; max-width: 760px; margin: 0 auto; padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, .55); color: #fff; backdrop-filter: blur(6px) }
+    .swt { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 3px }
+    .swt b { font-size: 20px; letter-spacing: .02em }
+    .swt span { font-size: 12.5px; opacity: .85; line-height: 1.4 }
+    .swp { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 6px 0 10px; border-radius: 7px; cursor: pointer; font-size: 13px }
+    .swb button, .swb .swp { color: #fff; border: 1px solid rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .12) }
+    .swp input { width: 28px; height: 20px; padding: 0; border: 1px solid rgba(255, 255, 255, .6); border-radius: 4px; background: none; cursor: pointer }
+    .pact { display: flex; gap: 6px; margin-top: 8px }
+    .pact[hidden] { display: none }
+    .pact button { flex: 1; justify-content: center }
+    #gCropInfo { margin-top: 6px }
+    .unit.sz { gap: 5px }
+    .unit.sz input { width: 74px; padding-right: 4px }
+    .lk { width: 26px; height: 26px; padding: 0; justify-content: center; border-color: transparent; color: var(--mute); flex: none }
+    .lk.on { color: var(--ac) }
+    .lk svg { width: 15px; height: 15px }
+    .lnk { height: auto; padding: 0; border: 0; background: none; color: var(--ac); font-size: inherit; text-decoration: underline; text-underline-offset: 2px; display: inline }
+    .lnk:hover { background: none; color: var(--ink) }
+    #gBadge > span + span::before { content: "·"; margin-right: 12px; opacity: .5 }
+    #gBadge .dif { cursor: help }
+    #gBadge .dif i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 0 }
+    #pBig { margin-top: 6px }
+    #gRul { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1 }
+    #gCrop { position: absolute; inset: 0; z-index: 5; background: var(--canvas); cursor: default; overflow: hidden }
+    #gCrop[hidden] { display: none }
+    #cImg { position: absolute }
+    #cBox { position: absolute; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .6); outline: 2px solid #fff; cursor: move; touch-action: none }
+    #cBox::before, #cBox::after { content: ""; position: absolute; pointer-events: none; border: 0 solid rgba(255, 255, 255, .45) }
+    #cBox::before { left: 0; right: 0; top: 33.33%; bottom: 33.33%; border-width: 1px 0 }
+    #cBox::after { top: 0; bottom: 0; left: 33.33%; right: 33.33%; border-width: 0 1px }
+    #cBox i { position: absolute; width: 16px; height: 16px; background: #fff; border-radius: 4px; box-shadow: 0 1px 5px rgba(0, 0, 0, .55); z-index: 1 }
+    #cBox i[data-h="nw"] { left: -8px; top: -8px; cursor: nwse-resize }
+    #cBox i[data-h="ne"] { right: -8px; top: -8px; cursor: nesw-resize }
+    #cBox i[data-h="sw"] { left: -8px; bottom: -8px; cursor: nesw-resize }
+    #cBox i[data-h="se"] { right: -8px; bottom: -8px; cursor: nwse-resize }
+    .cbar { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0 auto; max-width: 620px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; background: var(--elev); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 28px rgba(0, 0, 0, .4); z-index: 2 }
+    .cbar .gsp { flex: 1 }
+    .cmsg { width: 100%; font-size: 11.5px; color: var(--mute) }
+    .cbar select { height: 26px; font-size: 12px }
     .wide { width: 100%; justify-content: center }
     .fr > .unit select { width: auto }
     #pWarn { margin-top: 6px }
@@ -1519,8 +1629,10 @@
   </style>
 </head>
 
-<body data-tab="paint">
+<body data-tab="gen">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor"/></symbol>
     <symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 4v16" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -1531,18 +1643,25 @@
     <symbol id="i-proj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v6M9.5 13.5 12 16l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2.5V17a1 1 0 0 0 1 1h14.5M2.5 6H17a1 1 0 0 1 1 1v14.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-unlink" viewBox="0 0 24 24"><path d="M15.5 13.5l3-3a4 4 0 0 0-5.66-5.66l-1.5 1.5M8.5 10.5l-3 3a4 4 0 0 0 5.66 5.66l1.5-1.5M4 4l2.5 2.5M17.5 17.5 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.6" r="1.4" fill="currentColor"/><circle cx="17" cy="19.6" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.1" fill="currentColor"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
   <header>
     <div class="hr bar">
       <h1><img class="logo" src="assets/favicon-96x96.png" alt=""><span class="wm">Pigment</span></h1>
       <div class="tabs" role="tablist" aria-label="Workspace">
-        <button id="tPaint" class="on" role="tab">Painting</button>
-        <button id="tGen" role="tab">Generating</button>
+        <button id="tGen" class="on" role="tab">Generating</button>
+        <button id="tPaint" role="tab">Painting</button>
       </div>
       <div class="rt">
-        <button id="mNew" class="hb" title="Start a new, empty project">New</button>
-        <label class="btn hb" title="Open a saved project file (.json)"><svg><use href="#i-up"/></svg>Load project<input type="file" id="fOpen" accept=".json,application/json"></label>
+        <button id="mHelp" class="hb ib" title="Guide and app tour" aria-label="Guide and app tour"><svg><use href="#i-help"/></svg></button>
+        <button id="mNew" class="hb" title="Start a new, empty project"><svg class="plus"><use href="#i-plus"/></svg>New</button>
+        <label class="btn hb" title="Open a saved project file (.json)"><svg><use href="#i-up"/></svg>Load<input type="file" id="fOpen" accept=".json,application/json"></label>
         <button id="mExport" class="hb" title="Save the complete, editable project as a file: choose where to save it"><svg><use href="#i-dl"/></svg>Save</button>
       </div>
     </div>
@@ -1550,7 +1669,7 @@
   <main class="ws">
     <aside class="sb">
       <section class="sx" id="sxCol">
-        <div class="sbh"><span class="sxt">Colors</span><button id="pBtn" class="sm">Paints</button></div>
+        <div class="sbh"><span class="sxt">Colors</span><span class="sbha"><button id="cartB" class="sm cart" hidden title="Paints to get: your paints can't mix some colors well"><svg><use href="#i-cart"/></svg><b id="cartN"></b></button><button id="pBtn" class="sm">Paints</button></span></div>
         <div class="sxb">
           <div id="prog" hidden>
             <div class="lbl"><span id="progTxt"></span><b id="progPct"></b></div>
@@ -1596,6 +1715,7 @@
             </label>
             <label><input type="checkbox" id="dimSel"> Dim on select</label>
             <label><input type="checkbox" id="outSel"> Outline on select</label>
+            <hr class="rbl">
             <div class="oph">Paint mixes</div>
             <label class="g">Paints/mix <select id="kmax">
                 <option>2</option>
@@ -1622,10 +1742,31 @@
   </main>
   <section id="genview" class="ws">
     <div class="gside sb">
+      <div class="gsc">
       <section class="sx">
         <div class="sbh"><span class="sxt">Photo</span></div>
         <div class="sxb sbs">
           <label class="btn gup"><svg><use href="#i-up"/></svg><span id="gName">Upload photo</span><input type="file" id="gFile" accept="image/*"></label>
+          <div class="pact" id="gPhotoAct" hidden><button id="gCropB" class="sm"><svg><use href="#i-crop"/></svg>Crop</button><button id="gClear" class="sm"><svg><use href="#i-x"/></svg>Clear photo</button></div>
+          <div class="hint2" id="gCropInfo" hidden><span id="gCropTxt"></span> <button id="gCropReset" class="lnk">Reset crop</button></div>
+        </div>
+      </section>
+      <section class="sx" id="sxSize">
+        <div class="sbh"><span class="sxt">Size</span></div>
+        <div class="sxb sbs">
+          <div class="fr"><label for="pPaper">Paper</label><span class="ii" tabindex="0" role="button" aria-label="About paper sizes"><span class="tipt"><b>Standard paper sizes</b><br>Letter: 8.5 × 11 in (216 × 279 mm), the US and Canada standard<br>A4: 8.27 × 11.69 in (210 × 297 mm), the standard almost everywhere else<br>Legal: 8.5 × 14 in (216 × 356 mm)<br>Tabloid: 11 × 17 in (279 × 432 mm)<br>A3: 11.69 × 16.54 in (297 × 420 mm), twice the size of A4</span></span>
+            <select id="pPaper">
+              <option value="letter">Letter</option>
+              <option value="a4">A4</option>
+              <option value="legal">Legal</option>
+              <option value="tabloid">Tabloid</option>
+              <option value="a3">A3</option>
+            </select></div>
+          <div class="fr"><label for="pW">Painting</label><span class="ii" tabindex="0" role="button" aria-label="About painting size"><span class="tipt">The finished size of your painting, width × height in inches. It starts out as big as the paper allows. With the chain linked, changing one side changes the other so the picture keeps its shape. Unlink it to type a canvas size (for example 8 × 10): the photo is then cropped to that shape, and <b>Crop</b> chooses which part. Narrowest is measured at this size, so changing it updates the template.</span></span>
+            <span class="unit sz"><input type="number" id="pW" min="1" max="60" step="0.1" aria-label="Width in inches"><button id="pLock" class="lk on" type="button" aria-pressed="true" title="Linked: changing one side changes the other to keep the shape. Click to set width and height separately."><svg><use href="#i-link"/></svg></button><input type="number" id="pH" min="1" max="60" step="0.1" aria-label="Height in inches"> in</span></div>
+          <div class="fr"><button id="pFit" class="sm wide">Fill the paper</button></div>
+          <div class="warn" id="pBig" hidden></div>
+          <div class="hint2" id="pInfo"></div>
         </div>
       </section>
       <section class="sx">
@@ -1640,7 +1781,7 @@
           </select></div>
         <div class="fr"><label for="gK">Colors</label><span class="ii" tabindex="0" role="button" aria-label="About Colors"><span class="tipt">How many paints you'll mix. More colors look more realistic but make more regions to paint.</span></span>
           <span id="gKv" class="val">12</span>
-          <input type="range" id="gK" min="4" max="24" value="12"></div>
+          <input type="range" id="gK" min="4" max="30" value="12"></div>
         <div class="fr"><label for="gF">Flatten</label><span class="ii" tabindex="0" role="button" aria-label="About Flatten"><span class="tipt">Smooths fine texture (fur, grass, noise) before colors are chosen while keeping real edges
             sharp, so it doesn't break into hundreds of tiny patches. Higher means smoother, simpler regions.</span></span>
           <select id="gF">
@@ -1649,33 +1790,18 @@
             <option value="2" selected>Medium</option>
             <option value="3">High</option>
           </select></div>
-        <div class="fr"><label for="gMM">Narrowest</label><span class="ii" tabindex="0" role="button" aria-label="About Narrowest"><span class="tipt">The width of the smallest region on the printed sheet, at this Print width: every region is at
+        <div class="fr"><label for="gMM">Narrowest</label><span class="ii" tabindex="0" role="button" aria-label="About Narrowest"><span class="tipt">The width of the smallest region on the printed sheet, at the painting size set in Size: every region is at
             least this wide (only its tips may be thinner), so match it to your smallest brush. Long thin strands
             are kept. Bigger means fewer, larger regions. A region too small for a legible number is flagged.</span></span>
           <span class="unit"><input type="number" id="gMM" min="1" max="12" step="0.5" value="4.5"> mm</span></div>
-        <div class="fr"><label for="gPW">Print width</label><span class="ii" tabindex="0" role="button" aria-label="About Print width"><span class="tipt">How wide the finished template will be on paper. Narrowest is measured on the paper, so a
-            smaller print simplifies the picture more. You can still print at another size later.</span></span>
-          <span class="unit"><input type="number" id="gPW" min="2" max="40" step="0.5" value="7.5"> in</span></div>
         <div class="fr"><label for="gKeep">Keep fine details</label><span class="ii" tabindex="0" role="button" aria-label="About Keep fine details"><span class="tipt">Lets a small spot that clearly stands out (like an eye's highlight) stay as its own region
             even if it has little paint area. It is still at least Narrowest wide.</span></span>
           <input type="checkbox" id="gKeep" class="tgl" checked></div>
-        <div id="gWarn" class="warn" hidden></div>
         </div>
       </section>
       <section class="sx" id="sxPrt">
         <div class="sbh"><span class="sxt">Print</span></div>
         <div class="sxb sbs">
-          <div class="fr"><label for="pPaper">Paper</label><span class="ii" tabindex="0" role="button" aria-label="About paper sizes"><span class="tipt"><b>Standard paper sizes</b><br>Letter: 8.5 × 11 in (216 × 279 mm), the US and Canada standard<br>A4: 8.27 × 11.69 in (210 × 297 mm), the standard almost everywhere else<br>Legal: 8.5 × 14 in (216 × 356 mm)<br>Tabloid: 11 × 17 in (279 × 432 mm)<br>A3: 11.69 × 16.54 in (297 × 420 mm), twice the size of A4</span></span>
-            <select id="pPaper">
-              <option value="letter">Letter</option>
-              <option value="a4">A4</option>
-              <option value="legal">Legal</option>
-              <option value="tabloid">Tabloid</option>
-              <option value="a3">A3</option>
-            </select></div>
-          <div class="fr"><label for="pW">Width</label><span class="unit"><input type="number" id="pW" min="1" max="60" step="0.1"> in</span></div>
-          <div class="fr"><label for="pH">Height</label><span class="unit"><input type="number" id="pH" min="1" max="60" step="0.1"> in</span></div>
-          <div class="fr"><button id="pFit" class="sm wide">Fit to page</button></div>
           <div class="fr"><label for="pNum">Print numbers</label><input type="checkbox" id="pNum" class="tgl" checked></div>
           <div class="fr"><label for="pLine">Line weight</label><span class="unit"><input type="number" id="pLine" min="0.1" max="1.5" step="0.05" value="0.25"> mm</span></div>
           <div class="fr"><label for="pDpi">Quality</label><span class="ii" tabindex="0" role="button" aria-label="About Quality"><span class="tipt">How sharp the printed or saved template is, in dots per inch. 300 dpi is crisp on any home printer. 600 dpi gives slightly finer lines on big prints but makes a much larger file and slower printing. 150 dpi is fine for a quick test print. Very large prints are lowered automatically to stay within the browser's image limit.</span></span><span class="unit"><select id="pDpi">
@@ -1684,14 +1810,8 @@
                 <option>600</option>
               </select> dpi</span></div>
           <div class="warn" id="pWarn" hidden></div>
-          <div class="hint2" id="pInfo"></div>
-          <div class="hint2" id="pPlain" hidden>In the print dialog set <b>Margins</b> to <b>None</b> and <b>Scale</b> to <b>100%</b> (or Actual size).</div>
-          <div class="note" id="pBorder" hidden><b>This fills the whole page, so print it borderless.</b> Most printers leave about ¼ in unprinted at the edges, which would cut off the template.
-            <ol>
-              <li>Press <b>Print template</b>. In the print dialog set <b>Margins</b> to <b>None</b> and <b>Scale</b> to <b>100%</b> (or Actual size).</li>
-              <li>Open your printer's own settings (<b>Print using system dialog</b>, then <b>Preferences</b> or <b>Properties</b>) and turn on <b>Borderless</b>. Some printers only offer it with a photo paper type.</li>
-              <li>If your printer has no borderless mode, press <b>Fit to page</b> to leave a safe margin instead.</li>
-            </ol></div>
+          <div class="hint2" id="pPlain" hidden>Print at <b>100%</b>, margins <b>None</b></div>
+          <div class="note" id="pBorder" hidden>Fills the page: print <b>borderless</b> <span class="ii" tabindex="0" role="button" aria-label="How to print borderless"><span class="tipt"><b>Printing borderless</b><br>Most printers leave about ¼ in blank at the edges, which would cut off the template.<br>1. Press Print template. Set <b>Margins</b> to <b>None</b> and <b>Scale</b> to <b>100%</b>.<br>2. Open your printer's own settings (<b>Print using system dialog</b>, then <b>Preferences</b>) and turn on <b>Borderless</b>. Some printers only offer it with a photo paper type.<br>3. No borderless mode? Make the painting about ½ in smaller than the paper instead.</span></span></div>
           <div class="split">
             <button id="pGo" class="pri"><svg><use href="#i-print"/></svg>Print template</button>
             <details id="pMore" class="dd">
@@ -1705,6 +1825,7 @@
           </div>
         </div>
       </section>
+      </div>
       <div class="sbf">
         <button id="gUse" class="pri" disabled>Use in Painting tab</button>
         <div class="desc" id="gApplied"></div>
@@ -1718,22 +1839,32 @@
         <div class="seg" id="gSeg"><button data-v="orig">Original</button><button data-v="paint">Painted</button><button
             data-v="tpl" class="on">Template</button></div>
         <span class="tsep"></span>
-        <label class="chk"><input type="checkbox" id="gNum" checked> Numbers</label>
+        <label class="chk" title="Show inch rulers along the preview"><input type="checkbox" id="gRulOn" checked> Rulers</label>
         <span class="gsp"></span>
         <div class="zg"><button id="gZm" class="ib" title="Zoom out"><svg><use href="#i-minus"/></svg></button><span id="gZl" class="zl">100%</span><button id="gZp" class="ib" title="Zoom in"><svg><use href="#i-plus"/></svg></button></div>
         <button id="gFit" class="ib" title="Fit to screen" aria-label="Fit to screen"><svg><use href="#i-fit"/></svg></button><button id="g100" class="sm">100%</button>
       </div>
-      <div id="gvp">
+      <div id="gvp" class="empty">
         <div id="gst"><canvas id="gOrig"></canvas><canvas id="gPaint"></canvas><canvas id="gTpl" class="on"></canvas>
         </div>
-        <div id="gEmpty">Upload a photo to begin.</div>
+        <canvas id="gRul"></canvas>
+        <div id="gEmpty">Loading…</div>
+        <div id="gCrop" hidden><canvas id="cImg"></canvas>
+          <div id="cBox"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div>
+          <div class="cbar"><span class="cmsg" id="cMsg">Drag to move · drag a corner to resize · scroll to zoom</span>
+            <select id="cAsp" aria-label="Frame shape"><option value="size">Painting shape</option><option value="free">Free shape</option></select>
+            <button id="cRot" class="sm" title="Swap the painting's width and height">Rotate frame</button>
+            <button id="cAll" class="sm" title="Go back to the whole photo">Reset</button>
+            <span class="gsp"></span>
+            <button id="cNo" class="sm">Cancel</button><button id="cOk" class="sm pri">Apply crop</button></div>
+        </div>
       </div>
     </div>
   </section>
   <footer class="appbar">
     <div class="abl"><div id="info">No image loaded.</div><div id="gBadge"></div></div>
     <span id="saved" class="sv" role="status" aria-live="polite"></span>
-    <button id="theme" class="sw" role="switch" aria-checked="true" title="Switch light/dark mode"><span>Light</span><span>Dark</span></button>
+    <button id="theme" class="sw" role="switch" aria-checked="true" title="Switch light/dark mode" aria-label="Dark mode"><span><svg><use href="#i-sun"/></svg></span><span><svg><use href="#i-moon"/></svg></span></button>
     <span class="ver" id="ver"></span>
   </footer>
   <div id="tip" role="tooltip" hidden></div>
@@ -1756,15 +1887,36 @@
       <div id="pGrid"></div>
       <div class="pft">
         <button id="pCustBtn">+ Custom paint</button>
-        <button id="pReset">Reset to my set</button>
+        <span class="pfr"><button id="pNone" title="Untick every paint">Clear all</button><button id="pReset">Reset to my set</button></span>
       </div>
       <div class="pcf" id="pcf" hidden>
-        <input type="text" id="pcName" placeholder="Paint name">
-        <input type="color" id="pcHex" value="#cc3333" title="Paint color">
-        <input type="number" id="pcStr" value="1" min="0.1" max="8" step="0.1"
-          title="Tinting strength: how strongly it colors a mix (white ≈ 5, most paints 1, phthalos ≈ 3)">
+        <div class="pch">Add a paint you own that isn't in the list, so mixes can use it.</div>
+        <label class="pcl">Name<input type="text" id="pcName" placeholder="e.g. Hooker's Green"></label>
+        <label class="pcl">Color<span class="pcc"><input type="color" id="pcHex" value="#cc3333" title="Paint color"><button id="pcBig" class="sm" type="button" title="Show this color full screen to compare with a dab of your paint">Expand to match</button></span></label>
+        <label class="pcl">Tinting strength<span class="pcc"><input type="number" id="pcStr" value="1" min="0.1" max="8" step="0.1"><span class="ii" tabindex="0" role="button" aria-label="About tinting strength"><span class="tipt"><b>Tinting strength</b> is how strongly the paint colors a mix, compared with an average paint at <b>1</b>.<br>Strong paints (phthalo blue or green, quinacridones, Prussian blue) are about <b>2–3</b>: a little changes a mix a lot.<br>Titanium white is about <b>5</b>.<br>Weak or very transparent paints are below 1, for example <b>0.5</b>.<br>Not sure? Leave it at 1.</span></span></span></label>
+        <div class="pch2">Strength: 1 is an average paint. Higher means a little of it goes a long way in a mix.</div>
         <button id="pAdd">Add</button><span id="pcMsg"></span>
       </div>
+    </div>
+  </div>
+  <div id="swx" hidden>
+    <div class="swb">
+      <div class="swt"><b id="swHex"></b><span>Dab your paint on white paper and hold it up to the screen. Adjust the color until they roughly match. Screens differ, so turn the brightness up and compare in daylight.</span></div>
+      <label class="swp">Adjust<input type="color" id="swPick"></label>
+      <button id="swX">Done (Esc)</button>
+    </div>
+  </div>
+  <div id="cartD" hidden>
+    <div class="box">
+      <div class="chd"><h2><svg><use href="#i-cart"/></svg>Paints to get</h2><button id="cartX" class="sm">Done</button></div>
+      <p class="csub">Your paints can't mix some colors closely. These would help the most.</p>
+      <div id="cartL"></div>
+      <div class="cft"><button id="cartCopy" class="sm">Copy list</button><button id="cartAll" class="sm pri">I have all of these</button></div>
+    </div>
+  </div>
+  <div id="tour" hidden><div id="tourH"></div>
+    <div id="tourC" role="dialog" aria-modal="true" aria-labelledby="tourT"><h3 id="tourT"></h3><div class="tb" id="tourB"></div>
+      <div class="tf"><span class="td" id="tourN"></span><button id="tourS" class="sm">Skip</button><button id="tourP" class="sm">Back</button><button id="tourX" class="sm pri">Next</button></div>
     </div>
   </div>
   <div id="dlg">
@@ -1825,7 +1977,7 @@
         rebuildPaints()
       })();
       function combosC(n, k) { var key = n + '_' + k; return CMB[key] || (CMB[key] = combos(n, k)) }
-      function waitSmall() { return '<small>' + (OWN.length ? 'mixing…' : 'No paints selected') + '</small>' }
+      function waitSmall() { return '<small>' + (OWN.length ? 'mixing…' : 'Not enough paints') + '</small>' }
       function gcd(a, b) { return b ? gcd(b, a % b) : a }
       var COMPS = {};
       function comps(k, max) {
@@ -2242,8 +2394,10 @@
         if (!orig) return; var o = ctx.createImageData(W, H), s = orig.data, p = o.data, n = W * H, any = sel.size > 0;
         var dark = root.dataset.theme !== 'light', blank = dark ? 34 : 250, paint = isPaint(), hl = hlRGB(), fillSel = !!hl && !$('outSel').checked, dimSel = $('dimSel').checked, on = new Uint8Array(clusters.length); sel.forEach(function (i) { on[i] = 1 });
         var R = paint ? ensureRegions() : null;
+        var pdone = 0; /* painted pixels, for the progress bar in Progress mode */
         for (var i = 0; i < n; i++) {
           var q = i * 4, r = s[q], g = s[q + 1], b = s[q + 2], hit = any && on[labels[i]] === 1;
+          if (paint && R.rd[R.ro[i]]) pdone++;
           if (paint) {
             if (R.rd[R.ro[i]]) { if (any && !hit && dimSel) { r = r * .3 + blank * .7; g = g * .3 + blank * .7; b = b * .3 + blank * .7 } }
             else if (hit && fillSel) { r = hl[0]; g = hl[1]; b = hl[2] }
@@ -2259,6 +2413,7 @@
         var dn = clusters.filter(function (c) { return c.done }).length, L = ['<b>' + clusters.length + ' colors</b> · ' + W + '×' + H].concat(note), S = [];
         var totPx = W * H, donePx = 0;
         clusters.forEach(function (c) { if (c.done) donePx += c.count });
+        if (paint) donePx = pdone; /* Progress mode counts each painted region as it is marked */
         var pct = totPx ? donePx / totPx * 100 : 0;
         $('prog').hidden = false;
         $('progFill').style.width = pct + '%';
@@ -2267,7 +2422,7 @@
         if (sel.size) S.push('Selected: ' + Array.from(sel).map(function (i) { return clusters[i].num ? '#' + clusters[i].num : 'unnumbered' }).join(', '));
         if (paint && sel.size) sel.forEach(function (i) {
           var t = 0, d = 0; for (var k = 0; k < R.rl.length; k++) if (R.rl[k] === i) { t++; if (R.rd[k]) d++ }
-          S.push((clusters[i].num ? '#' + clusters[i].num : 'Unnumbered') + ': <b>' + d + ' of ' + t + '</b> regions painted')
+          L.push((clusters[i].num ? '#' + clusters[i].num : 'Unnumbered') + ': <b>' + d + ' of ' + t + '</b> regions painted') /* shown in the status bar */
         });
         var row = function (x) { return '<div>' + x + '</div>' };
         if (($('showOut').checked || $('showNum').checked) && !allNumbered()) L.push('<b>Outlines and numbers appear once every color has a number.</b>');
@@ -2291,12 +2446,12 @@
       /* collapsed card: hex + overall %, then only the dominant unit, one paint per line */
       function recHTML(c) {
         var h = '<div class="rh"><b>' + c.hex.toUpperCase() + '</b><span>' + (c.count / (W * H) * 100).toFixed(1) + '%</span></div>';
-        return c.rec ? h + ln(mixLines(c.rec, unit())) : h + waitSmall
+        return c.rec ? h + ln(mixLines(c.rec, unit())) : h + waitSmall()
       }
       /* expanded view: dominant unit large on top, the other below, then prediction + Delta E */
       function recFull(c) {
         var h = '<div class="meta"><b>' + c.hex.toUpperCase() + '</b><span>' + (c.count / (W * H) * 100).toFixed(1) + '% of painting</span></div>';
-        if (!c.rec) return h + waitSmall;
+        if (!c.rec) return h + waitSmall();
         var R = c.rec, u = unit(), ph = '#' + R.rgb.map(function (v) { return Math.round(l2s(v) * 255).toString(16).padStart(2, '0') }).join('');
         return h + '<div class="dom">' + ln(mixLines(R, u)) + '</div><div class="alt">' + ln(mixLines(R, u === 'pct' ? 'parts' : 'pct')) + '</div>'
           + '<div class="de meta"><span>Predicted ' + ph.toUpperCase() + '</span><span>ΔE ' + R.de.toFixed(1) + '</span><span>' + deLabel(R.de) + '</span></div>'
@@ -2330,9 +2485,9 @@
       }
       function mixAll() {
         var g = ++gen, i = 0, k = +$('kmax').value;
-        if (!OWN.length) return;
+        if (!OWN.length) { cartCompute(); return }
         (function step() {
-          if (g !== gen || i >= clusters.length) return; var c = clusters[i];
+          if (g !== gen) return; if (i >= clusters.length) { cartCompute(); return } var c = clusters[i];
           if (!c.rec || c.rec.k !== k) { c.rec = bestMix(c.hex, k); c.rec.k = k }
           var el = $('rec' + i); if (el) el.innerHTML = recHTML(c); i++; setTimeout(step, 0)
         })()
@@ -2774,12 +2929,12 @@
       var NUM_MIN = 1.8, NUM_MAX = 5; /* printed font size range, mm: 1.8 mm bold digits are about 1.3 mm tall */
       /* Bold Arial digits are .556 em wide and .73 em tall; drawn with textBaseline 'middle' plus NUM_DY they are centred. */
       var NUM_DY = .079;
-      var GS = { photo: null, photoURL: '', name: '', res: null, params: null, applied: '', view: 'tpl', fitted: false, timer: 0, draftDirty: false };
+      var GS = { photo: null, photoURL: '', name: '', res: null, params: null, applied: '', view: 'tpl', fitted: false, timer: 0, draftDirty: false, crop: null, sizeAuto: 'photo', lock: true, tiny: null };
       var PRE = { simple: [8, 3, 6], std: [12, 2, 4.5], det: [20, 1, 2] }; /* [colors, flatten, narrowest mm] */
       var GV = { orig: 'gOrig', paint: 'gPaint', tpl: 'gTpl' };
-      var APP_VERSION = '3.0'; /* shown in the status bar */
+      var APP_VERSION = '3.7'; /* shown in the status bar */
       var FITPAD = 24; /* breathing room around a fitted image */
-      var curTab = 'paint', gz = { s: 1, x: 0, y: 0, fit: true }, tpT = 0, PRG = null;
+      var curTab = 'gen', gz = { s: 1, x: 0, y: 0, fit: true }, tpT = 0, PRG = null;
 
       function say(m) { var t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(say.t); say.t = setTimeout(function () { t.style.display = 'none' }, 5000) }
       function imgFromURL(u) { return new Promise(function (ok, bad) { var i = new Image(); i.onload = function () { ok(i) }; i.onerror = function () { bad(new Error('image failed to load')) }; i.src = u }) }
@@ -2788,7 +2943,7 @@
 
       /* ---- tabs ---- */
       function setTab(t) {
-        curTab = t; document.body.dataset.tab = t;
+        curTab = t; document.body.dataset.tab = t; photoUI(); genEmpty();
         $('tPaint').classList.toggle('on', t === 'paint'); $('tGen').classList.toggle('on', t === 'gen');
         if (t === 'paint') { if (scale < .01 || pFitted) resetView(); else applyT() }
         else if (GS.res) { if (!GS.fitted || gz.fit) { gFit(); GS.fitted = true } else gApply() }
@@ -2799,7 +2954,7 @@
 
       /* ---- the painting itself ---- */
       function showEmpty() {
-        $('hint').innerHTML = '<div>No painting yet.<br>Open the <b>Generating</b> tab, add a photo, and press <b>Use in Painting tab</b>.<br>Wheel = zoom, drag = pan, click = select a color.</div>';
+        $('hint').innerHTML = '<div>No painting yet.<br>Make one in the <b>Generating</b> tab.</div>';
         $('hint').style.display = ''; $('info').textContent = 'No painting yet.'; $('prog').hidden = true; view.classList.add('empty')
       }
       function installPainting(P) {
@@ -2813,7 +2968,7 @@
       function clearPainting() {
         gen++; closeFs(); orig = null; labels = null; clusters = []; regs = null; numC = null; sel.clear(); W = 0; H = 0; note = []; curOrder = []; rset = new Set();
         cv.width = 1; cv.height = 1; stage.style.width = ''; stage.style.height = ''; list.innerHTML = ''; $('selInfo').innerHTML = '<div>No color selected</div>';
-        showEmpty(); drawOverlay(); refreshPrint()
+        showEmpty(); drawOverlay(); refreshPrint(); cartCompute()
       }
       function useGenerated() {
         var R = GS.res; if (!R) return;
@@ -2877,9 +3032,10 @@
               });
               if (!GS.applied) GS.applied = A.applied || ''
             }
-            if ((S && S.tab === 'gen') || (!A && GS.photo)) setTab('gen'); else genApplied()
+            /* open on the Painting tab when there is a painting to continue, otherwise on Generating */
+            setTab(labels ? 'paint' : 'gen'); genApplied()
           })
-        }).catch(function () { })
+        }).catch(function () { genEmpty() })
       }
 
       /* ---- one-file project: photo + painted + template + settings + progress ---- */
@@ -2933,50 +3089,60 @@
       };
       $('mNew').onclick = function () {
         ask('Start a new project? The current photo, painting and progress are removed from this browser. Export it first if you want to keep it.', 'Yes, start new', function () {
-          GS.photo = null; GS.photoURL = ''; GS.name = ''; GS.res = null; GS.params = null; GS.applied = ''; GS.fitted = false; GS.draftDirty = false;
+          GS.photo = null; GS.photoURL = ''; GS.name = ''; GS.res = null; GS.params = null; GS.applied = ''; GS.fitted = false; GS.draftDirty = false; GS.crop = null; GS.sizeAuto = 'photo'; GS.lock = true; lockUI(); $('gFile').value = '';
           $('gName').textContent = 'Upload photo'; drawGenPreview(); clearPainting();
           idbDel('assets').catch(function () { }); idbDel('draft').catch(function () { }); idbDel('state').catch(function () { }); setTab('gen')
         })
       };
 
       /* ---- Generating tab ---- */
-      function genParams() { return { k: +$('gK').value, flat: +$('gF').value, mm: +$('gMM').value || 4.5, pw: +$('gPW').value || 7.5, keep: $('gKeep').checked, numbers: $('gNum').checked } }
+      function genParams() {
+        var w = +$('pW').value || 7.5, h = +$('pH').value || 0;
+        return { k: +$('gK').value, flat: +$('gF').value, mm: +$('gMM').value || 4.5, pw: w, w: w, h: h, paper: $('pPaper').value, crop: GS.crop ? Object.assign({}, GS.crop) : null, auto: GS.sizeAuto, keep: $('gKeep').checked, numbers: $('pNum').checked, lock: GS.lock }
+      }
       /* the settings that shape the regions (Numbers only shows or hides them) */
-      function genKey(p) { if (typeof p === 'string') { try { p = JSON.parse(p) } catch (e) { return p } } if (!p) return ''; return JSON.stringify({ k: p.k, flat: p.flat, mm: p.mm, pw: p.pw, keep: p.keep }) }
+      function genKey(p) { if (typeof p === 'string') { try { p = JSON.parse(p) } catch (e) { return p } } if (!p) return ''; return JSON.stringify({ k: p.k, flat: p.flat, mm: p.mm, pw: p.pw, keep: p.keep, crop: p.crop || null }) }
       function applyParams(p) {
-        $('gK').value = p.k; $('gKv').textContent = p.k; $('gF').value = p.flat; $('gMM').value = p.mm; $('gPW').value = p.pw; $('gKeep').checked = p.keep !== false; if (p.numbers !== undefined) $('gNum').checked = p.numbers;
-        var m = 'custom'; Object.keys(PRE).forEach(function (n) { if (PRE[n][0] === p.k && PRE[n][1] === p.flat && PRE[n][2] === p.mm) m = n }); $('gPre').value = m
+        $('gK').value = p.k; $('gKv').textContent = p.k; $('gF').value = p.flat; $('gMM').value = p.mm; $('gKeep').checked = p.keep !== false; if (p.numbers !== undefined) $('pNum').checked = p.numbers;
+        var m = 'custom'; Object.keys(PRE).forEach(function (n) { if (PRE[n][0] === p.k && PRE[n][1] === p.flat && PRE[n][2] === p.mm) m = n }); $('gPre').value = m;
+        if (p.paper && PAPERS[p.paper]) $('pPaper').value = p.paper;
+        if (p.w || p.pw) $('pW').value = num2(p.w || p.pw); $('pH').value = p.h ? num2(p.h) : '';
+        GS.crop = p.crop || null; GS.sizeAuto = p.auto === 'paper' ? 'paper' : p.auto === false || (p.auto === undefined && p.h) ? false : 'photo';
+        GS.lock = p.lock !== false; lockUI()
       }
       function genOpts(R, numbers, s) {
         if (!s) s = Math.min(2, Math.sqrt(8e6 / (R.w * R.h)));
         return tplOpts(R.w, R.p.pw, numbers, s)
       }
       function scheduleGen() {
-        clearTimeout(GS.timer); GS.params = genParams(); GS.draftDirty = true; touchProject();
+        clearTimeout(GS.timer); if (GS.photo) ensureSize(); photoUI(); genEmpty(); GS.params = genParams(); GS.draftDirty = true; touchProject();
         if (!GS.photo) return;
         $('gBadge').textContent = 'Updating…'; $('gUse').disabled = true; GS.timer = setTimeout(runGen, 300)
       }
       function runGen() {
-        try { var p = genParams(); GS.params = p; GS.res = generate(GS.photo, p); drawGenPreview() }
+        try { ensureSize(); var p = genParams(), src = cropSource(); GS.params = p; GS.res = generate(src, p); GS.res.src = src; drawGenPreview() }
         catch (x) { say('Could not generate: ' + x.message); $('gBadge').textContent = '' }
       }
-      function drawGenTpl() { var R = GS.res; drawTemplate($('gTpl'), R.geo, R.nums, genOpts(R, $('gNum').checked)) }
+      /* the preview's message while there is nothing to show (its blank canvases stay hidden until then) */
+      function genEmpty() { $('gEmpty').textContent = GS.photo ? 'Generating…' : GS.photoURL ? 'Loading your photo…' : 'Upload a photo to begin.' }
+      function drawGenTpl() { var R = GS.res; drawTemplate($('gTpl'), R.geo, R.nums, genOpts(R, $('pNum').checked)) }
       function drawGenPreview() {
         var R = GS.res;
-        if (!R) { $('gEmpty').style.display = ''; $('gBadge').textContent = GS.photo ? 'Updating…' : ''; $('gWarn').hidden = true; $('gUse').disabled = true; genApplied(); return }
+        photoUI(); drawRulers();
+        $('gvp').classList.toggle('empty', !R); genEmpty();
+        if (!R) { $('gEmpty').style.display = ''; $('gBadge').textContent = GS.photo ? 'Updating…' : ''; $('gUse').disabled = true; genApplied(); return }
         $('gEmpty').style.display = 'none';
         var o = $('gOrig'), pc = $('gPaint'), tc = $('gTpl');
-        o.width = R.w; o.height = R.h; o.getContext('2d').drawImage(GS.photo, 0, 0, R.w, R.h);
+        o.width = R.w; o.height = R.h; o.getContext('2d').drawImage(R.src || GS.photo, 0, 0, R.w, R.h);
         pc.width = R.w; pc.height = R.h; pc.getContext('2d').putImageData(R.painted, 0, 0);
         drawGenTpl();
         [o, pc, tc].forEach(function (c) { c.style.width = R.w + 'px'; c.style.height = R.h + 'px' });
-        var got = R.pal.length, want = R.p.k;
-        $('gBadge').textContent = got + ' colors used' + (got !== want ? ' (of ' + want + ' requested)' : '') + ' · ' + R.geo.rl.length + ' regions';
-        $('gUse').disabled = false; genWarn(); genApplied(); gShow(GS.view); refreshPrint();
-        if (!GS.fitted && curTab === 'gen') { gFit(); GS.fitted = true }
+        genBadge(); $('gUse').disabled = false; genApplied(); gShow(GS.view); refreshPrint();
+        if (curTab === 'gen' && (!GS.fitted || gz.fit)) { gFit(); GS.fitted = true } /* refit unless the user zoomed in */
+        drawRulers()
       }
       function genApplied() {
-        $('gApplied').textContent = !labels ? 'The Painting tab is empty.' : genKey(GS.applied) === genKey(GS.params) ? 'The Painting tab is using these settings.' : 'The Painting tab uses older settings. Applying replaces it and resets painting progress.'
+        $('gApplied').textContent = !labels ? '' : genKey(GS.applied) === genKey(GS.params) ? '✓ In the Painting tab' : '⚠ Replaces your painting and its progress'
       }
       /* number legibility: a region is "too small" if its number would print below NUM_MIN mm (as drawTemplate places it) */
       function tinyNumbers(G, nums, mmPerPx, lineMm) {
@@ -2984,26 +3150,40 @@
         for (r = 0; r < G.rl.length; r++) { if (!nums[G.rl[r]]) continue; tot++; if (P.f[r] < NUM_MIN) bad++ }
         return { bad: bad, tot: tot }
       }
-      function genWarn() {
-        var R = GS.res, el = $('gWarn'); el.hidden = true; if (!R || !$('gNum').checked) return;
-        var t = tinyNumbers(R.geo, R.nums, R.p.pw * 25.4 / R.w, .25); if (!t.bad) return;
-        el.hidden = false; el.textContent = '⚠ ' + t.bad + ' of ' + t.tot + ' regions are too small for a legible number and are left unnumbered. Raise Narrowest or Flatten, or print larger, to number them all.'
+      /* status bar: colours, regions, how many are too small to number, and a difficulty estimate */
+      function difficulty(R) {
+        var G = R.geo, wIn = R.p.w || R.p.pw, hIn = wIn * R.h / R.w, n = G.rl.length, k = R.pal.length, mm = wIn * 25.4 / R.w, A = G.area, i;
+        if (!A) { A = G.area = new Uint32Array(n); for (i = 0; i < G.ro.length; i++) A[G.ro[i]]++ }
+        var small = 0, lim = 25 / (mm * mm); for (i = 0; i < n; i++) if (A[i] < lim) small++; /* under ~5 x 5 mm of paint */
+        var dens = n / (wIn * hIn), sf = small / Math.max(1, n), nz = function (v, a, b) { return Math.max(0, Math.min(1, (v - a) / (b - a))) };
+        var sc = .3 * nz(n, 80, 900) + .2 * nz(k, 6, 30) + .3 * nz(dens, .5, 10) + .2 * nz(sf, .02, .3), lv = sc < .25 ? 0 : sc < .5 ? 1 : sc < .75 ? 2 : 3;
+        return { lv: lv, name: ['Beginner', 'Intermediate', 'Advanced', 'Expert'][lv], score: Math.max(1, Math.round(sc * 100)) }
+      }
+      var DIFC = ['#5fbf7f', '#d4b35e', '#e3956f', '#e2617e'];
+      function genBadge() {
+        var R = GS.res, el = $('gBadge'); if (!R) return;
+        var got = R.pal.length, want = R.p.k, d = difficulty(R), t = GS.tiny && GS.tiny.src === R ? GS.tiny.bad : 0;
+        var parts = [got + ' colors used' + (got !== want ? ' (of ' + want + ' requested)' : ''), R.geo.rl.length + ' regions'];
+        if (t) parts.push(t + ' unnumbered');
+        el.innerHTML = parts.map(function (x) { return '<span>' + x + '</span>' }).join('')
+          + '<span class="dif" title="Difficulty ' + d.score + '/100: ' + d.name + '"><i style="background:' + DIFC[d.lv] + '"></i>' + d.name + '</span>'
       }
       function gShow(v) {
         if (!GV[v]) v = 'tpl'; GS.view = v;
         Object.keys(GV).forEach(function (k2) { $(GV[k2]).classList.toggle('on', k2 === v) });
         document.querySelectorAll('#gSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v) })
       }
-      function gApply() { $('gst').style.transform = 'translate(' + gz.x + 'px,' + gz.y + 'px) scale(' + gz.s + ')'; $('gZl').textContent = Math.round(gz.s * 100) + '%'; $('gst').className = gz.s >= 3 ? 'px' : '' }
+      function gApply() { $('gst').style.transform = 'translate(' + gz.x + 'px,' + gz.y + 'px) scale(' + gz.s + ')'; $('gZl').textContent = Math.round(gz.s * 100) + '%'; $('gst').className = gz.s >= 3 ? 'px' : ''; drawRulers() }
       function gFit() {
         var R = GS.res, vp = $('gvp'); if (!R || !vp.clientWidth) return;
-        gz.fit = true; gz.s = Math.max(.05, Math.min((vp.clientWidth - FITPAD * 2) / R.w, (vp.clientHeight - FITPAD * 2) / R.h)); gz.x = (vp.clientWidth - R.w * gz.s) / 2; gz.y = (vp.clientHeight - R.h * gz.s) / 2; gApply()
+        var px = rulersOn() ? 58 : FITPAD, py = rulersOn() ? 36 : FITPAD; /* room for the rulers' numbers */
+        gz.fit = true; gz.s = Math.max(.05, Math.min((vp.clientWidth - px * 2) / R.w, (vp.clientHeight - py * 2) / R.h)); gz.x = (vp.clientWidth - R.w * gz.s) / 2; gz.y = (vp.clientHeight - R.h * gz.s) / 2; gApply()
       }
       function gZoomAt(f, cx, cy) { var ns = Math.min(Math.max(gz.s * f, .05), 40); gz.x = cx - (cx - gz.x) * ns / gz.s; gz.y = cy - (cy - gz.y) * ns / gz.s; gz.s = ns; gz.fit = false; gApply() }
       (function () {
         var vp = $('gvp'), drag = null;
-        vp.onwheel = function (e) { e.preventDefault(); var r = vp.getBoundingClientRect(); gZoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top) };
-        vp.onmousedown = function (e) { drag = { x: e.clientX - gz.x, y: e.clientY - gz.y }; vp.style.cursor = 'grabbing' };
+        vp.onwheel = function (e) { e.preventDefault(); if (CR) return; var r = vp.getBoundingClientRect(); gZoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top) };
+        vp.onmousedown = function (e) { if (CR) return; drag = { x: e.clientX - gz.x, y: e.clientY - gz.y }; vp.style.cursor = 'grabbing' };
         addEventListener('mousemove', function (e) { if (!drag) return; gz.x = e.clientX - drag.x; gz.y = e.clientY - drag.y; gz.fit = false; gApply() });
         addEventListener('mouseup', function () { drag = null; vp.style.cursor = 'grab' });
         $('gZp').onclick = function () { gZoomAt(1.4, vp.clientWidth / 2, vp.clientHeight / 2) };
@@ -3015,18 +3195,17 @@
       $('gFile').onchange = function (e) {
         var f = e.target.files[0]; if (!f) return; var u = URL.createObjectURL(f);
         imgFromURL(u).then(function (im) {
-          GS.photo = im; GS.name = f.name; GS.res = null; GS.fitted = false; $('gName').textContent = f.name;
+          GS.photo = im; GS.name = f.name; GS.res = null; GS.fitted = false; GS.crop = null; GS.sizeAuto = 'photo'; $('gName').textContent = f.name; if (CR) cropClose(); fitPage('photo');
           var s = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
           c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
           GS.photoURL = c.toDataURL('image/jpeg', .9); URL.revokeObjectURL(u); scheduleGen()
         }).catch(function () { say('Could not open that image.') })
       };
-      $('gPre').onchange = function () { var v = PRE[this.value]; if (!v) return; applyParams({ k: v[0], flat: v[1], mm: v[2], pw: +$('gPW').value || 7.5, keep: $('gKeep').checked, numbers: $('gNum').checked }); scheduleGen() };
+      $('gPre').onchange = function () { var v = PRE[this.value]; if (!v) return; var p = genParams(); p.k = v[0]; p.flat = v[1]; p.mm = v[2]; applyParams(p); scheduleGen() };
       $('gK').oninput = function () { $('gKv').textContent = this.value };
-      ['gK', 'gF', 'gMM', 'gPW', 'gKeep'].forEach(function (id) {
-        $(id).onchange = function () { if (id !== 'gPW') { var p = genParams(), m = 'custom'; Object.keys(PRE).forEach(function (n) { if (PRE[n][0] === p.k && PRE[n][1] === p.flat && PRE[n][2] === p.mm) m = n }); $('gPre').value = m } scheduleGen() }
+      ['gK', 'gF', 'gMM', 'gKeep'].forEach(function (id) {
+        $(id).onchange = function () { var p = genParams(), m = 'custom'; Object.keys(PRE).forEach(function (n) { if (PRE[n][0] === p.k && PRE[n][1] === p.flat && PRE[n][2] === p.mm) m = n }); $('gPre').value = m; scheduleGen() }
       });
-      $('gNum').onchange = function () { GS.params = genParams(); GS.draftDirty = true; touchProject(); if (GS.res) { drawGenTpl(); genWarn() } genApplied() }; /* only shows or hides the numbers */
       $('gUse').onclick = function () {
         var go = function () { useGenerated(); setTab('paint') };
         if (labels && (rset.size || clusters.some(function (c) { return c.done }))) ask('Applying these settings replaces the current painting and resets your painting progress.', 'Yes, replace', go); else go()
@@ -3038,12 +3217,13 @@
       var PAPERS = { letter: [8.5, 11], a4: [8.27, 11.69], legal: [8.5, 14], tabloid: [11, 17], a3: [11.69, 16.54] };
       function orient(P, w, h) {
         var a = w > h ? [P[1], P[0]] : [P[0], P[1]], b = [a[1], a[0]];
+        w -= .011; h -= .011;
         if (w <= a[0] && h <= a[1]) return { pw: a[0], ph: a[1], land: a[0] > a[1], fits: true };
         if (w <= b[0] && h <= b[1]) return { pw: b[0], ph: b[1], land: b[0] > b[1], fits: true };
         return { pw: a[0], ph: a[1], land: a[0] > a[1], fits: false }
       }
       function printSrc() {
-        if (GS.res) { var R = GS.res; return { src: R, w: R.w, h: R.h, G: R.geo, lb: R.labels, nums: R.nums, pal: R.pal, painted: R.painted, pw: R.p.pw } }
+        if (GS.res) { var R = GS.res; return { src: R, w: R.w, h: R.h, G: R.geo, lb: R.labels, nums: R.nums, pal: R.pal, painted: R.painted, pw: R.p.w || R.p.pw } }
         if (labels) {
           var ap = null; try { ap = JSON.parse(GS.applied || 'null') } catch (e) { }
           return { src: labels, w: W, h: H, G: null, lb: labels, nums: clusters.map(function (c) { return c.num || 0 }), pal: clusters, painted: orig, pw: ap && ap.pw }
@@ -3053,21 +3233,29 @@
       /* the outline geometry is measured once per source; numbers are re-read every time (they can be edited) */
       function ensurePRG() {
         var S = printSrc(); if (!S) { PRG = null; return false }
-        if (!PRG || PRG.src !== S.src) { if (!S.G) S.G = geoOf(S.lb, S.w, S.h); PRG = S; if (S.pw) setPrintW(S.pw); else fitPage() }
+        if (!PRG || PRG.src !== S.src) { if (!S.G) S.G = geoOf(S.lb, S.w, S.h); PRG = S; if (!GS.photo) { if (S.pw) setPrintW(S.pw); else fitPage() } } /* with a photo the Size section is the generation's own */
         else { PRG.nums = S.nums; PRG.pal = S.pal; PRG.painted = S.painted }
         return true
       }
+      /* the one too-small-to-number warning: at the print size and line weight actually used */
+      function tipI(t) { return '<span class="ii" tabindex="0" role="button" aria-label="More info"><span class="tipt">' + t + '</span></span>' }
       function printWarn() {
-        var el = $('pWarn'); el.hidden = true;
-        if (!$('pNum').checked || !PRG) return; /* numbers off: region size is not a problem */
-        var t = tinyNumbers(PRG.G, PRG.nums, (+$('pW').value || 1) * 25.4 / PRG.w, +$('pLine').value || .25); if (!t.bad) return;
-        el.hidden = false; el.textContent = '⚠ ' + t.bad + ' of ' + t.tot + ' regions are too small for their numbers to print clearly at this size. Print larger, turn off Print numbers, or raise Narrowest.'
+        var el = $('pWarn'); el.hidden = true; GS.tiny = null;
+        if ($('pNum').checked && PRG) { /* numbers off: region size is not a problem */
+          var t = tinyNumbers(PRG.G, PRG.nums, (+$('pW').value || 1) * 25.4 / PRG.w, +$('pLine').value || .25); GS.tiny = { src: PRG.src, bad: t.bad };
+          if (t.bad) { el.hidden = false; el.innerHTML = '⚠ ' + t.bad + ' of ' + t.tot + ' regions too small to number ' + tipI('They print without a number. Raise Narrowest or Flatten, or make the painting bigger, to number them all.') }
+        }
+        genBadge()
       }
       function printInfo() {
-        if (!PRG) return;
-        var wIn = +$('pW').value, hIn = +$('pH').value, o = orient(PAPERS[$('pPaper').value], wIn, hIn), nm = $('pPaper').selectedOptions[0].text;
-        var edge = Math.min((o.pw - wIn) / 2, (o.ph - hIn) / 2);
-        $('pInfo').textContent = o.fits ? 'Fits on ' + nm + ' (' + (o.land ? 'landscape' : 'portrait') + '), ' + Math.max(0, edge).toFixed(2) + ' in from the nearest edge.' : 'Too big for ' + nm + ': pick bigger paper or a smaller width.';
+        var wIn = +$('pW').value, hIn = +$('pH').value, P = PAPERS[$('pPaper').value], nm = $('pPaper').selectedOptions[0].text, big = $('pBig');
+        if (!PRG && !GS.photo) { big.hidden = true; $('pBorder').hidden = $('pPlain').hidden = true; $('pInfo').textContent = 'Upload a photo to choose its size.'; return }
+        if (!(wIn > 0 && hIn > 0)) { big.hidden = true; $('pBorder').hidden = $('pPlain').hidden = true; $('pInfo').textContent = PRG || GS.photo ? 'Enter the width and height.' : ''; return }
+        var o = orient(P, wIn, hIn), edge = Math.min((o.pw - wIn) / 2, (o.ph - hIn) / 2);
+        big.hidden = o.fits;
+        big.innerHTML = '⚠ Bigger than ' + nm + ' (' + num2(P[0]) + ' × ' + num2(P[1]) + ' in) ' + tipI('Part of it won\'t print. Choose bigger paper or a smaller size.');
+        $('pInfo').textContent = o.fits ? '✓ Fits ' + nm + ' ' + (o.land ? 'landscape' : 'portrait') + ' · ' + Math.max(0, edge).toFixed(2) + ' in margin' : '';
+        if (!PRG) { $('pBorder').hidden = $('pPlain').hidden = true; return }
         /* most printers cannot ink the outer ~1/4 in: a template that reaches it needs borderless printing */
         var full = o.fits && edge < .25;
         $('pBorder').hidden = !full; $('pPlain').hidden = full || !o.fits;
@@ -3076,15 +3264,25 @@
       /* the Print section: there is something to print once a photo is generated (or a painting is open) */
       function refreshPrint() {
         var S = printSrc();
-        ['pGo', 'pFit'].forEach(function (id) { $(id).disabled = !S }); $('pMore').classList.toggle('off', !S);
-        if (!S) { PRG = null; $('pWarn').hidden = $('pBorder').hidden = $('pPlain').hidden = true; $('pInfo').textContent = 'Upload a photo to print its template.'; return }
+        $('pGo').disabled = !S; $('pFit').disabled = !S && !GS.photo; $('pMore').classList.toggle('off', !S);
+        if (!S) { PRG = null; $('pWarn').hidden = $('pBorder').hidden = $('pPlain').hidden = true; printInfo(); if (!GS.photo) $('pInfo').textContent = 'Upload a photo to choose its size.'; return }
         ensurePRG(); printInfo()
       }
-      function setPrintW(w) { $('pW').value = (+w).toFixed(2); $('pH').value = (w * PRG.h / PRG.w).toFixed(2); printInfo() }
-      function fitPage() {
+      function setPrintW(w) { $('pW').value = num2(w); $('pH').value = num2(w * PRG.h / PRG.w); printInfo() }
+      function num2(v) { return String(+(+v).toFixed(2)) }
+      /* the biggest size of shape a (width / height) on the paper, turned to match */
+      function fillPaper(a) { var P = PAPERS[$('pPaper').value], pw = a > 1 ? P[1] : P[0], ph = a > 1 ? P[0] : P[1], w = Math.min(pw, ph * a); return [w, w / a] }
+      /* 'paper': exactly the paper, turned to suit the picture, with the photo cropped to it.
+         'photo': the whole picture (or crop) as big as the paper allows. */
+      function fitPage(mode) {
+        if (GS.photo) {
+          var a = cropAR(GS.crop || FULL), f;
+          if (mode === 'photo') f = fillPaper(a);
+          else { var P = PAPERS[$('pPaper').value]; f = a > 1 ? [P[1], P[0]] : [P[0], P[1]]; GS.crop = fitCrop(GS.crop, f[0] / f[1]); if (isFull(GS.crop)) GS.crop = null; mode = 'paper' }
+          $('pW').value = num2(f[0]); $('pH').value = num2(f[1]); GS.sizeAuto = mode; sizeChanged(false); return
+        }
         if (!PRG) return;
-        var P = PAPERS[$('pPaper').value], a = PRG.w / PRG.h, m = .4, land = a > 1, pw = land ? P[1] : P[0], ph = land ? P[0] : P[1];
-        setPrintW(Math.min(pw - 2 * m, (ph - 2 * m) * a))
+        setPrintW(fillPaper(PRG.w / PRG.h)[0])
       }
       function renderForPrint() {
         if (!ensurePRG()) { say('Upload a photo first.'); return null }
@@ -3159,9 +3357,157 @@
         closeMore(); if (!ensurePRG()) return say('Upload a photo first.');
         saveAs(baseName() + '-color-key.png', PNG, function () { return pngOf(keyCanvas()) })
       };
-      $('pPaper').onchange = printInfo; $('pFit').onclick = fitPage; $('pGo').onclick = doPrint; $('pNum').onchange = printInfo; $('pLine').oninput = printInfo;
-      $('pW').oninput = function () { if (PRG) $('pH').value = ((+this.value || 0) * PRG.h / PRG.w).toFixed(2); printInfo() };
-      $('pH').oninput = function () { if (PRG) $('pW').value = ((+this.value || 0) * PRG.w / PRG.h).toFixed(2); printInfo() };
+      $('pPaper').onchange = function () { if (GS.photo && GS.sizeAuto) fitPage(GS.sizeAuto); else { printInfo(); if (GS.photo) { GS.params = genParams(); GS.draftDirty = true; touchProject() } } };
+      $('pFit').onclick = function () { fitPage('paper') }; $('pGo').onclick = doPrint; $('pNum').onchange = function () { GS.params = genParams(); GS.draftDirty = true; touchProject(); if (GS.res) drawGenTpl(); printInfo(); genApplied() }; /* shows or hides the numbers everywhere; regions stay the same */ $('pLine').oninput = printInfo;
+      /* with a photo, width and height are both free: the photo is cropped to that shape.
+         Without one (printing the Painting tab's painting), they keep the painting's shape. */
+      $('pW').oninput = function () { if (GS.photo) { GS.sizeAuto = false; if (GS.lock) $('pH').value = num2((+this.value || 0) / cropAR(GS.crop || FULL)); return sizeChanged(!GS.lock) } if (PRG) $('pH').value = num2((+this.value || 0) * PRG.h / PRG.w); printInfo() };
+      $('pH').oninput = function () { if (GS.photo) { GS.sizeAuto = false; if (GS.lock) $('pW').value = num2((+this.value || 0) * cropAR(GS.crop || FULL)); return sizeChanged(!GS.lock) } if (PRG) $('pW').value = num2((+this.value || 0) * PRG.w / PRG.h); printInfo() };
+
+      /* ---- size & crop ----
+         GS.crop is the part of the photo used, as fractions of the photo ({x, y, w, h}); null is the whole photo.
+         Its shape always matches the painting's width x height. */
+      var FULL = { x: 0, y: 0, w: 1, h: 1 }, CR = null;
+      /* the chain between width and height: linked keeps the picture's shape, unlinked crops to the typed shape */
+      function lockUI() { var b = $('pLock'); b.classList.toggle('on', GS.lock); b.setAttribute('aria-pressed', GS.lock); b.querySelector('use').setAttribute('href', GS.lock ? '#i-link' : '#i-unlink'); b.title = GS.lock ? 'Linked: changing one side changes the other to keep the shape. Click to set width and height separately.' : 'Not linked: width and height are set separately and the photo is cropped to fit. Click to link them.' }
+      $('pLock').onclick = function () { GS.lock = !GS.lock; lockUI(); GS.params = genParams(); GS.draftDirty = true; touchProject() };
+      $('gCropReset').onclick = function () { GS.crop = null; fitPage('photo') }; /* back to the whole photo, as when it was added */
+      function photoAR() { return GS.photo.naturalWidth / GS.photo.naturalHeight }
+      function cropAR(c) { return c.w / c.h * photoAR() }
+      function isFull(c) { return !c || (c.w > .999 && c.h > .999) }
+      function cropMax(a) { var q = a / photoAR(); return q <= 1 ? { w: q, h: 1 } : { w: 1, h: 1 / q } }
+      /* reshape crop c to shape a, keeping its centre and how far it is zoomed in */
+      function fitCrop(c, a) {
+        c = c || FULL; var z = Math.min(1, c.w / cropMax(cropAR(c)).w), m = cropMax(a), w = m.w * z, h = m.h * z, cx = c.x + c.w / 2, cy = c.y + c.h / 2;
+        return { x: Math.min(Math.max(cx - w / 2, 0), 1 - w), y: Math.min(Math.max(cy - h / 2, 0), 1 - h), w: w, h: h }
+      }
+      /* fill in a missing size (older projects) and keep the crop in step with the size */
+      function ensureSize() {
+        var w = +$('pW').value, h = +$('pH').value;
+        if (!(w > 0)) { var f = fillPaper(cropAR(GS.crop || FULL)); $('pW').value = num2(f[0]); $('pH').value = num2(f[1]); GS.sizeAuto = 'photo'; return }
+        if (!(h > 0)) { $('pH').value = num2(w / cropAR(GS.crop || FULL)); return }
+        if (Math.abs(cropAR(GS.crop || FULL) - w / h) > .002 * (w / h)) { GS.crop = fitCrop(GS.crop, w / h); if (isFull(GS.crop)) GS.crop = null }
+      }
+      function sizeChanged(reshape) {
+        var w = +$('pW').value, h = +$('pH').value;
+        printInfo(); if (!(w >= 1 && h >= 1)) return;
+        if (reshape) { GS.crop = fitCrop(GS.crop, w / h); if (isFull(GS.crop)) GS.crop = null }
+        scheduleGen()
+      }
+      var cropCache = {};
+      function cropSource() {
+        var im = GS.photo, c = GS.crop; if (isFull(c)) return im;
+        var k = JSON.stringify(c); if (cropCache.im === im && cropCache.k === k) return cropCache.cv;
+        var W0 = im.naturalWidth, H0 = im.naturalHeight, cv2 = document.createElement('canvas');
+        cv2.width = Math.max(2, Math.round(c.w * W0)); cv2.height = Math.max(2, Math.round(c.h * H0));
+        var g = cv2.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, c.x * W0, c.y * H0, c.w * W0, c.h * H0, 0, 0, cv2.width, cv2.height);
+        cv2.naturalWidth = cv2.width; cv2.naturalHeight = cv2.height; /* generate() reads these, like an image's */
+        cropCache = { im: im, k: k, cv: cv2 }; return cv2
+      }
+      function photoUI() {
+        var has = !!GS.photo; $('gPhotoAct').hidden = !has;
+        var ci = $('gCropInfo'), w = +$('pW').value, h = +$('pH').value; ci.hidden = !has || isFull(GS.crop);
+        if (!ci.hidden) $('gCropTxt').textContent = 'Cropped to ' + num2(w) + ' × ' + num2(h) + ' in ·'
+      }
+      $('gClear').onclick = function () {
+        ask('Clear this photo? Its template preview is removed. The Painting tab keeps its painting.', 'Yes, clear photo', function () {
+          clearTimeout(GS.timer); if (CR) cropClose(); GS.photo = null; GS.photoURL = ''; GS.name = ''; GS.res = null; GS.crop = null; GS.sizeAuto = 'photo'; GS.fitted = false;
+          $('gFile').value = ''; $('gName').textContent = 'Upload photo'; GS.params = genParams(); GS.draftDirty = true;
+          drawGenPreview(); refreshPrint(); touchProject()
+        })
+      };
+      /* ---- crop editor: the whole photo with a frame over it, inside the preview ---- */
+      function cropLayout() {
+        var vp = $('gvp'), im = GS.photo, ci = $('cImg'), bar = $('gCrop').querySelector('.cbar').offsetHeight + 24, d = devicePixelRatio || 1;
+        var aw = vp.clientWidth - 48, ah = vp.clientHeight - 48 - bar, s = Math.max(.01, Math.min(aw / im.naturalWidth, ah / im.naturalHeight));
+        CR.s = s; CR.dw = im.naturalWidth * s; CR.dh = im.naturalHeight * s; CR.ox = (vp.clientWidth - CR.dw) / 2; CR.oy = 24 + (ah - CR.dh) / 2;
+        ci.width = Math.round(CR.dw * d); ci.height = Math.round(CR.dh * d); ci.style.width = CR.dw + 'px'; ci.style.height = CR.dh + 'px'; ci.style.left = CR.ox + 'px'; ci.style.top = CR.oy + 'px';
+        var g = ci.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, ci.width, ci.height); cropBox()
+      }
+      function cropBox() { var b = $('cBox').style, c = CR.c; b.left = CR.ox + c.x * CR.dw + 'px'; b.top = CR.oy + c.y * CR.dh + 'px'; b.width = c.w * CR.dw + 'px'; b.height = c.h * CR.dh + 'px' }
+      function cropOpen() {
+        if (!GS.photo) return; ensureSize();
+        var w = +$('pW').value || 8, h = +$('pH').value || 10;
+        CR = { c: Object.assign({}, GS.crop || FULL), w: w, h: h, free: false }; $('cAsp').value = 'size';
+        if (curTab !== 'gen') setTab('gen'); $('gCrop').hidden = false; cropLayout(); paintAccents(); drawRulers()
+      }
+      function cropClose() { CR = null; $('gCrop').hidden = true; drawRulers() }
+      $('gCropB').onclick = cropOpen;
+      $('cNo').onclick = cropClose;
+      $('cAsp').onchange = function () { CR.free = this.value === 'free'; if (!CR.free) { CR.c = fitCrop(CR.c, CR.w / CR.h); cropBox() } };
+      $('cRot').onclick = function () { var t = CR.w; CR.w = CR.h; CR.h = t; CR.free = false; $('cAsp').value = 'size'; CR.c = fitCrop(CR.c, CR.w / CR.h); cropBox() };
+      $('cAll').onclick = function () { CR.c = Object.assign({}, FULL); CR.free = true; $('cAsp').value = 'free'; cropBox() };
+      $('cOk').onclick = function () {
+        var c = CR.c, a = cropAR(c), w = CR.w, h = CR.h;
+        if (CR.free) { if (GS.sizeAuto) { var f = fillPaper(a); w = f[0]; h = f[1]; GS.sizeAuto = 'photo' } else h = w / a } /* the size follows the frame's new shape */
+        $('pW').value = num2(w); $('pH').value = num2(h); GS.crop = isFull(c) ? null : c;
+        cropClose(); GS.fitted = false; sizeChanged(false)
+      };
+      addEventListener('keydown', function (e) { if (CR && e.key === 'Escape') cropClose() });
+      $('gCrop').addEventListener('wheel', function (e) {
+        e.preventDefault(); e.stopPropagation(); if (!CR || e.target.closest('.cbar')) return;
+        var c = CR.c, r0 = $('gCrop').getBoundingClientRect(), ux = (e.clientX - r0.left - CR.ox) / CR.dw, uy = (e.clientY - r0.top - CR.oy) / CR.dh;
+        var f = e.deltaY < 0 ? 1 / 1.15 : 1.15; f = Math.min(f, 1 / c.w, 1 / c.h); f = Math.max(f, .04 / c.w, .04 / c.h);
+        var w = c.w * f, h = c.h * f; /* the point under the cursor stays where it is in the frame */
+        CR.c = { x: Math.min(Math.max(ux - (ux - c.x) * f, 0), 1 - w), y: Math.min(Math.max(uy - (uy - c.y) * f, 0), 1 - h), w: w, h: h }; cropBox()
+      }, { passive: false });
+      (function () {
+        var box = $('cBox'), op = null;
+        box.onpointerdown = function (e) {
+          e.preventDefault(); e.stopPropagation(); try { box.setPointerCapture(e.pointerId) } catch (x) { }
+          var c = CR.c; op = { h: e.target.dataset && e.target.dataset.h, x0: e.clientX, y0: e.clientY, c: Object.assign({}, c) };
+          if (op.h) { op.ax = op.h[1] === 'e' ? c.x : c.x + c.w; op.ay = op.h[0] === 's' ? c.y : c.y + c.h } /* the corner that stays put */
+        };
+        box.onpointermove = function (e) {
+          if (!op) return; var c0 = op.c, dx = (e.clientX - op.x0) / CR.dw, dy = (e.clientY - op.y0) / CR.dh;
+          if (!op.h) { CR.c = { x: Math.min(Math.max(c0.x + dx, 0), 1 - c0.w), y: Math.min(Math.max(c0.y + dy, 0), 1 - c0.h), w: c0.w, h: c0.h }; return cropBox() }
+          var east = op.h[1] === 'e', south = op.h[0] === 's', px = (east ? c0.x + c0.w : c0.x) + dx, py = (south ? c0.y + c0.h : c0.y) + dy;
+          var aw = east ? 1 - op.ax : op.ax, ah = south ? 1 - op.ay : op.ay, w = Math.min(aw, Math.abs(px - op.ax)), h = Math.min(ah, Math.abs(py - op.ay)), mn = .04;
+          if (east ? px < op.ax : px > op.ax) w = 0; if (south ? py < op.ay : py > op.ay) h = 0;
+          if (!CR.free) { var q = CR.w / CR.h / photoAR(); w = Math.max(w, h * q, mn); h = w / q; var f = Math.min(1, aw / w, ah / h); w *= f; h *= f }
+          else { w = Math.max(w, mn); h = Math.max(h, mn) }
+          CR.c = { x: east ? op.ax : op.ax - w, y: south ? op.ay : op.ay - h, w: w, h: h }; cropBox()
+        };
+        box.onpointerup = box.onpointercancel = function () { op = null }
+      })();
+      /* ---- inch rulers along the preview, at the painting's printed size ---- */
+      function rulersOn() { return $('gRulOn').checked }
+      try { $('gRulOn').checked = localStorage.getItem('pigment:rulers') !== 'off' } catch (e) { }
+      $('gRulOn').onchange = function () { try { localStorage.setItem('pigment:rulers', this.checked ? 'on' : 'off') } catch (e) { } if (gz.fit) gFit(); else drawRulers() };
+      function drawRulers() {
+        var c = $('gRul'), vp = $('gvp'), d = devicePixelRatio || 1, W2 = vp.clientWidth, H2 = vp.clientHeight;
+        if (c.width !== Math.round(W2 * d) || c.height !== Math.round(H2 * d)) { c.width = Math.round(W2 * d); c.height = Math.round(H2 * d); c.style.width = W2 + 'px'; c.style.height = H2 + 'px' }
+        var g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W2, H2);
+        var R = GS.res; if (!R || CR || !rulersOn() || curTab !== 'gen') return;
+        var wIn = R.p.w || R.p.pw, hIn = wIn * R.h / R.w, sw = R.w * gz.s, sh = R.h * gz.s, ppi = sw / wIn;
+        var cs = getComputedStyle(document.documentElement), ink = cs.getPropertyValue('--mute').trim() || '#999', bg = cs.getPropertyValue('--canvas').trim() || '#000';
+        var minor = ppi / 8 >= 5 ? 8 : ppi / 4 >= 5 ? 4 : ppi / 2 >= 5 ? 2 : 1, every = [1, 2, 5, 10, 20].filter(function (n) { return n * ppi >= 30 })[0] || 50;
+        g.lineWidth = 1;
+        function axis(len, inch, along, off, horiz) {
+          /* along: where inch 0 is on screen; off: the ruler's line, kept on screen when zoomed in */
+          g.font = '10px system-ui, sans-serif'; g.globalAlpha = 1; g.fillStyle = bg;
+          if (horiz) { if (off <= 21) g.fillRect(0, 0, W2, 22) } else if (off <= 51) g.fillRect(0, 0, 52, H2);
+          g.strokeStyle = ink; g.fillStyle = ink; g.globalAlpha = .9; g.beginPath();
+          if (horiz) { g.moveTo(along, off + .5); g.lineTo(along + len, off + .5) } else { g.moveTo(off + .5, along); g.lineTo(off + .5, along + len) }
+          var n = Math.floor(inch * minor + 1e-6);
+          for (var i = 0; i <= n; i++) {
+            var t = i / minor, p = Math.round(along + t * ppi) + .5, maj = i % minor === 0, half = minor >= 2 && i % (minor / 2) === 0, L = maj ? 7 : half ? 5 : 3;
+            if (p < -2 || p > (horiz ? W2 : H2) + 2) continue;
+            if (horiz) { g.moveTo(p, off); g.lineTo(p, off - L) } else { g.moveTo(off, p); g.lineTo(off - L, p) }
+          }
+          var e = Math.round(along + inch * ppi) + .5; if (horiz) { g.moveTo(e, off); g.lineTo(e, off - 9) } else { g.moveTo(off, e); g.lineTo(off - 9, e) }
+          g.stroke();
+          var endTxt = num2(inch) + ' in', endW = g.measureText(endTxt).width + 6;
+          for (var k = 0; k < inch; k += every) {
+            var q = along + k * ppi; if (Math.abs(e - q) < (horiz ? endW / 2 + 12 : 14)) continue;
+            if (horiz) { g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(String(k), q, off - 8) } else { g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(String(k), off - 10, q) }
+          }
+          g.globalAlpha = 1; g.font = '600 10px system-ui, sans-serif';
+          if (horiz) { g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(endTxt, e, off - 10) } else { g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(endTxt, off - 11, e) }
+        }
+        axis(sw, wIn, gz.x, Math.max(gz.y - 6, 21), true);
+        axis(sh, hIn, gz.y, Math.max(gz.x - 6, 51), false)
+      }
 
       /* Options → Restore Defaults (the import settings are gone) */
       var resetOpt = function () { $('kmax').value = 3; $('unit').value = 'pct'; clusters.forEach(function (c) { c.rec = null }); if (clusters.length) { build(); render(); mixAll() } };
@@ -3218,7 +3564,77 @@
         if (t) { var n = PAINTS[+t.dataset.i][0]; if (ownSet.has(n)) ownSet.delete(n); else ownSet.add(n); touched() }
       };
       $('pReset').onclick = function () { ownSet = new Set(OWNED_DEFAULT); touched() };
+      $('pNone').onclick = function () { ownSet = new Set(); touched() };
       $('pCustBtn').onclick = function () { $('pcf').hidden = !$('pcf').hidden };
+      /* ---------- paints to get: greedily pick unowned paints that most improve the colors the owned ones mix poorly ---------- */
+      var CART = [], cartGen = 0, NEED = 5; /* ΔE of 5 or more is a "moderate" match or worse */
+      function mixDe(t, idx) {
+        var k = idx.length, cs = comps(k, 12), best = 1e9, bde = 99;
+        for (var b = 0; b < cs.length; b++) {
+          var pp = cs[b], Wt = 0, s0 = 0, s1 = 0, s2 = 0, ps = 0;
+          for (var j = 0; j < k; j++) { var pi = idx[j], w = pp[j] * PS[pi], K = PK[pi]; Wt += w; s0 += w * K[0]; s1 += w * K[1]; s2 += w * K[2]; ps += pp[j] }
+          var L = lab(kr(s0 / Wt), kr(s1 / Wt), kr(s2 / Wt)), de = Math.hypot(L[0] - t[0], L[1] - t[1], L[2] - t[2]), sc = de + 1.5 * (k - 1) + .05 * ps;
+          if (sc < best) { best = sc; bde = de }
+        }
+        return bde
+      }
+      function cartCompute() {
+        var g = ++cartGen, k = +$('kmax').value;
+        var cols = clusters.filter(function (c) { return c.count > 0 }).map(function (c) { return { c: c, t: lab.apply(null, lin(c.hex)), de: c.rec && OWN.length ? c.rec.de : 99, idx: c.rec && OWN.length ? c.rec.idx.slice() : [], help: null } });
+        if (!cols.some(function (x) { return x.de >= NEED })) return cartShow([]);
+        var V = OWN.slice(), picks = [], cand = PAINTS.map(function (q, i) { return i }).filter(function (i) { return !ownSet.has(PAINTS[i][0]) });
+        (function round() {
+          if (g !== cartGen) return;
+          var need = cols.filter(function (x) { return x.de >= NEED }); if (!need.length || picks.length >= 6 || !cand.length) return cartShow(picks);
+          var best = null, ci = 0;
+          (function next() {
+            if (g !== cartGen) return;
+            var t0 = performance.now();
+            while (ci < cand.length && performance.now() - t0 < 12) {
+              var p = cand[ci++], gain = 0, res = [];
+              need.forEach(function (x) {
+                var d = mixDe(x.t, [p]), bi = [p], q, a, b;
+                if (k >= 2) for (q = 0; q < V.length; q++) { var d2 = mixDe(x.t, [p, V[q]]); if (d2 < d) { d = d2; bi = [p, V[q]] } }
+                if (k >= 3) for (a = 0; a < x.idx.length; a++) for (b = a + 1; b < x.idx.length; b++) { var d3 = mixDe(x.t, [p, x.idx[a], x.idx[b]]); if (d3 < d) { d = d3; bi = [p, x.idx[a], x.idx[b]] } }
+                var gn = Math.max(0, x.de - Math.max(d, 2)); if (gn > 0) { gain += gn; res.push([x, d, bi]) }
+              });
+              if (gain > 3 && (!best || gain > best.gain)) best = { p: p, gain: gain, res: res }
+            }
+            if (ci < cand.length) return setTimeout(next, 0);
+            if (!best) return cartShow(picks);
+            var helped = [];
+            best.res.forEach(function (r) { var x = r[0]; if (r[1] < x.de) { helped.push({ num: x.c.num, from: x.de, to: r[1] }); x.de = r[1]; x.idx = r[2] } });
+            picks.push({ i: best.p, helped: helped }); V.push(best.p); cand.splice(cand.indexOf(best.p), 1);
+            setTimeout(round, 0)
+          })()
+        })()
+      }
+      function cartShow(picks) {
+        CART = picks; $('cartB').hidden = !picks.length; $('cartN').textContent = picks.length || '';
+        if (!$('cartD').hidden) cartRender(); paintAccents()
+      }
+      function cartRender() {
+        $('cartL').innerHTML = CART.map(function (c, n) {
+          var p = PAINTS[c.i], nums = c.helped.map(function (h) { return h.num ? '#' + h.num : '' }).filter(Boolean);
+          return '<div class="ci"><span class="sw3" style="background:' + esc(p[1]) + '"></span><span class="cn"><b>' + esc(p[0]) + '</b><span>' + esc(p[3]) + (nums.length ? ' · helps ' + nums.slice(0, 8).join(', ') + (nums.length > 8 ? '…' : '') : '') + '</span></span><button class="sm" data-own="' + n + '" title="Add to My Paints">✓ Got it</button></div>'
+        }).join('') || '<div class="pnone">Your paints cover every color well.</div>'
+      }
+      function cartOwn(list) { list.forEach(function (c) { ownSet.add(PAINTS[c.i][0]) }); savePaints(); rebuildPaints(); paintLabel(); clusters.forEach(function (c) { c.rec = null }); if (clusters.length) { build(); render(); mixAll() } }
+      $('cartB').onclick = function () { cartRender(); $('cartD').hidden = false };
+      $('cartX').onclick = function () { $('cartD').hidden = true };
+      $('cartD').onmousedown = function (e) { if (e.target === this) this.hidden = true };
+      $('cartL').onclick = function (e) { var b = e.target.closest('[data-own]'); if (!b) return; cartOwn([CART[+b.dataset.own]]); b.disabled = true; b.textContent = '✓ Added' };
+      $('cartAll').onclick = function () { cartOwn(CART); $('cartD').hidden = true; say('Added ' + CART.length + ' paints to My Paints.') };
+      $('cartCopy').onclick = function () {
+        var txt = CART.map(function (c) { return PAINTS[c.i][0] }).join('\n');
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { say('Copied the list.') }, function () { say(txt.replace(/\n/g, ', ')) })
+      };
+      /* full-screen colour, to hold a dab of paint against */
+      function swShow(hex) { $('swx').style.background = hex; $('swHex').textContent = hex.toUpperCase(); $('swPick').value = hex }
+      $('pcBig').onclick = function () { swShow($('pcHex').value); $('swx').hidden = false; $('swX').focus() };
+      $('swPick').oninput = function () { swShow(this.value); $('pcHex').value = this.value };
+      $('swX').onclick = function () { $('swx').hidden = true };
+      addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('swx').hidden) { e.stopImmediatePropagation(); $('swx').hidden = true } }, true);
       $('pAdd').onclick = function () {
         var nm = $('pcName').value.trim(), hx = $('pcHex').value.toUpperCase(), st = Math.max(.1, Math.min(8, +$('pcStr').value || 1));
         if (!nm) { $('pcMsg').textContent = 'Give the paint a name.'; return }
@@ -3272,7 +3688,7 @@
          window resizes, sidebar collapse/resize */
       function watchSize(el, fn) { var lw = el.clientWidth, lh = el.clientHeight; new ResizeObserver(function () { var w = el.clientWidth, h = el.clientHeight; if (w && h && (w !== lw || h !== lh)) { fn(w - lw, h - lh, lw && lh); lw = w; lh = h } }).observe(el) }
       watchSize(view, function (dw, dh, had) { if (curTab !== 'paint' || !W) return; if (pFitted || !had || scale < .01) resetView(); else { tx += dw / 2; ty += dh / 2; applyT() } });
-      watchSize($('gvp'), function (dw, dh, had) { if (curTab !== 'gen' || !GS.res) return; if (gz.fit || !had) gFit(); else { gz.x += dw / 2; gz.y += dh / 2; gApply() } });
+      watchSize($('gvp'), function (dw, dh, had) { if (curTab !== 'gen') return; if (CR) cropLayout(); if (!GS.res) return; if (gz.fit || !had) gFit(); else { gz.x += dw / 2; gz.y += dh / 2; gApply() } });
       /* type a number to jump to that color */
       var typed = '', tt = null;
       addEventListener('keydown', function (e) {
@@ -3313,23 +3729,30 @@
         dark: ['#e27a9e', '#e3956f', '#d4b35e', '#7fbf8c', '#62b2c4', '#7d92e6', '#a689d9'],
         light: ['#c24f7a', '#c06a3c', '#9c7d24', '#3c8f55', '#2b8597', '#4d64c4', '#7a57bd']
       };
-      var ACSEL = '.split, .tabs button, .seg, .pri, .tgl, .chk, .fr, .sbh, .sbr, #prog, #scroll, .zg, .dd, .gup, .hb, #pGo, #dyes, #pAdd, .pft, .optp, #theme';
+      var ACSEL = '#tourC, .tsteps, .lk, .lnk, .split, .tabs button, .seg, .pri, .tgl, .chk, .fr, .sbh, .sbr, #prog, #scroll, .zg, .dd, .gup, .hb, #pGo, #dyes, #pAdd, .pft, .optp, #theme';
       function hx(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)] }
       function acAt(x) {
         var st = ACS[root.dataset.theme === 'light' ? 'light' : 'dark'], n = st.length, t = ((x % ACP) + ACP) % ACP / ACP * n, i = Math.floor(t), f = t - i, a = hx(st[i % n]), b = hx(st[(i + 1) % n]);
         return 'rgb(' + a.map(function (v, k) { return Math.round(v + (b[k] - v) * f) }).join(',') + ')'
       }
-      var acT = 0;
-      function paintAccents() {
-        cancelAnimationFrame(acT); acT = requestAnimationFrame(function () {
-          var st = ACS[root.dataset.theme === 'light' ? 'light' : 'dark'], g = st.concat(st[0]).map(function (c, i) { return c + ' ' + Math.round(i * ACP / st.length) + 'px' });
-          root.style.setProperty('--rb', 'repeating-linear-gradient(90deg,' + g.join(',') + ')');
-          document.querySelectorAll(ACSEL).forEach(function (el) {
-            if (el.parentElement && el.parentElement.closest('.split')) { el.style.removeProperty('--ac'); return } /* a split button is one colour */
-            var r = el.getBoundingClientRect(); if (!r.width) return; /* hidden (other workspace): done when it shows */
-            el.style.setProperty('--ac', acAt(r.left + r.width / 2))
-          })
-        })
+      var acT = 0, sliding = 0;
+      function paintAccents() { cancelAnimationFrame(acT); acT = requestAnimationFrame(paintNow) }
+      /* Colours always come from where things sit with the sidebar OPEN, so opening or closing it never
+         recolours anything: while it is closed, the open layout is put back for a moment (no transition) to measure. */
+      function paintNow() {
+        cancelAnimationFrame(acT); if (sliding) return; /* the slide's end repaints */
+        var st = ACS[root.dataset.theme === 'light' ? 'light' : 'dark'], g = st.concat(st[0]).map(function (c, i) { return c + ' ' + Math.round(i * ACP / st.length) + 'px' });
+        root.style.setProperty('--rb', 'repeating-linear-gradient(90deg,' + g.join(',') + ')');
+        var b = document.body, shut = b.classList.contains('sbc') && !matchMedia('(max-width: 760px)').matches, set = [];
+        if (shut) { b.classList.add('notr'); b.classList.remove('sbc'); void b.offsetWidth }
+        document.querySelectorAll(ACSEL).forEach(function (el) {
+          if (el.parentElement && el.parentElement.closest('.split')) { set.push([el, '']); return } /* a split button is one colour */
+          var r = el.getBoundingClientRect(); if (!r.width) return; /* hidden (other workspace): done when it shows */
+          set.push([el, acAt(r.left + r.width / 2)])
+        });
+        if (shut) { b.classList.add('sbc'); void b.offsetWidth; b.classList.remove('notr') }
+        set.forEach(function (e) { if (e[1]) e[0].style.setProperty('--ac', e[1]); else e[0].style.removeProperty('--ac') });
+        drawRulers()
       }
       addEventListener('resize', paintAccents);
       document.addEventListener('toggle', function (e) { if (e.target.matches && e.target.matches('details')) paintAccents() }, true);
@@ -3338,14 +3761,17 @@
         var KEY = 'pigment:sidebar', st = { w: 320, hide: false }, rs = document.documentElement.style, narrow = matchMedia('(max-width: 760px)');
         try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) st = { w: +v.w || 320, hide: !!v.hide } } catch (e) { }
         var put = function () { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
-        var apply = function () {
-          rs.setProperty('--sbw', Math.round(st.w) + 'px'); document.body.classList.toggle('sbc', st.hide);
+        var apply = function (slide) {
+          var b = document.body; rs.setProperty('--sbw', Math.round(st.w) + 'px');
+          if (slide) { clearTimeout(sliding); sliding = setTimeout(function () { sliding = 0; paintAccents() }, 400) } /* colours stay put while it slides */
+          b.classList.toggle('sbc', st.hide);
           document.querySelectorAll('.sbt').forEach(function (b) { b.classList.toggle('on', !st.hide); b.setAttribute('aria-pressed', !st.hide) });
-          paintAccents(); setTimeout(paintAccents, 260) /* again once the slide has finished */
+          if (!slide) paintAccents()
         };
+        document.querySelectorAll('.ws').forEach(function (w) { w.addEventListener('transitionend', function (e) { if (e.target === w) { clearTimeout(sliding); sliding = 0; paintAccents() } }) }); /* settle check once a slide ends */
         if (narrow.matches) st.hide = true; /* small screens start with the canvas, the sidebar slides over it */
         apply();
-        document.querySelectorAll('.sbt').forEach(function (b) { b.onclick = function () { st.hide = !st.hide; apply(); put() } });
+        document.querySelectorAll('.sbt').forEach(function (b) { b.onclick = function () { st.hide = !st.hide; apply(true); put() } });
         document.querySelectorAll('.sbr').forEach(function (h) {
           h.onpointerdown = function (e) {
             e.preventDefault(); h.setPointerCapture(e.pointerId); document.body.classList.add('rsz');
@@ -3362,6 +3788,75 @@
         var tb = ws.querySelector('.ctb'); new ResizeObserver(function () { if (tb.offsetHeight) ws.style.setProperty('--tbh', tb.offsetHeight + 'px') }).observe(tb)
       });
       $('ver').textContent = 'Pigment ' + APP_VERSION;
+      /* ---------- guide: materials, the process, then a tour of the app ---------- */
+      (function () {
+        var MATS = [['🖼️', 'Canvas', 'in your painting size'], ['🪧', 'Tabletop easel', ''], ['🎨', 'Acrylic paints', 'the ones in My Paints'], ['🖌️', 'Brushes', 'fine detail rounds and a few flats'],
+          ['📄', 'Graphite transfer paper', ''], ['🖨️', 'Printer and paper', 'for the template'], ['📌', "Painter's tape", ''], ['✏️', 'Pen or pencil', 'for tracing'],
+          ['🥢', 'Mixing tools', 'toothpicks or a palette knife'], ['🍽️', 'Palette', 'or a paper plate'], ['🥛', 'Water cup and paper towels', ''], ['🧴', 'Acrylic spray sealer', 'matte or gloss']];
+        var STEPS = [['Generate', 'Add a photo, choose its size and detail, then press Use in Painting tab.'],
+          ['Print', 'Print the template at 100% scale.'],
+          ['Trace', 'Tape graphite paper (dark side down) onto the canvas, tape the template over it, and trace every line. Tracing the numbers is optional: they help, but can show through light paints unless you erase them first.'],
+          ['Paint', 'Remove both papers. Mix each color from its recipe in the Painting tab and tick it off as you go.'],
+          ['Seal', 'Let it dry 24 hours, then spray acrylic sealer: 3 light coats, 20 minutes apart.'],
+          ['Done', 'Hang it up and enjoy it.']];
+        var T = [
+          { t: '👋 Welcome to Pigment', b: '<p>Pigment turns a photo into a paint-by-number canvas: a printable template, paint recipes from the paints you own, and a checklist as you paint.</p><p>This short guide covers what you need, how the process works, and a quick tour of the app.</p>', wide: 1 },
+          { t: '🧰 What you\'ll need', b: '<div class="tmat">' + MATS.map(function (m) { return '<div><i>' + m[0] + '</i><span>' + m[1] + (m[2] ? ' <small>' + m[2] + '</small>' : '') + '</span></div>' }).join('') + '</div>', wide: 1 },
+          { t: '🗺️ How it works', b: '<ol class="tsteps">' + STEPS.map(function (s) { return '<li><b>' + s[0] + '</b><span>' + s[1] + '</span></li>' }).join('') + '</ol>', wide: 1 },
+          { sel: '.tabs', tab: 'gen', t: 'Two workspaces', b: '<b>Generating</b> turns a photo into a template. <b>Painting</b> gives you each color\'s paint mix and tracks your progress.' },
+          { sel: '#genview .gsc > .sx:first-child', tab: 'gen', t: '📷 Photo', b: 'Add your photo here. <b>Crop</b> chooses which part of it to use.' },
+          { sel: '#sxSize', tab: 'gen', t: '📐 Size', b: 'Pick your paper and the painting\'s size. With 🔗 linked, the picture keeps its shape. Unlink it to type your canvas size, such as 8 × 10. <b>Fill the paper</b> uses the whole sheet.' },
+          { sel: '#genview .gsc > .sx:nth-child(3)', tab: 'gen', t: '🎚️ Settings', b: '<b>Detail</b> presets, how many <b>Colors</b>, and <b>Narrowest</b>: the thinnest region, so match it to your smallest brush. Hover any ⓘ for more.' },
+          { sel: '#gSeg', tab: 'gen', t: '👀 Preview', b: 'Switch between the original photo, the painted result and the numbered template. The rulers show the printed size in inches. Scroll to zoom and drag to pan.' },
+          { sel: '.appbar .abl', tab: 'gen', t: '📊 At a glance', b: 'Colors, regions, any regions too small to number, and a difficulty score out of 100.' },
+          { sel: '#sxPrt .split', tab: 'gen', t: '🖨️ Print', b: 'Print the template, or use ▾ to save it, the painted preview or a color key as an image.' },
+          { sel: '#gUse', tab: 'gen', t: '➡️ Use in Painting tab', b: 'Sends the template to the Painting tab, where you get paint mixes and a checklist.' },
+          { sel: '#sxCol', tab: 'paint', t: '🎨 Colors', b: 'Every color with its number and paint mix. Tick it when it\'s painted, click it to highlight it on the canvas, and use ⤢ to show it full screen.' },
+          { sel: '#sxCol .sbha', tab: 'paint', t: '🧺 Your paints', b: 'Choose the paints you own; mixes only use these. If some colors can\'t be matched well, a 🛒 cart appears with the paints worth getting.' },
+          { sel: '#opts', tab: 'paint', t: '⚙️ Options', b: 'Highlight style, and how many paints each mix may use.' },
+          { sel: 'header .rt', t: '💾 Your project', b: '<b>New</b> starts over, <b>Load</b> opens a saved project, and <b>Save</b> stores one as a file. Your work also autosaves in this browser.' },
+          { sel: '#mHelp', t: '❔ Help', b: 'Open this guide any time. Happy painting!' }
+        ];
+        var i = 0, el = null;
+        function vis(e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 }
+        function place() {
+          var s = T[i], C = $('tourC'), H = $('tourH'), W2 = innerWidth, H2 = innerHeight;
+          C.classList.toggle('wide', !!s.wide);
+          if (!el || !vis(el)) { $('tour').classList.add('nohole'); C.style.left = Math.max(12, (W2 - C.offsetWidth) / 2) + 'px'; C.style.top = Math.max(12, (H2 - C.offsetHeight) / 2) + 'px'; return }
+          $('tour').classList.remove('nohole');
+          var r = el.getBoundingClientRect(), pd = 6, cw = C.offsetWidth, ch = C.offsetHeight, x, y;
+          H.style.left = r.left - pd + 'px'; H.style.top = r.top - pd + 'px'; H.style.width = r.width + pd * 2 + 'px'; H.style.height = r.height + pd * 2 + 'px';
+          if (r.right + 18 + cw < W2) { x = r.right + 18; y = r.top }
+          else if (r.bottom + 18 + ch < H2) { x = r.left; y = r.bottom + 18 }
+          else if (r.top - 18 - ch > 0) { x = r.left; y = r.top - 18 - ch }
+          else if (r.left - 18 - cw > 0) { x = r.left - 18 - cw; y = r.top }
+          else { x = (W2 - cw) / 2; y = H2 - ch - 12 }
+          C.style.left = Math.min(Math.max(12, x), W2 - cw - 12) + 'px'; C.style.top = Math.min(Math.max(12, y), H2 - ch - 12) + 'px'
+        }
+        function go(n) {
+          i = Math.max(0, Math.min(T.length - 1, n)); var s = T[i];
+          if (s.tab && curTab !== s.tab) setTab(s.tab);
+          $('tourT').textContent = s.t; $('tourB').innerHTML = s.b; $('tourN').textContent = (i + 1) + ' / ' + T.length;
+          $('tourP').disabled = !i; $('tourX').textContent = i === T.length - 1 ? 'Finish' : i ? 'Next' : 'Start';
+          el = s.sel ? document.querySelector(s.sel) : null; var wait = 0;
+          if (el && el.closest('.ws > .sb') && document.body.classList.contains('sbc')) { var b = document.querySelector((curTab === 'gen' ? '#genview' : 'main') + ' .sbt'); if (b) { b.click(); wait = 320 } }
+          if (el && el.closest('.gsc')) el.scrollIntoView({ block: 'nearest' });
+          $('tour').hidden = false; place(); paintAccents(); if (wait) setTimeout(place, wait)
+        }
+        function close() { $('tour').hidden = true; try { localStorage.setItem('pigment:tour', 'done') } catch (e) { } }
+        $('tourX').onclick = function () { if (i === T.length - 1) close(); else go(i + 1) };
+        $('tourP').onclick = function () { go(i - 1) };
+        $('tourS').onclick = close;
+        $('mHelp').onclick = function () { go(0) };
+        addEventListener('resize', function () { if (!$('tour').hidden) place() });
+        addEventListener('keydown', function (e) {
+          if ($('tour').hidden) return;
+          if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') $('tourX').click(); else if (e.key === 'ArrowLeft' && i) go(i - 1); else return;
+          e.stopImmediatePropagation(); e.preventDefault()
+        }, true);
+        var seen = null; try { seen = localStorage.getItem('pigment:tour') } catch (e) { }
+        if (!seen) setTimeout(function () { go(0) }, 700) /* first visit */
+      })();
       /* ---------- info tooltips: hover with a mouse, tap or click (and Enter/Space) anywhere ---------- */
       (function () {
         var tip = $('tip'), cur = null, pinned = false, hoverT = 0;
