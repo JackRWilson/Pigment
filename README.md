@@ -2,6 +2,8 @@
 
 Turn any photo into a paint-by-number template, print it at the exact size of your canvas, and paint it with the acrylics you already own.
 
+**[Try Pigment online](https://jackrwilson.github.io/Pigment/)**
+
 Pigment is a single HTML file that runs in your browser. There is nothing to install, no account and no server. Your photo never leaves your computer.
 
 <p align="center">
@@ -15,8 +17,8 @@ Try Pigment with `image-example.png`, or use any photo of your own.
 
 ## Getting started
 
-1. Download or clone this repository.
-2. Open `pigment.html` in a modern browser (Chrome, Edge, Firefox or Safari).
+1. Open **[Pigment online](https://jackrwilson.github.io/Pigment/)** in a modern browser (Chrome, Edge, Firefox or Safari). Or, to run it offline, download or clone this repository and open `pigment.html`.
+2. Optional: install it as an app from your browser's address bar or menu, so it opens in its own window.
 3. Click the **?** button at the top any time for the built-in guide and app tour.
 
 ## How it works
@@ -69,6 +71,7 @@ Try Pigment with `image-example.png`, or use any photo of your own.
 
 | File | What it is |
 | --- | --- |
+| `index.html` | Redirects the GitHub Pages address to `pigment.html` |
 | `pigment.html` | The whole app: styles, page and script in one file. A comment at the top maps out its sections. |
 | `assets/` | Icons, the web app manifest, and the example's painted preview and template |
 | `image-example.png` | The example image above, to try the app with |
