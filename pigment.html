@@ -3464,6 +3464,7 @@
             </label>
             <label><input type="checkbox" id="dimSel"> Dim on select</label>
             <label><input type="checkbox" id="outSel"> Outline on select</label>
+            <label title="In Progress mode, when you finish the last region of a color, select the next unfinished color"><input type="checkbox" id="autoNext" checked> Auto-select next color</label>
             <hr class="rbl">
             <div class="oph">Paint mixes</div>
             <label class="g">Paints/mix <select id="kmax">
@@ -4108,7 +4109,18 @@
         var all = true; for (var q = 0; q < R.rl.length; q++) if (R.rl[q] === L && !R.rd[q]) { all = false; break }
         clusters[L].done = all;
         var row = list.querySelector('.row[data-i="' + L + '"]'); if (row) { row.classList.toggle('done', all); row.children[0].checked = all }
-        save(); saveRegs(); render()
+        save(); saveRegs();
+        if (all && R.rd[r] && $('autoNext').checked && sel.size === 1 && sel.has(L)) { nextColor(L); return }
+        render()
+      }
+      /* the auto-select setting is remembered in this browser */
+      try { if (localStorage.getItem('pigment-autoNext') === '0') $('autoNext').checked = false } catch (e) { }
+      $('autoNext').onchange = function () { try { localStorage.setItem('pigment-autoNext', this.checked ? '1' : '0') } catch (e) { } };
+      /* after a color is finished: select the next unfinished color in list order (wrapping), if there is one */
+      function nextColor(L) {
+        var o = curOrder.length ? curOrder : clusters.map(function (c, i) { return i }), p = o.indexOf(L);
+        for (var d = 1; d < o.length; d++) { var j = o[(p + d) % o.length]; if (!clusters[j].done) { sel.clear(); sel.add(j); break } }
+        render(); var el = list.querySelector('.row.on'); if (el) el.scrollIntoView({ block: 'nearest' })
       }
       var HL = { magenta: [255, 0, 212], cyan: [0, 229, 255], lime: [118, 255, 0], none: null };
       function hlRGB() { return HL[$('hlColor').value] }
@@ -4818,7 +4830,7 @@
       var GS = { photo: null, photoURL: '', name: '', res: null, params: null, applied: '', view: 'tpl', fitted: false, timer: 0, draftDirty: false, crop: null, sizeAuto: 'photo', lock: true, tiny: null };
       var PRE = { simple: [8, 3, 6], std: [12, 2, 4.5], det: [20, 1, 2] }; /* [colors, flatten, narrowest mm] */
       var GV = { orig: 'gOrig', paint: 'gPaint', tpl: 'gTpl' };
-      var APP_VERSION = '3.9.0'; /* shown in the status bar */
+      var APP_VERSION = '3.10.0'; /* shown in the status bar */
       var FITPAD = 24; /* breathing room around a fitted image */
       var curTab = 'gen', gz = { s: 1, x: 0, y: 0, fit: true }, tpT = 0, PRG = null;
 
@@ -5661,7 +5673,7 @@
       var dlg = $('dlg');
       function ask(msg, label, yes) { $('dmsg').textContent = msg; $('dyes').textContent = label; dlg.style.display = 'grid'; $('dno').onclick = function () { dlg.style.display = 'none' }; $('dyes').onclick = function () { dlg.style.display = 'none'; yes() } }
       $('resetDisp').onclick = function () {
-        $('optPaint').checked = true; $('hlColor').value = 'magenta'; $('dimSel').checked = false; $('outSel').checked = false;
+        $('optPaint').checked = true; $('hlColor').value = 'magenta'; $('dimSel').checked = false; $('outSel').checked = false; $('autoNext').checked = true; $('autoNext').onchange();
         $('showOut').checked = true; $('showNum').checked = false; $('opts').open = false;
         resetOpt(); syncMode(); if (orig) render(); drawOverlay()
       };
