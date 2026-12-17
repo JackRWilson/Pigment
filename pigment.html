@@ -4787,11 +4787,14 @@
       }
       /* draw the printable template: black outlines on white, numbers in the roomiest spot of each region.
          o = { scale: output px per source px, pxMm: output px per mm, lineMm, numbers, minFont, maxFont (mm) } */
+      /* o.clip {x, y, w, h} (output pixels) draws only that part: one sheet of a split print.
+         The number placement is kept on o.place, so the other sheets reuse it. */
       function drawTemplate(cv2, G, nums, o) {
-        var s = o.scale, w2 = Math.round(G.w * s), h2 = Math.round(G.h * s); cv2.width = w2; cv2.height = h2;
+        var s = o.scale, cl = o.clip || { x: 0, y: 0, w: Math.round(G.w * s), h: Math.round(G.h * s) }, cx = cl.x, cy = cl.y, w2 = cl.w, h2 = cl.h; cv2.width = w2; cv2.height = h2;
         var c = cv2.getContext('2d'), im = c.createImageData(w2, h2), d = im.data, th = Math.max(1, Math.round(o.lineMm * o.pxMm)), len = Math.ceil(s) + th, off = th >> 1, k;
         d.fill(255);
         var put = function (x0, y0, ww, hh) {
+          x0 -= cx; y0 -= cy;
           var xa = Math.max(0, x0), xb = Math.min(w2, x0 + ww), ya = Math.max(0, y0), yb = Math.min(h2, y0 + hh);
           for (var yy = ya; yy < yb; yy++) for (var xx = xa; xx < xb; xx++) { var q = (yy * w2 + xx) * 4; d[q] = d[q + 1] = d[q + 2] = 0 }
         };
@@ -4803,12 +4806,14 @@
         c.putImageData(im, 0, 0);
         if (!o.numbers) return;
         c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        var P = numPlace(G, nums, s / o.pxMm, Math.max(o.lineMm, th / o.pxMm), o.maxFont);
+        var P = o.place || (o.place = numPlace(G, nums, s / o.pxMm, Math.max(o.lineMm, th / o.pxMm), o.maxFont));
         for (var r = 0; r < G.rl.length; r++) {
           var num = nums[G.rl[r]]; if (!num) continue;
           if (P.f[r] < o.minFont) continue; /* no room for a legible number: leave this region unnumbered */
-          var fpx = P.f[r] * o.pxMm; c.font = 'bold ' + fpx.toFixed(1) + 'px Arial,"Liberation Sans",sans-serif';
-          c.fillText(String(num), P.x[r] * s, P.y[r] * s + NUM_DY * fpx)
+          var fpx = P.f[r] * o.pxMm, nx = P.x[r] * s - cx, ny = P.y[r] * s - cy;
+          if (nx < -2 * fpx || ny < -fpx || nx > w2 + 2 * fpx || ny > h2 + fpx) continue; /* on another sheet */
+          c.font = 'bold ' + fpx.toFixed(1) + 'px Arial,"Liberation Sans",sans-serif';
+          c.fillText(String(num), nx, ny + NUM_DY * fpx)
         }
       }
       /* one entry point for "a painting is ready": used by Generate and by Load */
@@ -4830,7 +4835,7 @@
       var GS = { photo: null, photoURL: '', name: '', res: null, params: null, applied: '', view: 'tpl', fitted: false, timer: 0, draftDirty: false, crop: null, sizeAuto: 'photo', lock: true, tiny: null };
       var PRE = { simple: [8, 3, 6], std: [12, 2, 4.5], det: [20, 1, 2] }; /* [colors, flatten, narrowest mm] */
       var GV = { orig: 'gOrig', paint: 'gPaint', tpl: 'gTpl' };
-      var APP_VERSION = '3.10.0'; /* shown in the status bar */
+      var APP_VERSION = '3.11.0'; /* shown in the status bar */
       var FITPAD = 24; /* breathing room around a fitted image */
       var curTab = 'gen', gz = { s: 1, x: 0, y: 0, fit: true }, tpT = 0, PRG = null;
 
@@ -5130,6 +5135,19 @@
         if (w <= b[0] && h <= b[1]) return { pw: b[0], ph: b[1], land: b[0] > b[1], fits: true };
         return { pw: a[0], ph: a[1], land: a[0] > a[1], fits: false }
       }
+      /* a painting bigger than the paper prints on several sheets that butt together.
+         Each sheet keeps TILE_M in clear on every side (most printers can't ink the edge); the painting is split
+         into equal pieces, and the paper is turned whichever way needs fewer sheets. */
+      var TILE_M = .25;
+      function tilesOf(P, wIn, hIn) {
+        var best = null;
+        [[P[0], P[1]], [P[1], P[0]]].forEach(function (a) {
+          var cols = Math.max(1, Math.ceil((wIn - .011) / (a[0] - 2 * TILE_M))), rows = Math.max(1, Math.ceil((hIn - .011) / (a[1] - 2 * TILE_M)));
+          if (!best || cols * rows < best.n) best = { pw: a[0], ph: a[1], land: a[0] > a[1], cols: cols, rows: rows, n: cols * rows, cw: wIn / cols, ch: hIn / rows }
+        });
+        return best
+      }
+      function tilesTxt(T) { return T.n + ' sheets (' + T.cols + ' across × ' + T.rows + ' down, ' + (T.land ? 'landscape' : 'portrait') + ')' }
       function printSrc() {
         if (GS.res) { var R = GS.res; return { src: R, w: R.w, h: R.h, G: R.geo, lb: R.labels, nums: R.nums, pal: R.pal, painted: R.painted, pw: R.p.w || R.p.pw } }
         if (labels) {
@@ -5163,13 +5181,14 @@
         if (!GS.photo) { big.hidden = true; $('pBorder').hidden = $('pPlain').hidden = true; $('pInfo').textContent = 'Upload a photo to choose its size.'; return }
         if (!(wIn > 0 && hIn > 0)) { big.hidden = true; $('pBorder').hidden = $('pPlain').hidden = true; $('pInfo').textContent = PRG || GS.photo ? 'Enter the width and height.' : ''; return }
         var o = orient(P, wIn, hIn), edge = Math.min((o.pw - wIn) / 2, (o.ph - hIn) / 2);
+        var T = o.fits ? null : tilesOf(P, wIn, hIn);
         big.hidden = o.fits;
-        big.innerHTML = '⚠ Bigger than ' + nm + ' (' + num2(P[0]) + ' × ' + num2(P[1]) + ' in) ' + tipI('Part of it won\'t print. Choose bigger paper or a smaller size.');
+        if (T) big.innerHTML = 'Bigger than ' + nm + ': splits into ' + tilesTxt(T) + ' ' + tipI('Print template prints every sheet. Trim each sheet on its corner marks, then tape them together edge to edge, in the order printed under each one, to make the full ' + num2(wIn) + ' × ' + num2(hIn) + ' in template.');
         $('pInfo').textContent = o.fits ? '✓ Fits ' + nm + ' ' + (o.land ? 'landscape' : 'portrait') + ' · ' + Math.max(0, edge).toFixed(2) + ' in margin' : '';
         if (!mine) { $('pBorder').hidden = $('pPlain').hidden = true; return }
         /* most printers cannot ink the outer ~1/4 in: a template that reaches it needs borderless printing */
         var full = o.fits && edge < .25;
-        $('pBorder').hidden = !full; $('pPlain').hidden = full || !o.fits;
+        $('pBorder').hidden = !full; $('pPlain').hidden = full;
         printWarn()
       }
       /* the Print section: there is something to print once a photo is generated (or a painting is open) */
@@ -5202,17 +5221,48 @@
         drawTemplate(cv2, PRG.G, PRG.nums, { scale: wIn * dpi / PRG.w, pxMm: dpi / 25.4, lineMm: +$('pLine').value || .25, numbers: $('pNum').checked, minFont: NUM_MIN, maxFont: NUM_MAX });
         return { cv: cv2, wIn: wIn, hIn: hIn, dpi: dpi }
       }
+      /* a painting bigger than the paper: one page per sheet, each with corner trim marks and its place in the grid */
+      function printTiles(wIn, hIn, T) {
+        var dpi = Math.min(+$('pDpi').value, Math.floor(Math.sqrt(16e6 / (T.cw * T.ch)))), s = wIn * dpi / PRG.w;
+        var Wt = Math.round(PRG.G.w * s), Ht = Math.round(PRG.G.h * s), o = { scale: s, pxMm: dpi / 25.4, lineMm: +$('pLine').value || .25, numbers: $('pNum').checked, minFont: NUM_MIN, maxFont: NUM_MAX };
+        var css = '@page{size:' + T.pw + 'in ' + T.ph + 'in;margin:0}html,body{margin:0;padding:0}'
+          + '.pg{position:relative;width:' + T.pw + 'in;height:' + T.ph + 'in;overflow:hidden;break-after:page}.pg:last-child{break-after:auto}'
+          + '.pg img,.pg svg{position:absolute}.pg svg{left:0;top:0;width:' + T.pw + 'in;height:' + T.ph + 'in}', pages = '', k = 0;
+        for (var r = 0; r < T.rows; r++) for (var c = 0; c < T.cols; c++) {
+          var x0 = Math.round(c * Wt / T.cols), x1 = Math.round((c + 1) * Wt / T.cols), y0 = Math.round(r * Ht / T.rows), y1 = Math.round((r + 1) * Ht / T.rows), cv2 = document.createElement('canvas');
+          o.clip = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; drawTemplate(cv2, PRG.G, PRG.nums, o);
+          var w = (x1 - x0) / dpi, h = (y1 - y0) / dpi, l = (T.pw - w) / 2, t = (T.ph - h) / 2, g = .05, L = .2, m = '';
+          [[l, t, -1, -1], [l + w, t, 1, -1], [l, t + h, -1, 1], [l + w, t + h, 1, 1]].forEach(function (q) {
+            m += '<line x1="' + (q[0] + q[2] * g) + '" y1="' + q[1] + '" x2="' + (q[0] + q[2] * L) + '" y2="' + q[1] + '"/>'
+              + '<line x1="' + q[0] + '" y1="' + (q[1] + q[3] * g) + '" x2="' + q[0] + '" y2="' + (q[1] + q[3] * L) + '"/>'
+          });
+          k++;
+          var lab = 'Sheet ' + k + ' of ' + T.n + ' · row ' + (r + 1) + ', column ' + (c + 1) + ' · trim on the marks';
+          pages += '<div class="pg"><img src="' + cv2.toDataURL('image/png') + '" style="left:' + l + 'in;top:' + t + 'in;width:' + w + 'in;height:' + h + 'in">'
+            + '<svg viewBox="0 0 ' + T.pw + ' ' + T.ph + '"><g stroke="#777" stroke-width=".008">' + m + '</g>'
+            + '<text x="' + (T.pw / 2) + '" y="' + Math.min(t + h + .13, T.ph - .03) + '" text-anchor="middle" font-family="Arial,sans-serif" font-size=".085" fill="#777">' + lab + '</text></svg></div>'
+        }
+        printHTML('<!doctype html><html><head><meta charset="utf-8"><title>Template</title><style>' + css + '</style></head><body>' + pages + '</body></html>')
+      }
+      /* print a page through a hidden frame once its images have loaded */
+      function printHTML(html) {
+        var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0'; document.body.appendChild(f);
+        var d = f.contentWindow.document; d.open(); d.write(html); d.close();
+        var go = function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove() }, 120000) };
+        Promise.all([].map.call(d.images, function (t) { return t.complete ? 0 : new Promise(function (ok) { t.onload = t.onerror = ok }) })).then(function () { setTimeout(go, 150) })
+      }
       function doPrint() {
+        if (!ensurePRG()) { say('Upload a photo first.'); return }
+        var wIn = +$('pW').value; if (!(wIn > 0)) return;
+        var hIn = wIn * PRG.h / PRG.w, P = PAPERS[$('pPaper').value];
+        if (!orient(P, wIn, hIn).fits) { printTiles(wIn, hIn, tilesOf(P, wIn, hIn)); return }
         var R = renderForPrint(); if (!R) return;
-        var o = orient(PAPERS[$('pPaper').value], R.wIn, R.hIn);
+        var o = orient(P, R.wIn, R.hIn);
         var html = '<!doctype html><html><head><meta charset="utf-8"><title>Template</title><style>@page{size:' + o.pw + 'in ' + o.ph + 'in;margin:0}html,body{margin:0;padding:0}'
           + '.pg{position:relative;width:' + o.pw + 'in;height:' + o.ph + 'in;overflow:hidden}'
           + '.pg img{position:absolute;left:' + ((o.pw - R.wIn) / 2) + 'in;top:' + ((o.ph - R.hIn) / 2) + 'in;width:' + R.wIn + 'in;height:' + R.hIn + 'in}'
           + '</style></head><body><div class="pg"><img id="t" src="' + R.cv.toDataURL('image/png') + '"></div></body></html>';
-        var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0'; document.body.appendChild(f);
-        var d = f.contentWindow.document; d.open(); d.write(html); d.close();
-        var t = d.getElementById('t'), go = function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove() }, 120000) };
-        if (t.complete) setTimeout(go, 150); else t.onload = function () { setTimeout(go, 150) }
+        printHTML(html)
       }
       /* "Save as": ask where to save (where the browser allows it), otherwise fall back to Downloads.
          The picker opens first, while the click still counts as a user action; the file is made after. */
@@ -5396,8 +5446,9 @@
       function sheetOf(R) {
         var P = PAPERS[$('pPaper').value]; if (!R || !P) return null;
         var wIn = R.p.w || R.p.pw; if (!(wIn > 0)) return null;
-        var hIn = wIn * R.h / R.w, o = orient(P, wIn, hIn);
-        return { pw: o.pw, ph: o.ph, wIn: wIn, hIn: hIn, k: R.w / wIn, fits: o.fits, nm: $('pPaper').selectedOptions[0].text }
+        var hIn = wIn * R.h / R.w, o = orient(P, wIn, hIn), nm = $('pPaper').selectedOptions[0].text;
+        if (!o.fits) return { pw: wIn, ph: hIn, wIn: wIn, hIn: hIn, k: R.w / wIn, fits: false, T: tilesOf(P, wIn, hIn), nm: nm }; /* split: the sheets cover the painting */
+        return { pw: o.pw, ph: o.ph, wIn: wIn, hIn: hIn, k: R.w / wIn, fits: true, nm: nm }
       }
       function drawSheet(g, R, W2, H2) {
         var S = sheetOf(R), el = $('gSheet'), pv = pviewOn();
@@ -5408,18 +5459,34 @@
         if (!pv) return;
         var x = gz.x + ox * gz.s, y = gz.y + oy * gz.s, w = S.pw * S.k * gz.s, h = S.ph * S.k * gz.s, m = .25 * S.k * gz.s;
         var cs = getComputedStyle(document.documentElement), ac = cs.getPropertyValue('--ac').trim() || '#e9a', bg = cs.getPropertyValue('--bg').trim() || '#000';
-        /* what falls off the sheet won't print: dim it */
-        if (!S.fits) {
-          g.save(); g.beginPath(); g.rect(gz.x, gz.y, R.w * gz.s, R.h * gz.s); g.rect(x, y, w, h); g.fillStyle = bg; g.globalAlpha = .72; g.fill('evenodd'); g.restore()
-        }
+        if (S.T) { drawTiles(g, S, x, y, w, h, ac, W2, H2); return }
         g.save(); g.lineWidth = 1.5; g.strokeStyle = ac;
         g.strokeRect(Math.round(x) + .5, Math.round(y) + .5, Math.round(w), Math.round(h));
         /* most printers can't ink the outer 1/4 in */
         if (m > 3) { g.lineWidth = 1; g.globalAlpha = .55; g.setLineDash([2, 4]); g.strokeRect(Math.round(x + m) + .5, Math.round(y + m) + .5, Math.round(w - 2 * m), Math.round(h - 2 * m)) }
         g.restore();
-        var t = S.nm + ' · ' + num2(S.pw) + ' × ' + num2(S.ph) + ' in' + (S.fits ? '' : ' · doesn\'t fit');
+        var t = S.nm + ' · ' + num2(S.pw) + ' × ' + num2(S.ph) + ' in';
         g.save(); g.font = '600 11px system-ui, sans-serif'; g.textBaseline = 'top'; g.textAlign = 'left';
         var tw = g.measureText(t).width, tx = Math.max(x + 6, 58), ty = Math.max(y + 6, 28);
+        if (tx < W2 && ty < H2) { g.fillStyle = ac; g.globalAlpha = .92; g.fillRect(tx - 5, ty - 3, tw + 10, 18); g.globalAlpha = 1; g.fillStyle = '#141519'; g.fillText(t, tx, ty) }
+        g.restore()
+      }
+      /* a split print: the painting with the seams between sheets and each sheet's number */
+      function drawTiles(g, S, x, y, w, h, ac, W2, H2) {
+        var T = S.T, i, k = 0;
+        g.save(); g.strokeStyle = ac; g.lineWidth = 1.5; g.strokeRect(Math.round(x) + .5, Math.round(y) + .5, Math.round(w), Math.round(h));
+        g.setLineDash([6, 4]); g.beginPath();
+        for (i = 1; i < T.cols; i++) { var sx = Math.round(x + w * i / T.cols) + .5; g.moveTo(sx, y); g.lineTo(sx, y + h) }
+        for (i = 1; i < T.rows; i++) { var sy = Math.round(y + h * i / T.rows) + .5; g.moveTo(x, sy); g.lineTo(x + w, sy) }
+        g.stroke(); g.setLineDash([]);
+        g.font = '700 12px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        for (var r = 0; r < T.rows; r++) for (var c = 0; c < T.cols; c++) {
+          k++; var bx = x + w * c / T.cols + 16, by = y + h * r / T.rows + 16;
+          g.fillStyle = ac; g.globalAlpha = .92; g.beginPath(); g.arc(bx, by, 11, 0, 7); g.fill(); g.globalAlpha = 1; g.fillStyle = '#141519'; g.fillText(String(k), bx, by + .5)
+        }
+        var t = S.nm + ' · ' + num2(S.wIn) + ' × ' + num2(S.hIn) + ' in · split into ' + tilesTxt(T);
+        g.font = '600 11px system-ui, sans-serif'; g.textBaseline = 'top'; g.textAlign = 'left';
+        var tw = g.measureText(t).width, tx = Math.max(x + 6, 58), ty = Math.min(y + h + 8, H2 - 22);
         if (tx < W2 && ty < H2) { g.fillStyle = ac; g.globalAlpha = .92; g.fillRect(tx - 5, ty - 3, tw + 10, 18); g.globalAlpha = 1; g.fillStyle = '#141519'; g.fillText(t, tx, ty) }
         g.restore()
       }
@@ -5762,7 +5829,7 @@
           { sel: '#genview .gsc > .sx:first-child', tab: 'gen', t: '📷 Photo', b: 'Add your photo here. <b>Crop</b> chooses which part of it to use.' },
           { sel: '#sxSize', tab: 'gen', t: '📐 Size', b: 'Pick your paper and the painting\'s size. With 🔗 linked, the picture keeps its shape. Unlink it to type your canvas size, such as 8 × 10. <b>Fill the paper</b> uses the whole sheet.' },
           { sel: '#genview .gsc > .sx:nth-child(3)', tab: 'gen', t: '🎚️ Settings', b: '<b>Detail</b> presets, how many <b>Colors</b>, and <b>Narrowest</b>: the thinnest region, so match it to your smallest brush. Hover any ⓘ for more.' },
-          { sel: '#gSeg', tab: 'gen', t: '👀 Preview', b: 'Switch between the original photo, the painted result and the numbered template. The rulers show the printed size in inches. Print Preview shows the template on the paper. Scroll to zoom and drag to pan.' },
+          { sel: '#gSeg', tab: 'gen', t: '👀 Preview', b: 'Switch between the original photo, the painted result and the numbered template. The rulers show the printed size in inches. Print Preview shows the template on the paper, or how it splits across several sheets when it is bigger than the paper. Scroll to zoom and drag to pan.' },
           { sel: '.appbar .abl', tab: 'gen', t: '📊 At a glance', b: 'Colors, regions, any regions too small to number, and a difficulty score out of 100.' },
           { sel: '#sxPrt .split', tab: 'gen', t: '🖨️ Print', b: 'Print the template, or use ▾ to save it, the painted preview or a color key as an image.' },
           { sel: '#gUse', tab: 'gen', t: '➡️ Use in Painting tab', b: 'Sends the template to the Painting tab, where you get paint mixes and a checklist.' },

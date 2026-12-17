@@ -30,7 +30,8 @@ Try Pigment with `image-example.png`, or use any photo of your own.
 - **Photo:** upload a photo, then crop it if you only want part of it.
 - **Size:** pick your paper, then the painting's width and height. It starts at the full paper; enter your canvas size, such as 8 × 10 in, and the photo is cropped to fit. The chain button keeps the width and height in proportion.
 - **Settings:** choose how many colors to use (up to 30), how much to flatten small detail, and the narrowest region you want to paint.
-- **Preview:** switch between the original photo, the painted result and the numbered template. Inch rulers show the printed size. **Print Preview** shows the template on the sheet of paper, and greys out anything that won't fit.
+- **Preview:** switch between the original photo, the painted result and the numbered template. Inch rulers show the printed size. **Print Preview** shows the template on the sheet of paper.
+- **Bigger than your paper:** a painting larger than the paper, such as 20 × 24 in on Letter, is split automatically across several sheets. Print Preview shows where the sheets meet, and **Print** prints them all. Trim each sheet on its corner marks and tape them together in the order printed on them.
 - The status bar shows the number of colors and regions, any regions too small to number, and a difficulty level from Beginner to Expert.
 - **Print** the template, then click **Use in Painting tab**.
 
