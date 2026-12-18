@@ -4835,7 +4835,7 @@
       var GS = { photo: null, photoURL: '', name: '', res: null, params: null, applied: '', view: 'tpl', fitted: false, timer: 0, draftDirty: false, crop: null, sizeAuto: 'photo', lock: true, tiny: null };
       var PRE = { simple: [8, 3, 6], std: [12, 2, 4.5], det: [20, 1, 2] }; /* [colors, flatten, narrowest mm] */
       var GV = { orig: 'gOrig', paint: 'gPaint', tpl: 'gTpl' };
-      var APP_VERSION = '3.11.0'; /* shown in the status bar */
+      var APP_VERSION = '3.12.0'; /* shown in the status bar */
       var FITPAD = 24; /* breathing room around a fitted image */
       var curTab = 'gen', gz = { s: 1, x: 0, y: 0, fit: true }, tpT = 0, PRG = null;
 
@@ -5183,7 +5183,7 @@
         var o = orient(P, wIn, hIn), edge = Math.min((o.pw - wIn) / 2, (o.ph - hIn) / 2);
         var T = o.fits ? null : tilesOf(P, wIn, hIn);
         big.hidden = o.fits;
-        if (T) big.innerHTML = 'Bigger than ' + nm + ': splits into ' + tilesTxt(T) + ' ' + tipI('Print template prints every sheet. Trim each sheet on its corner marks, then tape them together edge to edge, in the order printed under each one, to make the full ' + num2(wIn) + ' × ' + num2(hIn) + ' in template.');
+        if (T) big.innerHTML = 'Bigger than ' + nm + ': splits into ' + tilesTxt(T) + ' ' + tipI('Print template prints every sheet. Cut each sheet along its dotted lines, then tape them together edge to edge, in the order printed under each one, to make the full ' + num2(wIn) + ' × ' + num2(hIn) + ' in template.');
         $('pInfo').textContent = o.fits ? '✓ Fits ' + nm + ' ' + (o.land ? 'landscape' : 'portrait') + ' · ' + Math.max(0, edge).toFixed(2) + ' in margin' : '';
         if (!mine) { $('pBorder').hidden = $('pPlain').hidden = true; return }
         /* most printers cannot ink the outer ~1/4 in: a template that reaches it needs borderless printing */
@@ -5221,7 +5221,7 @@
         drawTemplate(cv2, PRG.G, PRG.nums, { scale: wIn * dpi / PRG.w, pxMm: dpi / 25.4, lineMm: +$('pLine').value || .25, numbers: $('pNum').checked, minFont: NUM_MIN, maxFont: NUM_MAX });
         return { cv: cv2, wIn: wIn, hIn: hIn, dpi: dpi }
       }
-      /* a painting bigger than the paper: one page per sheet, each with corner trim marks and its place in the grid */
+      /* a painting bigger than the paper: one page per sheet, each with dotted cut lines and its place in the grid */
       function printTiles(wIn, hIn, T) {
         var dpi = Math.min(+$('pDpi').value, Math.floor(Math.sqrt(16e6 / (T.cw * T.ch)))), s = wIn * dpi / PRG.w;
         var Wt = Math.round(PRG.G.w * s), Ht = Math.round(PRG.G.h * s), o = { scale: s, pxMm: dpi / 25.4, lineMm: +$('pLine').value || .25, numbers: $('pNum').checked, minFont: NUM_MIN, maxFont: NUM_MAX };
@@ -5231,15 +5231,14 @@
         for (var r = 0; r < T.rows; r++) for (var c = 0; c < T.cols; c++) {
           var x0 = Math.round(c * Wt / T.cols), x1 = Math.round((c + 1) * Wt / T.cols), y0 = Math.round(r * Ht / T.rows), y1 = Math.round((r + 1) * Ht / T.rows), cv2 = document.createElement('canvas');
           o.clip = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; drawTemplate(cv2, PRG.G, PRG.nums, o);
-          var w = (x1 - x0) / dpi, h = (y1 - y0) / dpi, l = (T.pw - w) / 2, t = (T.ph - h) / 2, g = .05, L = .2, m = '';
-          [[l, t, -1, -1], [l + w, t, 1, -1], [l, t + h, -1, 1], [l + w, t + h, 1, 1]].forEach(function (q) {
-            m += '<line x1="' + (q[0] + q[2] * g) + '" y1="' + q[1] + '" x2="' + (q[0] + q[2] * L) + '" y2="' + q[1] + '"/>'
-              + '<line x1="' + q[0] + '" y1="' + (q[1] + q[3] * g) + '" x2="' + q[0] + '" y2="' + (q[1] + q[3] * L) + '"/>'
-          });
+          var w = (x1 - x0) / dpi, h = (y1 - y0) / dpi, l = (T.pw - w) / 2, t = (T.ph - h) / 2, e = .004, m = '';
+          /* cut lines run the full sheet, just outside the piece (e = half the line) so they never cover it */
+          [t - e, t + h + e].forEach(function (y) { m += '<line x1="0" y1="' + y + '" x2="' + T.pw + '" y2="' + y + '"/>' });
+          [l - e, l + w + e].forEach(function (x) { m += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + T.ph + '"/>' });
           k++;
-          var lab = 'Sheet ' + k + ' of ' + T.n + ' · row ' + (r + 1) + ', column ' + (c + 1) + ' · trim on the marks';
+          var lab = 'Sheet ' + k + ' of ' + T.n + ' · row ' + (r + 1) + ', column ' + (c + 1) + ' · cut on the dotted lines';
           pages += '<div class="pg"><img src="' + cv2.toDataURL('image/png') + '" style="left:' + l + 'in;top:' + t + 'in;width:' + w + 'in;height:' + h + 'in">'
-            + '<svg viewBox="0 0 ' + T.pw + ' ' + T.ph + '"><g stroke="#777" stroke-width=".008">' + m + '</g>'
+            + '<svg viewBox="0 0 ' + T.pw + ' ' + T.ph + '"><g stroke="#777" stroke-width=".008" stroke-dasharray=".025 .04">' + m + '</g>'
             + '<text x="' + (T.pw / 2) + '" y="' + Math.min(t + h + .13, T.ph - .03) + '" text-anchor="middle" font-family="Arial,sans-serif" font-size=".085" fill="#777">' + lab + '</text></svg></div>'
         }
         printHTML('<!doctype html><html><head><meta charset="utf-8"><title>Template</title><style>' + css + '</style></head><body>' + pages + '</body></html>')
